@@ -13,7 +13,7 @@ const HomeFilm = styled.div`
   canvas { display:block; width:100%; height:100%; }
 `;
 
-export default function JourneyFilm() {
+export default function JourneyFilm({ progressRef }: { progressRef: React.RefObject<number> }) {
   const root=useRef<HTMLDivElement>(null);
   const world=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -31,7 +31,7 @@ export default function JourneyFilm() {
       // 구름의 움직임은 자동 재생하고, 화면 밖에서는 시간을 멈춥니다.
       if(active)elapsed+=delta;
       if(root.current&&scene&&active){
-        const progress=parseFloat(getComputedStyle(root.current).getPropertyValue('--journey-progress'))||0;
+        const progress=progressRef.current;
         const mobile=window.innerWidth<800;
         if(Math.abs(progress-lastProgress)>.0001||mobile!==lastMobile||now-lastRender>=1000/30){
           scene.updateFlight(progress,mobile,elapsed);
@@ -48,7 +48,7 @@ export default function JourneyFilm() {
       root.current?.setAttribute('data-ready','true');
     }).catch(()=>{ /* 3D 사용이 불가능한 환경에서는 기존 장면의 포스터를 유지합니다. */ });
     return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();scene?.dispose();};
-  },[]);
+  },[progressRef]);
   return <HomeFilm ref={root} role="img" aria-label="공항 터미널의 큰 창 너머 비행기를 따라가는 연속된 3D 장면">
     <div className="home-poster" aria-hidden="true" />
     <div className="home-world" ref={world} aria-hidden="true"/>

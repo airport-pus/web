@@ -33,7 +33,7 @@ export function createExperience(container: HTMLElement) {
     powerPreference: 'high-performance',
   });
   const small = innerWidth < 800;
-  renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
