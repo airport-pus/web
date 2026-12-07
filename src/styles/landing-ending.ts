@@ -4,24 +4,26 @@ import styled from 'styled-components';
 export const LandingEnding = styled.div`
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: calc(100dvh - 60px);
+
   background: #fff;
 
   .closing-panel {
     display: grid;
     place-items: center;
-    padding: clamp(20px, 4vh, 48px) 0;
+    padding:150px 20px;
   }
+  @media(max-width:760px){.closing-panel{padding:110px 16px}}
+  .closing-content p {margin:18px 0 32px;color:#4e5968;font-size:19px}
   .closing-content { text-align: center; }
   .closing-content h2 {
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -.02em;
     margin: 0;
-    font-size: clamp(50px, 7vw, 100px);
-    line-height: 1.2;
+    font-size: clamp(32px, 4.6vw, 54px);
+    line-height: 1.3;
     color: var(--ink);
   }
-  .store-picker { width: fit-content; margin: clamp(24px, 4vh, 40px) auto 0; }
+  .store-picker { width: fit-content; margin: 0 auto; }
   summary {
     display: flex;
     align-items: center;
@@ -29,13 +31,13 @@ export const LandingEnding = styled.div`
     gap: 10px;
     width: fit-content;
     margin: 0 auto;
-    min-height: 44px;
-    padding: 0 22px;
-    border-radius: 999px;
-    background: #202124;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 16px;
+    background: #3182f6;
     color: white;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 700;
     cursor: pointer;
     list-style: none;
   }

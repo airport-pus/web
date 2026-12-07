@@ -1,10 +1,9 @@
 import { withBasePath } from '../src/site-path';
 import { SiteHeader } from '../src/styles/header';
-import JourneyHero from './JourneyHero';
-import ProductStorySection from './ProductStorySection';
+import AppLanding from './AppLanding';
+import LandingEndingSection from './LandingEndingSection';
 import { SiteFooter } from '../src/styles/footer';
 import { Toast } from '../src/styles/toast';
-import LandingEndingSection from './LandingEndingSection';
 import LandingRuntime from './LandingRuntime';
 
 export default function HomePage() {
@@ -26,10 +25,7 @@ export default function HomePage() {
         </div>
       </SiteHeader>
 
-      <main>
-        <JourneyHero />
-        <ProductStorySection />
-      </main>
+      <AppLanding />
       <LandingEndingSection>
         <SiteFooter>
           <div className="section-shell">

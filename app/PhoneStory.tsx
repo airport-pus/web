@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import PhoneMockup from './PhoneMockup';
-import { landingTitle } from '../src/styles/hero';
 
 const steps = [
   { label: '운항정보', description: '내 항공편을 찾아 출발 시각과 탑승구를 확인하세요. 일정이 바뀌면 변경된 시각도 함께 볼 수 있어요.' },
@@ -14,221 +13,137 @@ const steps = [
 ];
 
 const Story = styled.section`
-  position: relative;
-  height: 250svh;
-  overflow-x: clip;
-  background: linear-gradient(
-    to bottom,
-    #fff,
-    #fcfcfd 22svh,
-    #fcfcfd calc(100% - 22svh),
-    #fff
-  );
-
+  --side-inset: max(5%, calc((100% - 1280px) / 2));
+  min-height: 300svh;
+  scroll-margin-top: 60px;
   .stage {
-    position: sticky;
-    top: 60px;
-    height: calc(100svh - 60px);
-    box-sizing: border-box;
-    width: min(1200px, 90%);
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(40px, 8vw, 128px);
+  box-sizing: border-box;
+  padding-inline: var(--side-inset);
+  background: radial-gradient(
+    ellipse closest-side at calc(86% - var(--side-inset) / 2) 76%,
+    rgb(140 200 248 / 38%), rgb(192 222 248 / 22%) 49%, transparent 100%
+  );
+  position: sticky;
+  top: 60px;
+  height: calc(100svh - 60px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 7vw, 110px);
   }
-  .copy { min-width: 0; }
-  h2 {
-    ${landingTitle}
-    margin: 0 0 clamp(20px, 5svh, 56px);
-    font-size: clamp(36px, min(5.1vw, 8svh), 76px);
-    line-height: 1.35;
-    word-break: keep-all;
-  }
-  .step { border-top: 1px solid #e5e8ec; }
-  .step:last-child { border-bottom: 1px solid #e5e8ec; }
-  .step button {
+
+  .row + .row { border-top: 1px solid #e1e3e8; }
+  h3 { margin: 0; }
+  button {
+    display: flex;
     width: 100%;
-    padding: clamp(8px, 1.6svh, 19px) 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: clamp(17px, 2vw, 30px) 0;
     border: 0;
     background: transparent;
-    text-align: left;
-    font: inherit;
-    font-size: clamp(18px, 1.95vw, 28px);
-    font-weight: 650;
-    line-height: 1.4;
-    letter-spacing: -.02em;
-    color: #89919b;
+    color: #91959e;
+    transition: color 280ms ease;
     cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(32px, 4.1vw, 66px);
+    line-height: 1.25;
+    letter-spacing: -.04em;
+    text-align: left;
   }
-  .step button[aria-expanded='true'] { color: #191f28; }
-  .detail { height: 0; overflow: hidden; }
-  .detail[aria-hidden='false'] { height: var(--detail-height, auto); }
-  .detail > div { opacity: 0; }
-  .detail[aria-hidden='false'] > div { opacity: 1; }
-  .detail p {
-    margin: 0;
-    padding-bottom: 1em;
-    color: #515c69;
-    font-size: clamp(15px, 1.45vw, 20px);
-    line-height: 1.65;
-    letter-spacing: -.015em;
-    word-break: keep-all;
-  }
-  .stage[data-animated] .detail { height: calc(var(--detail-height) * var(--open)); }
-  .stage[data-animated] .detail > div { opacity: var(--open); }
-  .stage[data-animated] .step button {
-    color: color-mix(in srgb, #191f28 calc(var(--open) * 100%), #89919b);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .stage[data-animated] .detail > div {
-      transform: translateY(var(--slide));
-    }
-    @supports (animation-timeline: view()) {
-      view-timeline-name: --phone-story;
-      .copy {
-        animation: phone-copy-enter linear both;
-        animation-timeline: --phone-story;
-        animation-range: entry 10% entry 78%;
-      }
-    }
-  }
-  @keyframes phone-copy-enter {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .device {
-    width: min(84%, 400px, 41svh);
-    justify-self: center;
-    position: relative;
-    isolation: isolate;
-  }
-  .device::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset: 30% max(-15vw, -220px) -14% -52%;
-    background:
-      radial-gradient(ellipse at 64% 58%, rgb(113 188 239 / 13%), transparent 66%),
-      radial-gradient(ellipse at 46% 73%, rgb(192 225 247 / 16%), transparent 60%);
-    filter: blur(18px);
-  }
-  .device > div {
-    width: 100%;
-    margin: 0;
-  }
+  button:hover, button:focus-visible, button[aria-expanded='true'] { color: #252b33; }
+  .sign { font-size: .78em; font-weight: 300; line-height: 1; }
+  .panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s ease, opacity .28s ease; }
+  .panel[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+  .clip { overflow: hidden; }
+  .detail { margin: 0; max-width: 38em; padding-bottom: 22px; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.65; color: #505965; word-break: keep-all; }
+  .device { width: min(83%, 370px, 41svh); justify-self: center; }
+  .device > div { width: 100%; margin: 0; }
   @media (max-width: 650px) {
-    .stage { width: 92%; gap: 4vw; grid-template-columns: 1.35fr 1fr; }
-    h2 { font-size: clamp(26px, 6.6vw, 40px); }
-    .step button { padding-block: 10px; }
-    .device::before { right: -10vw; }
+    .stage { grid-template-columns: 1.3fr 1fr; column-gap: 5vw; }
+    button { font-size: clamp(22px, 5.8vw, 34px); padding: 15px 0; }
   }
-  @media (max-height: 580px) {
-    h2 { font-size: 24px; margin-bottom: 8px; }
-    .step button { padding-block: 4px; font-size: 15px; }
-    .detail p { font-size: 13px; padding-bottom: 6px; }
+  @media (prefers-reduced-motion: reduce), (max-height: 640px) {
+    min-height: auto;
+    .stage { position: static; height: auto; padding-block: 60px; }
+    .panel, button { transition: none; }
   }
 `;
 
 export default function PhoneStory() {
-  const story = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  function scrollRange() {
-    return story.current!.offsetHeight - stage.current!.offsetHeight;
-  }
+  const scrollStep = useRef<number | null>(null);
 
   useEffect(() => {
-    // 두 행이 같은 높이를 주고받게 해 전환 중에도 목록의 위아래를 고정한다.
-    const panel = stage.current!;
-    const paragraphs = Array.from(panel.querySelectorAll<HTMLElement>('.detail p'));
-    function measureDetails() {
-      const tallest = Math.max(...paragraphs.map(p => p.offsetHeight));
-      panel.style.setProperty('--detail-height', `${tallest}px`);
-    }
-    measureDetails();
-    const sizes = new ResizeObserver(measureDetails);
-    paragraphs.forEach(p => sizes.observe(p));
-    const rows = Array.from(panel.querySelectorAll<HTMLElement>('.step'));
-    const weights = rows.map(() => 0);
-    let selected = -1;
     let frame = 0;
-
-    function paint() {
-      rows.forEach((row, index) => {
-        const weight = weights[index];
-        row.style.setProperty('--open', String(weight));
-        row.style.setProperty('--slide', `${(1 - weight) * 8}px`);
-      });
-    }
-
-    function syncStep() {
-      const index = Math.min(rows.length - 1, Math.max(0,
-        Math.round(panel.offsetTop / scrollRange() * (rows.length - 1))));
-      if (index === selected) return;
-      cancelAnimationFrame(frame);
-      const firstPaint = selected === -1;
-      selected = index;
-      setActive(index);
-      if (firstPaint) {
-        weights[index] = 1;
-        paint();
-        panel.dataset.animated = '';
+    const update = () => {
+      frame = 0;
+      if (!track.current || !stage.current) return;
+      const style = getComputedStyle(stage.current);
+      if (style.position !== 'sticky') {
+        scrollStep.current = null;
         return;
       }
-
-      // 스크롤은 다음 행만 선택하고, 펼침은 입력이 멈춰도 끝까지 진행한다.
-      const from = weights.slice();
-      const started = performance.now();
-      function advance(now: number) {
-        const t = Math.min(1, (now - started) / 520);
-        const eased = t * t * (3 - 2 * t);
-        rows.forEach((_, i) => {
-          weights[i] = from[i] + ((i === index ? 1 : 0) - from[i]) * eased;
-        });
-        paint();
-        if (t < 1) frame = requestAnimationFrame(advance);
+      const distance = track.current.offsetHeight - stage.current.offsetHeight;
+      const progress = (parseFloat(style.top) - track.current.getBoundingClientRect().top) / distance;
+      const next = progress < 0 ? null : Math.min(steps.length - 1, Math.floor(progress * steps.length));
+      if (next !== scrollStep.current) {
+        scrollStep.current = next;
+        setOpen(next);
       }
-      frame = requestAnimationFrame(advance);
-    }
-    syncStep();
-    window.addEventListener('scroll', syncStep, { passive: true });
-    window.addEventListener('resize', syncStep);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    preference.addEventListener('change', schedule);
     return () => {
       cancelAnimationFrame(frame);
-      sizes.disconnect();
-      window.removeEventListener('scroll', syncStep);
-      window.removeEventListener('resize', syncStep);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      preference.removeEventListener('change', schedule);
     };
   }, []);
 
-  function selectStep(index: number) {
-    const start = window.scrollY + story.current!.getBoundingClientRect().top
-      - parseFloat(getComputedStyle(stage.current!).top);
-    window.scrollTo({ top: start + scrollRange() * index / (steps.length - 1), behavior: 'instant' });
-    setActive(index);
+  function select(index: number) {
+    if (index === open || !track.current || !stage.current) {
+      setOpen(null);
+      return;
+    }
+    setOpen(index);
+    const style = getComputedStyle(stage.current);
+    if (style.position === 'sticky') {
+      const start = window.scrollY + track.current.getBoundingClientRect().top - parseFloat(style.top);
+      const distance = track.current.offsetHeight - stage.current.offsetHeight;
+      window.scrollTo({ top: start + distance * (index + 0.5) / steps.length, behavior: 'instant' });
+    }
   }
 
   return (
-    <Story id="phone-story" ref={story} aria-label="산들 앱 기능">
+    <Story ref={track} id="phone-story" aria-label="산들 앱 기능">
       <div className="stage" ref={stage}>
-        <div className="copy">
-          <h2>공항 가기 전,<br />산들로 한눈에</h2>
-          {steps.map(({ label, description }, index) => (
-            <div className="step" key={label}>
-              <button type="button" aria-expanded={active === index}
-                aria-controls={`phone-detail-${index}`} onClick={() => selectStep(index)}>
-                {label}
+      <div className="features">
+        {steps.map(({ label, description }, index) => (
+          <div className="row" key={label}>
+            <h3>
+              <button type="button" aria-expanded={open === index}
+                aria-controls={`phone-detail-${index}`}
+                onClick={() => select(index)}>
+                {label}<span className="sign" aria-hidden="true">{open === index ? '−' : '+'}</span>
               </button>
-              <div className="detail" id={`phone-detail-${index}`} aria-hidden={active !== index}>
-                <div><p>{description}</p></div>
-              </div>
+            </h3>
+            <div className="panel" id={`phone-detail-${index}`} aria-hidden={open !== index}>
+              <div className="clip"><p className="detail">{description}</p></div>
             </div>
-          ))}
-        </div>
-        <div className="device"><PhoneMockup /></div>
+          </div>
+        ))}
+      </div>
+      <div className="device"><PhoneMockup /></div>
       </div>
     </Story>
   );

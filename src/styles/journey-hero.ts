@@ -17,6 +17,15 @@ const revealScene = keyframes`
 
 export const JourneyHeroLayout = styled.section`
   height:360svh; position:relative; background:#fff;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: clamp(64px, 12svh, 144px);
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 18%) 32%, rgb(255 255 255 / 76%) 76%, #fff);
+  }
   .journey-stage { position:sticky; top:0; height:100svh; overflow:hidden; isolation:isolate; --expand:0; --aperture:0; --product:0; --screen:0; --title-opacity:1; }
   .journey-stage::before {
     content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;

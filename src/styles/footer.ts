@@ -4,8 +4,8 @@ import styled from 'styled-components';
 export const SiteFooter = styled.footer`
   position: relative;
   z-index: 1;
-  background: transparent;
-  padding: 32px 0 38px;
+  background: #f9fafb;
+  padding: 44px 0 56px;
   color: #63717e;
   font-size: 12px;
   line-height: 1.8;

@@ -6,7 +6,8 @@ export default function LandingEndingSection({ children }: React.PropsWithChildr
     <LandingEnding>
       <section aria-labelledby="closing-title" className="closing-panel">
         <div className="closing-content">
-          <h2 id="closing-title">공항 가는 날,<br />산들을 여세요.</h2>
+          <h2 id="closing-title">다음 출발은,<br />산들과 함께.</h2>
+          <p>iPhone과 Android에서 산들을 만나보세요.</p>
           <details className="store-picker">
             <summary>앱 다운로드 <span aria-hidden="true">›</span></summary>
             <div className="store-options">

@@ -9,10 +9,13 @@ export const SiteHeader = styled.header`
     position: sticky;
     top: 0;
     z-index: 10;
+    background: transparent;
+    transition: transform 280ms cubic-bezier(.22,.7,.3,1);
+  }
+  :where(&).top[data-scrolled='true'] {
     background: rgba(255,255,255,.68);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    transition: transform 280ms cubic-bezier(.22,.7,.3,1);
   }
   :where(&).top[data-hidden='true'] {
     transform: translateY(-100%);

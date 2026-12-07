@@ -52,10 +52,10 @@ const Screen = styled.div`
   }
 `;
 
-export default function PhoneMockup({ screenSrc, alt = '' }: {screenSrc?: string; alt?: string}) {
+export default function PhoneMockup({ screenSrc, alt = '', children }: {screenSrc?: string; alt?: string; children?: React.ReactNode}) {
   return (
-    <Frame aria-hidden={screenSrc ? undefined : true}>
-      <Screen>{screenSrc && <img src={screenSrc} alt={alt} loading="lazy" />}</Screen>
+    <Frame aria-hidden={screenSrc || children ? undefined : true}>
+      <Screen>{screenSrc && <img src={screenSrc} alt={alt} loading="lazy" />}{children}</Screen>
     </Frame>
   );
 }
