@@ -93,13 +93,15 @@ export const SiteHeader = styled.header`
     }
   }
   :where(&).top .wrap {
-    max-width: 1320px;
-    width: calc(100% - 80px);
-    padding: 0;
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 20px;
   }
-  @media (max-width:800px) {
-    :where(&).top .wrap {
-      width: calc(100% - 48px);
-    }
+  @media (max-width:991px) {
+    :where(&).top .wrap { padding-inline: 24px; }
+  }
+  @media (min-width:1281px) {
+    :where(&).top .brand { padding-left: 5px; }
   }
 `;

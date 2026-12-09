@@ -5,78 +5,72 @@ import styled from 'styled-components';
 import PhoneMockup from './PhoneMockup';
 
 const steps = [
-  { label: '운항정보', description: '내 항공편을 찾아 출발 시각과 탑승구를 확인하세요. 일정이 바뀌면 변경된 시각도 함께 볼 수 있어요.' },
-  { label: '공항 혼잡도', description: '어느 구간이 붐비는지 미리 살펴보고, 공항으로 출발할 시간을 정하세요.' },
-  { label: '주차 현황', description: '주차장마다 남은 자리를 비교하고 어디에 차를 세울지 골라보세요.' },
-  { label: '주차 요금', description: '차를 세워 둘 시간과 할인 조건을 선택해 예상 주차 요금을 확인하세요.' },
-  { label: '내 항공권', description: '여행 당일 다시 찾게 되는 내 항공편 정보를 한곳에서 살펴보세요.' },
+  ['운항정보', '내 항공편의 출발 시각과', '탑승구를 확인하세요'],
+  ['공항 혼잡도', '공항에 가기 전,', '보안검색 줄을 살펴보세요'],
+  ['주차 현황', '주차장마다 남은 자리를', '한눈에 비교하세요'],
+  ['주차 요금', '차를 세워 둘 시간으로', '예상 요금을 확인하세요'],
+  ['내 항공권', '내 항공편을 담아 두고', '원하는 시간에 알림을 받으세요'],
 ];
 
 const Story = styled.section`
-  --side-inset: max(5%, calc((100% - 1280px) / 2));
-  min-height: 300svh;
-  scroll-margin-top: 60px;
-  .stage {
-  box-sizing: border-box;
-  padding-inline: var(--side-inset);
-  background: radial-gradient(
-    ellipse closest-side at calc(86% - var(--side-inset) / 2) 76%,
-    rgb(140 200 248 / 38%), rgb(192 222 248 / 22%) 49%, transparent 100%
-  );
-  position: sticky;
-  top: 60px;
-  height: calc(100svh - 60px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(32px, 7vw, 110px);
-  }
+  position: relative;
+  height: ${steps.length * 100}svh;
+  background: #fff;
 
-  .row + .row { border-top: 1px solid #e1e3e8; }
-  h3 { margin: 0; }
-  button {
-    display: flex;
-    width: 100%;
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: min(920px, 100% - 64px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(48px, 7vw, 100px);
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: clamp(17px, 2vw, 30px) 0;
-    border: 0;
-    background: transparent;
-    color: #91959e;
-    transition: color 280ms ease;
-    cursor: pointer;
-    font: inherit;
-    font-weight: 700;
-    font-size: clamp(32px, 4.1vw, 66px);
-    line-height: 1.25;
-    letter-spacing: -.04em;
-    text-align: left;
+    padding-block: 62px 26px;
   }
-  button:hover, button:focus-visible, button[aria-expanded='true'] { color: #252b33; }
-  .sign { font-size: .78em; font-weight: 300; line-height: 1; }
-  .panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s ease, opacity .28s ease; }
-  .panel[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
-  .clip { overflow: hidden; }
-  .detail { margin: 0; max-width: 38em; padding-bottom: 22px; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.65; color: #505965; word-break: keep-all; }
-  .device { width: min(83%, 370px, 41svh); justify-self: center; }
+  .choices { grid-area: 1 / 1; }
+  .row { border-bottom: 1px solid #e4e7eb; }
+  .row:first-child { border-top: 1px solid #e4e7eb; }
+  button {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: clamp(10px, 1.8vh, 20px) 0;
+    border: 0; background: transparent; color: #74808c;
+    text-align: left; font: inherit; font-weight: 650;
+    font-size: clamp(24px, 2.7vw, 38px); line-height: 1.2;
+    letter-spacing: -.04em; cursor: pointer;
+  }
+  button[aria-pressed='true'] { color: var(--ink); }
+  button span { font-size: .72em; font-weight: 400; }
+  .detail { margin: 0; padding-bottom: 18px; font-size: 16px; line-height: 1.6; color: var(--ink2); }
+  .device { grid-area: 1 / 2; width: min(332px, 100%, calc((100svh - 96px) / 2.05)); }
   .device > div { width: 100%; margin: 0; }
-  @media (max-width: 650px) {
-    .stage { grid-template-columns: 1.3fr 1fr; column-gap: 5vw; }
-    button { font-size: clamp(22px, 5.8vw, 34px); padding: 15px 0; }
+  .mobile-detail { display: none; }
+  @media (max-width: 760px) {
+    .stage {
+      width: 100%; padding: 68px 16px 16px;
+      grid-template: auto auto auto / 1fr; justify-items: center;
+      align-content: safe center; gap: 16px; overflow: clip;
+    }
+    .choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 12px; }
+    .row, .row:first-child { border: 0; }
+    button { font-size: 14px; padding: 9px 0; border-bottom: 2px solid transparent; }
+    button[aria-pressed='true'] { border-color: currentColor; }
+    button span, .detail { display: none; }
+    .mobile-detail { display: block; grid-row: 2; margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; color: var(--ink); }
+    .device { grid-area: 3 / 1; width: min(300px, 70vw); }
   }
-  @media (prefers-reduced-motion: reduce), (max-height: 640px) {
-    min-height: auto;
-    .stage { position: static; height: auto; padding-block: 60px; }
-    .panel, button { transition: none; }
+  @media (prefers-reduced-motion: reduce), (max-height: 540px) {
+    height: auto;
+    .stage { position: static; height: auto; padding-block: 64px; }
+    .device { width: min(300px, 70vw, 100%); }
   }
 `;
 
 export default function PhoneStory() {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState(0);
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const scrollStep = useRef<number | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -84,17 +78,10 @@ export default function PhoneStory() {
       frame = 0;
       if (!track.current || !stage.current) return;
       const style = getComputedStyle(stage.current);
-      if (style.position !== 'sticky') {
-        scrollStep.current = null;
-        return;
-      }
-      const distance = track.current.offsetHeight - stage.current.offsetHeight;
-      const progress = (parseFloat(style.top) - track.current.getBoundingClientRect().top) / distance;
-      const next = progress < 0 ? null : Math.min(steps.length - 1, Math.floor(progress * steps.length));
-      if (next !== scrollStep.current) {
-        scrollStep.current = next;
-        setOpen(next);
-      }
+      if (style.position !== 'sticky') return;
+      const distance = Math.max(1, track.current.offsetHeight - stage.current.offsetHeight);
+      const progress = Math.max(0, -track.current.getBoundingClientRect().top / distance);
+      setOpen(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,10 +98,7 @@ export default function PhoneStory() {
   }, []);
 
   function select(index: number) {
-    if (index === open || !track.current || !stage.current) {
-      setOpen(null);
-      return;
-    }
+    if (!track.current || !stage.current || index === open) return;
     setOpen(index);
     const style = getComputedStyle(stage.current);
     if (style.position === 'sticky') {
@@ -127,23 +111,18 @@ export default function PhoneStory() {
   return (
     <Story ref={track} id="phone-story" aria-label="산들 앱 기능">
       <div className="stage" ref={stage}>
-      <div className="features">
-        {steps.map(({ label, description }, index) => (
-          <div className="row" key={label}>
-            <h3>
-              <button type="button" aria-expanded={open === index}
-                aria-controls={`phone-detail-${index}`}
-                onClick={() => select(index)}>
-                {label}<span className="sign" aria-hidden="true">{open === index ? '−' : '+'}</span>
+        <div className="choices" role="group" aria-label="기능 선택">
+          {steps.map(([label, first, second], index) => (
+            <div className="row" key={label}>
+              <button type="button" aria-pressed={open === index} onClick={() => select(index)}>
+                {label}<span aria-hidden="true">{open === index ? '−' : '+'}</span>
               </button>
-            </h3>
-            <div className="panel" id={`phone-detail-${index}`} aria-hidden={open !== index}>
-              <div className="clip"><p className="detail">{description}</p></div>
+              {open === index && <p className="detail">{first} {second}</p>}
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="device"><PhoneMockup /></div>
+          ))}
+        </div>
+        <p className="mobile-detail">{steps[open][1]}<br />{steps[open][2]}</p>
+        <div className="device"><PhoneMockup /></div>
       </div>
     </Story>
   );

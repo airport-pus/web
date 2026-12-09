@@ -2,13 +2,17 @@ import { withBasePath } from '../../site-path';
 import styled from 'styled-components';
 import { landingTitle } from '../../styles/hero';
 export const Showcase = styled.section`
-  max-width: 1320px;
+  --section-gutter: max(60px, calc((100% - 1320px) / 2));
+  --section-top: 80px;
+  @media (max-width: 1280px) { --section-gutter: 28px; --section-top: 60px; }
+  @media (max-width: 991px) { --section-gutter: 18px; }
+  @media (max-width: 767px) { --section-top: 50px; }
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 60px) clamp(88px, 11vw, 170px);
+  padding: 0 var(--section-gutter) clamp(88px, 11vw, 170px);
   scroll-margin-top: 60px;
   .feature-intro {
     --title-offset: clamp(28px, 3vw, 52px);
-    padding: calc(clamp(92px, 8vw, 152px) + var(--title-offset)) 0 clamp(20px, 2vw, 32px);
+    padding: var(--section-top) 0 clamp(20px, 2vw, 32px);
     text-align: center;
     color: #191f28;
   }
