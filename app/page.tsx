@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader className="top">
-        <div className="wrap">
+        <div className="wrap landing-grid">
           <a className="brand" href="#" aria-label="산들 홈">
             <img src={withBasePath('/brand/sandeul.svg')} alt="" width="250" height="64" />
           </a>

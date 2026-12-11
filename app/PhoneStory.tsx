@@ -3,127 +3,143 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import PhoneMockup from './PhoneMockup';
+import { landingTitle } from '../src/styles/hero';
+import { withBasePath } from '../src/site-path';
 
-const steps = [
-  ['운항정보', '내 항공편의 출발 시각과', '탑승구를 확인하세요'],
-  ['공항 혼잡도', '공항에 가기 전,', '보안검색 줄을 살펴보세요'],
-  ['주차 현황', '주차장마다 남은 자리를', '한눈에 비교하세요'],
-  ['주차 요금', '차를 세워 둘 시간으로', '예상 요금을 확인하세요'],
-  ['내 항공권', '내 항공편을 담아 두고', '원하는 시간에 알림을 받으세요'],
+const features = [
+  ['운항정보', '출발 시각과 탑승구를 확인하세요.'],
+  ['공항 혼잡도', '덜 붐비는 보안검색대를 찾아보세요.'],
+  ['주차 안내', '빈자리와 예상 요금을 확인하세요.'],
+  ['내 항공권', '원하는 시간에 출발 알림을 받으세요.'],
 ];
 
-const Story = styled.section`
-  position: relative;
-  height: ${steps.length * 100}svh;
-  background: #fff;
+const Features = styled.section`
+  margin-block: clamp(64px, 7vw, 112px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: calc(100svh - 60px);
+  padding-block: clamp(8px, 2svh, 20px);
+  scroll-margin-top: 0;
+  @font-face {
+    font-family: 'Sandeul Pretendard';
+    src: url('${withBasePath('/fonts/PretendardVariable.woff2')}') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  font-family: 'Sandeul Pretendard', Pretendard, sans-serif;
+  color: var(--ink);
+  .intro { display: grid; text-align: center; max-width: 38em; margin: 0 auto; }
+  h2 { ${landingTitle} font-family: inherit; margin: 0; }
+  p { margin: 0; }
+  .sky { position: relative; isolation: isolate; overflow: clip; container-type: size; display: grid; place-items: center; }
+  .device > div { width: min(48vw, 310px, calc((94cqh - 23px) / 2.05)); margin: auto; }
+  .cloud { position: absolute; z-index: -1; width: clamp(110px, 24vw, 320px); aspect-ratio: 2; opacity: .9;
+    background: radial-gradient(ellipse at 50% 49%, #f5faff 27%, transparent 28%),
+      radial-gradient(ellipse at 34% 60%, #e9f3fa 26%, transparent 27%),
+      radial-gradient(ellipse at 66% 63%, #ecf6fc 28%, transparent 29%),
+      radial-gradient(ellipse at 50% 72%, #e0edf6 35%, transparent 36%);
+    filter: blur(2px);
+    animation: cloud-drift 5s ease-in-out infinite alternate;
+  }
+  .near-left { right: 54%; top: 48%; }
+  .far-left { right: 73%; top: 12%; scale: .72; opacity: .65; animation-delay: -5s; }
+  .near-right { left: 56%; top: 25%; animation-delay: -8s; }
+  .far-right { left: 72%; top: 58%; scale: .68; opacity: .7; animation-delay: -3s; }
+  @keyframes cloud-drift { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; max-width: 100%; }
+  .feature-nav { display: flex; align-items: center; justify-content: center; gap: 8px; padding-block: 6px; }
+  .feature-nav button, .pause { flex: none; border: 0; border-radius: 999px; font: inherit; cursor: pointer; color: var(--ink); }
+  .feature-nav button { position: relative; isolation: isolate; overflow: hidden; background: white; padding: 10px 18px; box-shadow: 0 2px 9px #172a3f12; }
+  .feature-nav button[aria-pressed=true] { font-weight: 600; }
+  .pill-fill { position: absolute; inset: 0; z-index: -1; background: #e5e7e9; transform-origin: left; animation: fill-feature 6.5s linear forwards; }
+  @keyframes fill-feature { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .pause { width: 36px; height: 36px; background: #f4f5f6; font-size: 13px; }
+  .passage { grid-area: 1 / 1; visibility: hidden; }
+  .passage[aria-hidden=false] { visibility: visible; animation: reveal-feature 240ms ease-out; }
+  .passage h2 { margin-bottom: 12px; }
+  .passage p { color: var(--ink2); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+  @keyframes reveal-feature { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 767px) {
+    .passage p { font-size: 16px; }
+    .feature-nav button { font-size: 14px; padding: 8px 12px; }
+  }
+  @media (max-width: 540px) {
+    .feature-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .controls { gap: 12px; }
+  }
+  @media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+    & { grid-template-columns: 1fr 0.65fr; grid-template-rows: 1fr auto; }
+    .intro { align-self: center; }
+    .sky { grid-column: 2; grid-row: 1 / 3; }
+    .controls { grid-column: 1; flex-wrap: wrap; }
+    .feature-nav { flex-wrap: wrap; }
+    .passage h2 { font-size: 24px; line-height: 1.25; }
+    .passage p { font-size: 14px; }
 
-  .stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    width: min(920px, 100% - 64px);
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(48px, 7vw, 100px);
-    align-items: center;
-    padding-block: 62px 26px;
   }
-  .choices { grid-area: 1 / 1; }
-  .row { border-bottom: 1px solid #e4e7eb; }
-  .row:first-child { border-top: 1px solid #e4e7eb; }
-  button {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; padding: clamp(10px, 1.8vh, 20px) 0;
-    border: 0; background: transparent; color: #74808c;
-    text-align: left; font: inherit; font-weight: 650;
-    font-size: clamp(24px, 2.7vw, 38px); line-height: 1.2;
-    letter-spacing: -.04em; cursor: pointer;
-  }
-  button[aria-pressed='true'] { color: var(--ink); }
-  button span { font-size: .72em; font-weight: 400; }
-  .detail { margin: 0; padding-bottom: 18px; font-size: 16px; line-height: 1.6; color: var(--ink2); }
-  .device { grid-area: 1 / 2; width: min(332px, 100%, calc((100svh - 96px) / 2.05)); }
-  .device > div { width: 100%; margin: 0; }
-  .mobile-detail { display: none; }
-  @media (max-width: 760px) {
-    .stage {
-      width: 100%; padding: 68px 16px 16px;
-      grid-template: auto auto auto / 1fr; justify-items: center;
-      align-content: safe center; gap: 16px; overflow: clip;
-    }
-    .choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 12px; }
-    .row, .row:first-child { border: 0; }
-    button { font-size: 14px; padding: 9px 0; border-bottom: 2px solid transparent; }
-    button[aria-pressed='true'] { border-color: currentColor; }
-    button span, .detail { display: none; }
-    .mobile-detail { display: block; grid-row: 2; margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: center; color: var(--ink); }
-    .device { grid-area: 3 / 1; width: min(300px, 70vw); }
-  }
-  @media (prefers-reduced-motion: reduce), (max-height: 540px) {
-    height: auto;
-    .stage { position: static; height: auto; padding-block: 64px; }
-    .device { width: min(300px, 70vw, 100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .passage, .cloud { animation: none; }
   }
 `;
 
 export default function PhoneStory() {
-  const [open, setOpen] = useState(0);
-  const track = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const headlines = ['내 항공편을 바로 찾아보세요', '보안검색 줄을 미리 살펴보세요', '빈자리부터 주차 요금까지', '출발 알림은 원하는 시간에'];
+  const chips = ['✈️ 운항정보', '🧳 공항 혼잡도', '🅿️ 주차 안내', '🎫 내 항공권'];
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!track.current || !stage.current) return;
-      const style = getComputedStyle(stage.current);
-      if (style.position !== 'sticky') return;
-      const distance = Math.max(1, track.current.offsetHeight - stage.current.offsetHeight);
-      const progress = Math.max(0, -track.current.getBoundingClientRect().top / distance);
-      setOpen(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    preference.addEventListener('change', schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      preference.removeEventListener('change', schedule);
-    };
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => setPaused(motion.matches);
+    syncMotion();
+    motion.addEventListener('change', syncMotion);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (nav.current) observer.observe(nav.current);
+    return () => { observer.disconnect(); motion.removeEventListener('change', syncMotion); };
   }, []);
 
-  function select(index: number) {
-    if (!track.current || !stage.current || index === open) return;
-    setOpen(index);
-    const style = getComputedStyle(stage.current);
-    if (style.position === 'sticky') {
-      const start = window.scrollY + track.current.getBoundingClientRect().top - parseFloat(style.top);
-      const distance = track.current.offsetHeight - stage.current.offsetHeight;
-      window.scrollTo({ top: start + distance * (index + 0.5) / steps.length, behavior: 'instant' });
-    }
-  }
+  const [pageVisible, setPageVisible] = useState(true);
+  useEffect(() => {
+    const sync = () => setPageVisible(!document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
 
   return (
-    <Story ref={track} id="phone-story" aria-label="산들 앱 기능">
-      <div className="stage" ref={stage}>
-        <div className="choices" role="group" aria-label="기능 선택">
-          {steps.map(([label, first, second], index) => (
-            <div className="row" key={label}>
-              <button type="button" aria-pressed={open === index} onClick={() => select(index)}>
-                {label}<span aria-hidden="true">{open === index ? '−' : '+'}</span>
-              </button>
-              {open === index && <p className="detail">{first} {second}</p>}
-            </div>
-          ))}
-        </div>
-        <p className="mobile-detail">{steps[open][1]}<br />{steps[open][2]}</p>
+    <Features className="landing-grid" id="phone-story" aria-label="산들 기능 소개">
+      <div className="intro" id="feature-description">
+        {features.map(([title, text], index) => (
+          <div className="passage" key={title} aria-hidden={index !== selected}>
+            <h2>{headlines[index]}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+      <div className="sky" aria-hidden="true">
+        <span className="cloud far-left" /><span className="cloud near-left" />
+        <span className="cloud near-right" /><span className="cloud far-right" />
         <div className="device"><PhoneMockup /></div>
       </div>
-    </Story>
+      <div className="controls">
+        <div className="feature-nav" ref={nav} role="group" aria-label="기능 선택">
+          {features.map(([title], index) => (
+            <button key={title} type="button" aria-label={title} aria-pressed={selected === index}
+              aria-controls="feature-description" onClick={() => { setSelected(index); setPaused(true); }}>
+              {selected === index && (
+                <span aria-hidden="true" className="pill-fill"
+                  style={{ animationPlayState: visible && pageVisible && !paused ? 'running' : 'paused' }}
+                  onAnimationEnd={() => setSelected((index + 1) % features.length)} />
+              )}
+              {chips[index]}
+            </button>
+          ))}
+        </div>
+        <button className="pause" type="button" aria-label={paused ? '자동 재생' : '자동 전환 일시정지'}
+          onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
+      </div>
+    </Features>
   );
 }

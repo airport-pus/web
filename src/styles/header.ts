@@ -92,15 +92,6 @@ export const SiteHeader = styled.header`
       font-size: 14px;
     }
   }
-  :where(&).top .wrap {
-    width: 100%;
-    max-width: 1360px;
-    margin-inline: auto;
-    padding-inline: 20px;
-  }
-  @media (max-width:991px) {
-    :where(&).top .wrap { padding-inline: 24px; }
-  }
   @media (min-width:1281px) {
     :where(&).top .brand { padding-left: 5px; }
   }

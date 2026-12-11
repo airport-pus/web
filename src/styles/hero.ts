@@ -165,3 +165,31 @@ export const HeroIntro = styled.section`
     :where(&).hero-intro h1 { max-width: 570px; }
   }
 `;
+
+export const HeroFrame = styled.div`
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  > .hero-intro { justify-self: stretch; }
+  @media (min-width: 1401px) { > .hero-intro { width: 100%; } }
+  height: calc(100svh - 60px);
+  padding-bottom: clamp(16px, 3svh, 32px);
+`;
+
+export const HeroPlaceholder = styled.div`
+  max-width: 1320px;
+  width: 100%;
+  max-height: 700px;
+  margin: 0 auto;
+  border-radius: 32px;
+  background: #f3f4f6;
+
+  @media (max-width: 1400px) {
+    width: calc(100% - 80px);
+    margin-inline: auto;
+  }
+  @media (max-width: 800px) {
+    width: calc(100% - 40px);
+    border-radius: 24px;
+  }
+`;

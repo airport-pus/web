@@ -44,6 +44,15 @@ export const GlobalStyles = createGlobalStyle`
     margin: 0 auto;
     padding: 0 24px;
   }
+  .landing-grid {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (max-width:991px) {
+    .landing-grid { padding-inline: 24px; }
+  }
   :focus-visible {
     outline: 2px solid #3182f6;
     outline-offset: 5px;
