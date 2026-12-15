@@ -14,7 +14,7 @@ const features = [
 ];
 
 const Features = styled.section`
-  margin-block: clamp(64px, 7vw, 112px);
+  margin-block: 60px;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: calc(100svh - 60px);
@@ -54,7 +54,8 @@ const Features = styled.section`
   .pill-fill { position: absolute; inset: 0; z-index: -1; background: #e5e7e9; transform-origin: left; animation: fill-feature 6.5s linear forwards; }
   @keyframes fill-feature { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .pause { width: 36px; height: 36px; background: #f4f5f6; font-size: 13px; }
-  .passage { grid-area: 1 / 1; visibility: hidden; }
+  .feature-label { color: var(--blue); font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .passage { grid-area: 2 / 1; visibility: hidden; }
   .passage[aria-hidden=false] { visibility: visible; animation: reveal-feature 240ms ease-out; }
   .passage h2 { margin-bottom: 12px; }
   .passage p { color: var(--ink2); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
@@ -111,6 +112,7 @@ export default function PhoneStory() {
   return (
     <Features className="landing-grid" id="phone-story" aria-label="산들 기능 소개">
       <div className="intro" id="feature-description">
+        <span className="feature-label">Features</span>
         {features.map(([title, text], index) => (
           <div className="passage" key={title} aria-hidden={index !== selected}>
             <h2>{headlines[index]}</h2>

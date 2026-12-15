@@ -3,7 +3,7 @@ import { storeLinks } from '../src/store-links';
 
 export default function LandingEndingSection({ children }: React.PropsWithChildren) {
   return (
-    <LandingEnding>
+    <LandingEnding id="download-section">
       <section aria-labelledby="closing-title" className="closing-panel">
         <div className="closing-content">
           <h2 id="closing-title">다음 출발은,<br />산들과 함께.</h2>

@@ -4,15 +4,17 @@ import styled from 'styled-components';
 export const LandingEnding = styled.div`
   display: grid;
   grid-template-rows: 1fr auto;
+  margin-top: 60px;
+  min-height: calc(100svh - 60px);
 
   background: #fff;
 
   .closing-panel {
     display: grid;
     place-items: center;
-    padding:150px 20px;
+    padding: clamp(48px, 10svh, 150px) 20px;
   }
-  @media(max-width:760px){.closing-panel{padding:110px 16px}}
+  @media (max-width: 760px) { .closing-panel { padding: 32px 16px; } }
   .closing-content p {margin:18px 0 32px;color:#4e5968;font-size:19px}
   .closing-content { text-align: center; }
   .closing-content h2 {
