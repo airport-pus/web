@@ -78,3 +78,10 @@ npm run check:styles -- compare /tmp/sandeul-style-baseline http://127.0.0.1:517
 - `src/scenes/`에는 Three.js 장면이 있습니다. 첫 화면의 카메라는 `hero-scene.ts`, 집과 두 여행자 모델의 배치는 `home-scene.ts`, 세 기능 카드의 애니메이션은 `feature-scenes.ts`에서 수정합니다.
 - `src/features/travel-showcase/`에는 운항정보·혼잡도·주차 카드의 문구, 컴포넌트, 스타일과 대체 영상 플레이어가 있습니다. 3D를 표시할 수 없는 환경에서는 `public/assets/feature-playback/`의 영상을 재생합니다.
 - 스토어 출시 후 공식 다운로드 주소는 `src/store-links.ts`에서 설정합니다.
+
+### 첫 화면 · 여행 지도 · 푸터
+
+- 첫 화면(`app/SkyHero.tsx`, `src/scenes/cloud-sea.ts`): 구름바다는 이미지나 영상이 아니라 셰이더로 그린다. 느린 기기에서는 구름 해상도를 자동으로 낮추고, 화면 밖에서는 멈춘다.
+- 여행 지도(`app/TravelStory.tsx`): `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선이고 항로는 대권 경로다. 친구 이름과 일정, 여행 도장은 소개용 예시다.
+- 푸터(`app/NightSky.tsx`): `public/assets/bright-stars.json`의 실제 별 위치로 접속 시각의 서울 남쪽 하늘을 그리고, 300배 빠르게 흐른다.
+- 모션 줄이기 설정에서는 세 장면 모두 정지 화면으로 표시한다.
