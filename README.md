@@ -81,7 +81,7 @@ npm run check:styles -- compare /tmp/sandeul-style-baseline http://127.0.0.1:517
 
 ### 첫 화면 · 여행 지도 · 푸터
 
-- 첫 화면(`app/FlapHero.tsx`): 글자가 넘어가는 공항 안내판. 운항, 보안검색, 주차 화면을 차례로 보여준다. 내용은 `boards`의 소개용 예시다.
-- 여행 지도(`app/TravelStory.tsx`): `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선이다. 스크롤 앞 절반은 친구 비행, 뒤 절반은 여행 도장이며 모두 예시다.
+- 앱 화면(`app/AppScreens.tsx`): `airport-kr-client`의 화면과 샘플 데이터를 목업용으로 옮긴 것이다. 실제 캡처가 생기면 `PhoneMockup`의 `screenSrc`로 바꾼다.
+- 첫 화면(`app/HeroPhones.tsx`): 휴대폰 세 대와 탑승 알림 하나를 보여준다.
+- 여행 지도(`app/TravelStory.tsx`): `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선이다. 친구 비행과 여행 기록은 예시다.
 - 푸터(`app/NightSky.tsx`): `public/assets/bright-stars.json`의 실제 별 위치로 접속 시각의 서울 남쪽 하늘을 그리고, 300배 빠르게 흐른다.
-- 모션 줄이기 설정에서는 안내판이 멈춘 채로 시작하고 지도와 별도 정지 화면이다.

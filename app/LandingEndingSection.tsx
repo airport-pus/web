@@ -1,4 +1,5 @@
 import { LandingEnding } from '../src/styles/landing-ending';
+import { withBasePath } from '../src/site-path';
 import { storeLinks } from '../src/store-links';
 import NightSky from './NightSky';
 
@@ -20,18 +21,19 @@ export default function LandingEndingSection({ children }: React.PropsWithChildr
     <LandingEnding id="download-section">
       <NightSky />
       <section aria-labelledby="closing-title" className="closing-panel">
-        <h2 id="closing-title">잘 다녀오세요.</h2>
-        <p>출발 알림은 산들이 챙길게요.</p>
+        <img className="app-icon" src={withBasePath('/brand/app-icon.svg')} width="88" height="88" alt="" />
+        <h2 id="closing-title">공항 가기 전,<br />산들을 열어보세요</h2>
         <div className="stores">
           {stores.map(({ key, name, icon }) => {
             const href = storeLinks[key];
             return href ? (
-              <a key={key} href={href} target="_blank" rel="noopener noreferrer">{icon}<span><small>다운로드</small>{name}</span></a>
+              <a key={key} href={href} target="_blank" rel="noopener noreferrer">{icon}{name}</a>
             ) : (
-              <button key={key} type="button" className="app-download" aria-label={`${name} 다운로드 안내`}>{icon}<span><small>출시 준비 중</small>{name}</span></button>
+              <button key={key} type="button" className="app-download" aria-label={`${name} 다운로드 안내`}>{icon}{name}</button>
             );
           })}
         </div>
+        {!storeLinks.ios && !storeLinks.android && <p>곧 출시해요. 조금만 기다려주세요.</p>}
       </section>
       {children}
     </LandingEnding>

@@ -5,6 +5,10 @@ const revealMotion = '(min-height: 540px) and (prefers-reduced-motion: no-prefer
 
 // Keep the travel story above the stationary download panel as it scrolls away.
 export const LandingMain = styled.main`
+  /* 투명한 헤더 뒤까지 흰 바탕을 잇는다. 푸터의 어두운 바탕이 비치지 않게 한다. */
+  margin-top: -60px;
+  padding-top: 60px;
+
   @media ${revealMotion} {
     position: relative;
     z-index: 1;
@@ -20,7 +24,7 @@ export const LandingEnding = styled.div`
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: min(88svh, 960px);
-  background: #070c18;
+  background: #14171c;
   color: #f9fafb;
 
   @media ${revealMotion} {
@@ -47,55 +51,52 @@ export const LandingEnding = styled.div`
     width: 100%;
     height: 100%;
     pointer-events: none;
-    background: linear-gradient(#070c18 20%, #0c1a38 72%, #123068);
+    background: #14171c;
   }
   .closing-panel {
     position: relative;
     z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-content: end;
-    align-items: end;
-    column-gap: 40px;
-    width: calc(100% - 48px);
-    max-width: 1320px;
-    margin-inline: auto;
-    padding: clamp(96px, 20svh, 220px) 0 clamp(28px, 5svh, 52px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(80px, 14svh, 150px) 20px clamp(36px, 7svh, 72px);
+    text-align: center;
   }
+  .app-icon { display: block; width: 88px; height: 88px; border-radius: 22px; }
   .closing-panel h2 {
-    font-size: clamp(44px, min(7vw, 13svh), 104px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -.04em;
+    margin: 28px 0 32px;
+    font-size: clamp(34px, min(4.2vw, 7.5svh), 60px);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -.03em;
     color: #fff;
   }
-  .closing-panel p { grid-row: 2; margin: 14px 0 0; color: #a9b9d2; font-size: clamp(16px, 1.4vw, 20px); }
-  .stores { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 10px; }
+  .closing-panel p { margin: 18px 0 0; color: #9ea7b3; font-size: 15px; }
+  .stores { display: flex; justify-content: center; gap: 10px; }
   .stores > * {
     display: flex;
     align-items: center;
-    gap: 13px;
-    min-width: 176px;
-    min-height: 64px;
-    padding: 0 22px 0 18px;
-    border: 1px solid rgb(255 255 255 / 34%);
-    border-radius: 12px;
-    background: #000;
+    justify-content: center;
+    gap: 10px;
+    min-width: 168px;
+    min-height: 58px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 16px;
+    background: #2b303a;
     color: #fff;
-    font: 600 20px/1.15 Pretendard, sans-serif;
-    letter-spacing: -.01em;
-    text-align: left;
+    font: 600 17px/1 Pretendard, sans-serif;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-    transition: border-color 160ms ease-out, background 160ms ease-out;
+    transition: background 160ms ease-out;
   }
-  .stores small { display: block; margin-bottom: 2px; color: #c3cad6; font-size: 12px; font-weight: 500; letter-spacing: 0; }
-  .stores > *:hover { border-color: #fff; background: #16181c; }
-  .stores svg { flex: none; width: 26px; height: 28px; }
-  @media (max-width: 800px) {
-    .closing-panel { grid-template-columns: 1fr; width: calc(100% - 40px); }
-    .stores { grid-column: 1; grid-row: 3; margin-top: 30px; }
-    .stores > * { flex: 1; min-width: 0; min-height: 60px; gap: 10px; padding: 0 12px; font-size: clamp(14px, 4.3vw, 18px); white-space: nowrap; }
-    .stores svg { width: 22px; }
+  .stores > *:hover { background: #3a404c; }
+  .stores svg { flex: none; width: 20px; height: 22px; }
+  @media (max-width: 540px) {
+    .stores { width: 100%; max-width: 360px; }
+    .stores > * { flex: 1; min-width: 0; min-height: 54px; padding: 0 10px; font-size: 15px; }
+    .app-icon { width: 76px; height: 76px; border-radius: 19px; }
   }
 `;
