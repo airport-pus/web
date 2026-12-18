@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { withBasePath } from '../src/site-path';
 import { landingTitle } from '../src/styles/hero';
@@ -11,39 +11,37 @@ const Story = styled.section`
   font-family: 'Sandeul Pretendard', Pretendard, sans-serif;
   h2 { ${landingTitle} font-family: inherit; }
   .lead { margin: 6px 0 clamp(28px, 5svh, 48px); color: #4e5968; font-size: 18px; line-height: 1.6; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cards { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: start; }
 
   article {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     overflow: hidden;
-    height: 780px;
-    padding: 36px 24px 24px;
-    border-radius: 32px;
-    background: #e9ecf0;
+    border-radius: 28px;
+    background: #f2f4f6;
+    /* 흰 육지가 카드 가장자리에 닿아도 카드 모양이 보이게 한다. outline은 지도 위에 그려진다. */
+    outline: 1px solid #e5e8eb;
+    outline-offset: -1px;
   }
-  h3 { padding-inline: 12px; color: #191f28; font-size: 28px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; }
-  svg.map { position: absolute; z-index: -1; inset: 64px 0 auto; width: 100%; height: 440px; overflow: visible; }
+  h3 { position: absolute; z-index: 1; top: 30px; left: 32px; margin: 0; color: #191f28; font-size: 26px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; }
+  .mapbox { height: 540px; background: #e9ecf0; }
+  svg.map { display: block; width: 100%; height: 100%; }
 
   .route { fill: none; stroke: #3182f6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 8; }
   .end { fill: #fff; stroke: #3182f6; stroke-width: 3.5; }
-  .city { fill: #6b7684; font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
-  .pin circle { stroke: #fff; stroke-width: 4; }
-  .pin { filter: drop-shadow(0 2px 6px rgb(0 0 0 / 12%)); }
-  .visit rect, .visit path { fill: #333d4b; }
-  .visit text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; }
+  .city { fill: #4e5968; font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .pin circle { stroke: #fff; stroke-width: 3; }
+  .visit circle { fill: #191f28; stroke: #fff; stroke-width: 3; }
+  .visit text { fill: #191f28; font-size: 17px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 
-  .sheet { margin: 0; padding: 8px 22px; border-radius: 24px; background: #fff; list-style: none; }
-  .sheet li { display: flex; align-items: center; gap: 14px; padding: 13px 0; color: #6b7684; font-size: 15px; line-height: 1.4; }
+  .sheet { margin: 0; padding: 6px 32px 14px; border-top: 1px solid #e5e8eb; list-style: none; }
+  .sheet li { display: flex; align-items: center; gap: 14px; padding: 14px 0; color: #6b7684; font-size: 15px; line-height: 1.4; }
+  .sheet li + li { border-top: 1px solid #e5e8eb; }
   .sheet strong { display: block; color: #191f28; font-size: 17px; font-weight: 600; }
   .sheet .left { margin-left: auto; color: #3182f6; font-weight: 600; white-space: nowrap; }
   .face { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
   .face img { width: 28px; height: 28px; object-fit: contain; }
   .group { display: flex; margin-left: auto; }
-  .group .face { width: 36px; height: 36px; border: 2.5px solid #fff; box-sizing: content-box; }
+  .group .face { width: 36px; height: 36px; border: 2.5px solid #f2f4f6; box-sizing: content-box; }
   .group .face + .face { margin-left: -12px; }
   .group img { width: 22px; height: 22px; }
 
@@ -55,15 +53,16 @@ const Story = styled.section`
   }
   @media (max-width: 900px) {
     .cards { grid-template-columns: 1fr; gap: 16px; }
-    article { height: 660px; padding: 28px 14px 14px; border-radius: 24px; }
-    h3 { font-size: 23px; }
-    svg.map { inset: 84px 0 auto; height: 330px; }
-    .sheet { padding: 6px 16px; border-radius: 20px; }
+    article { border-radius: 24px; }
+    h3 { top: 24px; left: 22px; font-size: 22px; }
+    .mapbox { height: 420px; }
+    .city, .visit text { font-size: 20px; }
+    .sheet { padding: 4px 22px 10px; }
     .lead { font-size: 16px; }
     padding-block: 72px 56px;
   }
   @media (max-width: 400px) {
-    .sheet { padding: 4px 14px; }
+    .sheet { padding: 4px 18px 8px; }
     .sheet li { gap: 10px; font-size: 13px; }
     .sheet strong { font-size: 16px; }
     .sheet li > span:not(.face, .group, .left) { white-space: nowrap; }
@@ -111,19 +110,13 @@ function Face({ index }: { index: number }) {
   return <span className="face" style={{ background: color }}><img src={withBasePath(`/brand/${face}.webp`)} alt="" /></span>;
 }
 function Map({ children }: React.PropsWithChildren) {
-  // 지도 위아래를 카드 바탕으로 흐리게 해 흰 육지가 카드 모서리와 섞이지 않게 한다.
-  const id = useId();
   return (
-    <svg className="map" viewBox="650 60 500 480" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".2" stopColor="#fff" /><stop offset=".85" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-        <mask id={`${id}m`} maskContentUnits="userSpaceOnUse"><rect x="0" y="60" width="1600" height="480" fill={`url(#${id}g)`} /></mask>
-      </defs>
-      <image href={withBasePath('/assets/travel-map.svg')} x="-40" y="-560" width="1520" height="1500" mask={`url(#${id}m)`} />
-      {children}
-    </svg>
+    <div className="mapbox">
+      <svg className="map" viewBox="650 0 500 550" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <image href={withBasePath('/assets/travel-map.svg')} x="-40" y="-560" width="1520" height="1500" />
+        {children}
+      </svg>
+    </div>
   );
 }
 
@@ -171,14 +164,11 @@ export default function TravelStory() {
           <article>
             <h3>함께 다녀온 여행은<br />지도에 차곡차곡</h3>
             <Map>
-              {visits.map(({ city, at }, index) => {
-                const width = city.length * 15 + 26;
-                return (
-                  <g key={city} className="visit" transform={`translate(${at[0]} ${at[1]})`} style={{ '--wait': `${index * 130}ms` } as React.CSSProperties}>
-                    <g><rect x={-width / 2} y="-45" width={width} height="35" rx="10" /><path d="M-7-12H7L0-2Z" /><text y="-22">{city}</text></g>
-                  </g>
-                );
-              })}
+              {visits.map(({ city, at }, index) => (
+                <g key={city} className="visit" transform={`translate(${at[0]} ${at[1]})`} style={{ '--wait': `${index * 130}ms` } as React.CSSProperties}>
+                  <g><circle r="7" /><text x="14" y="6">{city}</text></g>
+                </g>
+              ))}
             </Map>
             <ul className="sheet" aria-label="여행 기록 예시">
               {trips.map(({ place, when, who }) => (
