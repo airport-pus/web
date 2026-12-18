@@ -1,9 +1,10 @@
 import { HeroFrame, HeroIntro, HeroPlaceholder } from '../src/styles/hero';
+import { LandingMain } from '../src/styles/landing-ending';
 import ProductStorySection from './ProductStorySection';
 
 export default function AppLanding() {
   return (
-    <main>
+    <LandingMain>
       <HeroFrame>
         <HeroIntro className="hero-intro">
           <h1>
@@ -23,6 +24,6 @@ export default function AppLanding() {
         <HeroPlaceholder aria-hidden="true" />
       </HeroFrame>
       <ProductStorySection />
-    </main>
+    </LandingMain>
   );
 }

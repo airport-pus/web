@@ -13,8 +13,15 @@ const features = [
   ['내 항공권', '원하는 시간에 출발 알림을 받으세요.'],
 ];
 
-const Features = styled.section`
+const FeatureTrack = styled.div`
   margin-block: 60px;
+  @media (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+    height: calc(100svh - 60px + ${features.length * 36}svh);
+    & > section { position: sticky; top: 60px; }
+  }
+`;
+
+const Features = styled.section`
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: calc(100svh - 60px);
@@ -84,6 +91,7 @@ const Features = styled.section`
 `;
 
 export default function PhoneStory() {
+  const track = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -101,6 +109,36 @@ export default function PhoneStory() {
     return () => { observer.disconnect(); motion.removeEventListener('change', syncMotion); };
   }, []);
 
+  useEffect(() => {
+    const container = track.current!;
+    const panel = container.firstElementChild!;
+    let frame = 0;
+    let previous = 0;
+    function syncStep() {
+      frame = 0;
+      const distance = container.clientHeight - panel.clientHeight;
+      if (distance <= 0) return;
+      const progress = (60 - container.getBoundingClientRect().top) / distance;
+      const step = Math.max(0, Math.min(features.length - 1, Math.floor(progress * features.length)));
+      // Leave manual selections and timed playback alone within a step.
+      if (step !== previous) {
+        previous = step;
+        setSelected(step);
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(syncStep);
+    }
+    const resize = new ResizeObserver(schedule);
+    resize.observe(container);
+    window.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      resize.disconnect();
+      window.removeEventListener('scroll', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const [pageVisible, setPageVisible] = useState(true);
   useEffect(() => {
     const sync = () => setPageVisible(!document.hidden);
@@ -110,38 +148,40 @@ export default function PhoneStory() {
   }, []);
 
   return (
-    <Features className="landing-grid" id="phone-story" aria-label="산들 기능 소개">
-      <div className="intro" id="feature-description">
-        <span className="feature-label">Features</span>
-        {features.map(([title, text], index) => (
-          <div className="passage" key={title} aria-hidden={index !== selected}>
-            <h2>{headlines[index]}</h2>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
-      <div className="sky" aria-hidden="true">
-        <span className="cloud far-left" /><span className="cloud near-left" />
-        <span className="cloud near-right" /><span className="cloud far-right" />
-        <div className="device"><PhoneMockup /></div>
-      </div>
-      <div className="controls">
-        <div className="feature-nav" ref={nav} role="group" aria-label="기능 선택">
-          {features.map(([title], index) => (
-            <button key={title} type="button" aria-label={title} aria-pressed={selected === index}
-              aria-controls="feature-description" onClick={() => { setSelected(index); setPaused(true); }}>
-              {selected === index && (
-                <span aria-hidden="true" className="pill-fill"
-                  style={{ animationPlayState: visible && pageVisible && !paused ? 'running' : 'paused' }}
-                  onAnimationEnd={() => setSelected((index + 1) % features.length)} />
-              )}
-              {chips[index]}
-            </button>
+    <FeatureTrack ref={track} id="phone-story">
+      <Features className="landing-grid" aria-label="산들 기능 소개">
+        <div className="intro" id="feature-description">
+          <span className="feature-label">Features</span>
+          {features.map(([title, text], index) => (
+            <div className="passage" key={title} aria-hidden={index !== selected}>
+              <h2>{headlines[index]}</h2>
+              <p>{text}</p>
+            </div>
           ))}
         </div>
-        <button className="pause" type="button" aria-label={paused ? '자동 재생' : '자동 전환 일시정지'}
-          onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
-      </div>
-    </Features>
+        <div className="sky" aria-hidden="true">
+          <span className="cloud far-left" /><span className="cloud near-left" />
+          <span className="cloud near-right" /><span className="cloud far-right" />
+          <div className="device"><PhoneMockup /></div>
+        </div>
+        <div className="controls">
+          <div className="feature-nav" ref={nav} role="group" aria-label="기능 선택">
+            {features.map(([title], index) => (
+              <button key={title} type="button" aria-label={title} aria-pressed={selected === index}
+                aria-controls="feature-description" onClick={() => { setSelected(index); setPaused(true); }}>
+                {selected === index && (
+                  <span aria-hidden="true" className="pill-fill"
+                    style={{ animationPlayState: visible && pageVisible && !paused ? 'running' : 'paused' }}
+                    onAnimationEnd={() => setSelected((index + 1) % features.length)} />
+                )}
+                {chips[index]}
+              </button>
+            ))}
+          </div>
+          <button className="pause" type="button" aria-label={paused ? '자동 재생' : '자동 전환 일시정지'}
+            onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
+        </div>
+      </Features>
+    </FeatureTrack>
   );
 }

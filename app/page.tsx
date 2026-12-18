@@ -1,6 +1,7 @@
 import { withBasePath } from '../src/site-path';
 import { SiteHeader } from '../src/styles/header';
 import AppLanding from './AppLanding';
+import FooterWordmark from './FooterWordmark';
 import LandingEndingSection from './LandingEndingSection';
 import { SiteFooter } from '../src/styles/footer';
 import { Toast } from '../src/styles/toast';
@@ -29,20 +30,19 @@ export default function HomePage() {
       <LandingEndingSection>
         <SiteFooter>
           <div className="section-shell">
-            <img src={withBasePath('/brand/sandeul.svg')} width="90" height="24" alt="Sandeul" />
-            <div className="footer-info">
-              <div className="contact">
-                <a href="mailto:contact@sandeul.app">E. contact@sandeul.app</a>
-              </div>
+            <div className="footer-brand">
+              <img src={withBasePath('/brand/sandeul.svg')} width="100" height="26" alt="Sandeul" />
               <span>© 2026 Sandeul. All rights reserved.</span>
             </div>
             <nav aria-label="서비스 정보">
+              <a href="mailto:contact@sandeul.app">contact@sandeul.app</a>
               <a href={withBasePath('/data')}>데이터 안내</a>
               <a href="https://github.com/airport-pus/web" target="_blank" rel="noopener noreferrer">
                 개발자 GitHub ↗
               </a>
             </nav>
           </div>
+          <FooterWordmark />
         </SiteFooter>
       </LandingEndingSection>
       <Toast id="ai-toast" role="status" aria-live="polite"></Toast>
