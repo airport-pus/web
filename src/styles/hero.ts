@@ -142,7 +142,9 @@ export const HeroIntro = styled.section`
     :where(&) .hero-desc {
       font-size: 14px;
       margin-bottom: 20px;
+      text-wrap: pretty;
     }
+    :where(&) .hero-desc br { display: none; }
     :where(&) .hero-action .download {
       font-size: 14px;
       padding: 12px 21px;

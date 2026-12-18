@@ -15,7 +15,7 @@ export default function AppLanding() {
           </h1>
           <div className="hero-action">
             <p className="hero-desc">
-              비행기 출발과 도착 시간부터 공항 혼잡도, 주차 정보까지
+              비행기 출발과 도착 시간부터 공항 혼잡도, 주차 정보까지{' '}
               <br />
               여행에 필요한 국내 공항 정보를 한곳에 모아, 산들과 가볍게 출발하세요.
             </p>

@@ -60,7 +60,7 @@ const Features = styled.section`
   .controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; max-width: 100%; }
   .feature-nav { display: flex; align-items: center; justify-content: center; gap: 8px; padding-block: 6px; }
   .feature-nav button, .pause { flex: none; border: 0; border-radius: 999px; font: inherit; cursor: pointer; color: var(--ink); }
-  .feature-nav button { position: relative; isolation: isolate; overflow: hidden; background: white; padding: 10px 18px; box-shadow: 0 2px 9px #172a3f12; }
+  .feature-nav button { white-space: nowrap; position: relative; isolation: isolate; overflow: hidden; background: white; padding: 10px 18px; box-shadow: 0 2px 9px #172a3f12; }
   .feature-nav button[aria-pressed=true] { font-weight: 600; }
   .pill-fill { position: absolute; inset: 0; z-index: -1; background: #e5e7e9; transform-origin: left; animation: fill-feature 6.5s linear forwards; }
   @keyframes fill-feature { from { transform: scaleX(0); } to { transform: scaleX(1); } }

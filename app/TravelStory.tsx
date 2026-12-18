@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import styled from 'styled-components';
 import { withBasePath } from '../src/site-path';
 import { landingTitle } from '../src/styles/hero';
@@ -61,6 +61,18 @@ const Story = styled.section`
     svg.map { inset: 84px 0 auto; height: 330px; }
     .sheet { padding: 6px 16px; border-radius: 20px; }
     .lead { font-size: 16px; }
+    padding-block: 72px 56px;
+  }
+  @media (max-width: 400px) {
+    .sheet { padding: 4px 14px; }
+    .sheet li { gap: 10px; font-size: 13px; }
+    .sheet strong { font-size: 16px; }
+    .sheet li > span:not(.face, .group, .left) { white-space: nowrap; }
+    .sheet .left { font-size: 13px; }
+    .face { width: 38px; height: 38px; }
+    .face img { width: 24px; height: 24px; }
+    .group .face { width: 30px; height: 30px; }
+    .group img { width: 19px; height: 19px; }
   }
 `;
 
@@ -100,9 +112,17 @@ function Face({ index }: { index: number }) {
   return <span className="face" style={{ background: color }}><img src={withBasePath(`/brand/${face}.webp`)} alt="" /></span>;
 }
 function Map({ children }: React.PropsWithChildren) {
+  // 지도 위아래를 카드 바탕으로 흐리게 해 흰 육지가 카드 모서리와 섞이지 않게 한다.
+  const id = useId();
   return (
     <svg className="map" viewBox="650 60 500 480" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-      <image href={withBasePath('/assets/travel-map.svg')} x="-40" y="-560" width="1520" height="1500" />
+      <defs>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".2" stopColor="#fff" /><stop offset=".85" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}m`} maskContentUnits="userSpaceOnUse"><rect x="0" y="60" width="1600" height="480" fill={`url(#${id}g)`} /></mask>
+      </defs>
+      <image href={withBasePath('/assets/travel-map.svg')} x="-40" y="-560" width="1520" height="1500" mask={`url(#${id}m)`} />
       {children}
     </svg>
   );
