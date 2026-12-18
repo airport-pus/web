@@ -75,11 +75,14 @@ export const FlapHeroLayout = styled.section`
   .foot p { margin: 0; font-size: clamp(16px, 1.35vw, 20px); font-weight: 500; line-height: 1.5; }
   .foot small { display: block; color: #c9dcfa; font-size: 13px; font-weight: 400; }
   .foot small button { border: 0; padding: 6px 4px; background: none; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .foot > button {
+  .foot > a {
     flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: 56px;
     padding: 0 30px;
-    border: 0;
+    text-decoration: none;
     border-radius: 6px;
     background: #fff;
     color: #0f3f8f;
@@ -87,18 +90,19 @@ export const FlapHeroLayout = styled.section`
     cursor: pointer;
     transition: background 160ms ease-out;
   }
-  .foot > button:hover { background: #ffd044; color: #2b2205; }
+  .foot > a:hover { background: #ffd044; color: #2b2205; }
   :focus-visible { outline-color: #fff; }
 
   @media (max-width: 800px) {
-    --u: min(100vw / 15.6, (100svh - 236px) / 17.75);
+    --u: min(100vw / 15.6, (100svh - 236px) / 21.25);
     --big: 3;
     --shift: 0;
     .wide { display: none; }
     .narrow { display: flex; }
-    .small { font-weight: 700; }
+    .small, .fill { --h: calc(var(--u) * 2); }
+    .small { --fs: calc(var(--u) * .8); font-weight: 700; }
     .small .extra { display: none; }
     .foot { flex-direction: column; align-items: stretch; gap: 14px; padding-block: 16px 20px; }
-    .foot > button { min-height: 54px; }
+    .foot > a { min-height: 54px; }
   }
 `;

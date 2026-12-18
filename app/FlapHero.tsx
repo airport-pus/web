@@ -34,7 +34,7 @@ function linesOf(index: number) {
     ...rows.map(row => ({ letters: lay(row), tone: row[4] ?? '' })),
   ];
 }
-const toneAt = (tone: string, column: number) => (column >= 17 ? tone : '');
+const toneAt = (tone: string, column: number, letter: string) => (column >= 17 && letter !== ' ' ? tone : '');
 
 function Cell({ letter, tone = '', extra = false }: { letter: string; tone?: string; extra?: boolean }) {
   const color = letter === MASCOT ? 'calm' : tone;
@@ -141,7 +141,7 @@ export default function FlapHero() {
       section.querySelectorAll('.small').forEach((row, line) => {
         row.querySelectorAll<HTMLElement>('.cell').forEach((cell, column) => {
           const letter = lines[line].letters[column];
-          const tone = toneAt(lines[line].tone, column);
+          const tone = toneAt(lines[line].tone, column, letter);
           if (letter !== cell.dataset.letter || tone !== cell.dataset.tone) void flip(cell, letter, tone, line * 90 + column * 24, 2);
         });
       });
@@ -162,7 +162,7 @@ export default function FlapHero() {
         ))}
         {linesOf(0).map(({ letters, tone }, line) => (
           <div key={line} className="row small">
-            {letters.map((letter, i) => <Cell key={i} letter={letter} tone={toneAt(tone, i)} extra={i >= 10 && i < 15} />)}
+            {letters.map((letter, i) => <Cell key={i} letter={letter} tone={toneAt(tone, i, letter)} extra={i >= 10 && i < 15} />)}
           </div>
         ))}
       </div>
@@ -175,7 +175,7 @@ export default function FlapHero() {
             <button type="button" onClick={() => setPaused(value => !value)}>{paused ? '안내판 넘기기' : '안내판 멈추기'}</button>
           </small>
         </p>
-        <button type="button" className="app-download">앱 다운로드</button>
+        <a href="#download-section">앱 다운로드</a>
       </div>
     </FlapHeroLayout>
   );

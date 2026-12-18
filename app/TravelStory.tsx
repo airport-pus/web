@@ -31,9 +31,9 @@ const Story = styled.section`
   .where { font-size: 15px; font-weight: 500; fill: #e2edfd; }
   .home { fill: #fff; font-size: 17px; font-weight: 700; }
   .halo { paint-order: stroke; stroke: #0d469f; stroke-width: 5px; stroke-linejoin: round; stroke-opacity: .75; }
-  .tag { transition: opacity 220ms ease-out; }
-  [data-view='trips'] .flight { opacity: .16; }
-  [data-view='trips'] .tag { opacity: 0; }
+  .tag, .plane, .goal { transition: opacity 220ms ease-out; }
+  [data-view='trips'] .flight { opacity: .2; }
+  [data-view='trips'] :is(.tag, .plane, .goal) { opacity: 0; }
 
   .stamp > g { transition: opacity 90ms linear, transform 230ms cubic-bezier(.2, .9, .25, 1); }
   .stamp:not([data-on]) > g { opacity: 0; transform: scale(1.4); }
@@ -175,7 +175,7 @@ export default function TravelStory() {
             <g key={name} className="flight">
               <path className="ahead" d={path} />
               <path className="flown" d={path} strokeDasharray="0 9999" />
-              <circle cx={goal[0]} cy={goal[1]} r="4.5" fill="#fff" />
+              <circle className="goal" cx={goal[0]} cy={goal[1]} r="4.5" fill="#fff" />
               <path className="plane" d={PLANE} fill="#fff" stroke="#0d469f" strokeWidth="5" paintOrder="stroke" transform={`translate(${homeX} ${homeY})`} />
               <g className="label">
                 <g className="tag">
@@ -192,8 +192,8 @@ export default function TravelStory() {
             const [x, y] = project(at);
             return (
               <g key={place} className={`stamp${wide ? ' wide' : ''}`} transform={`translate(${x} ${y}) rotate(${tilt})`}>
-                <g filter="url(#stamp-ink)">
-                  {edges[shape]}
+                <g>
+                  <g filter="url(#stamp-ink)">{edges[shape]}</g>
                   <text className="name" y={shape === 'box' ? -8 : 4}>{place}</text>
                   <text className="when" y={shape === 'box' ? 36 : 27}>{when}</text>
                 </g>
