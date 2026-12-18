@@ -17,9 +17,9 @@ export const SiteHeader = styled.header`
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
-  /* 첫 화면의 하늘 위에서는 로고와 메뉴를 흰색으로 둔다. */
-  :where(&).top.on-sky:not([data-scrolled='true']) .brand img { filter: brightness(0) invert(1); }
-  :where(&).top.on-sky:not([data-scrolled='true']) nav .mcp-connect { color: #fff; }
+  /* 첫 화면의 안내판 위에서는 로고와 메뉴를 흰색으로 둔다. */
+  :where(&).top.on-board:not([data-scrolled='true']) .brand img { filter: brightness(0) invert(1); }
+  :where(&).top.on-board:not([data-scrolled='true']) nav .mcp-connect { color: #fff; }
   :where(&).top[data-hidden='true'] {
     transform: translateY(-100%);
     pointer-events: none;

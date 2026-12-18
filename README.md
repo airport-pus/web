@@ -81,7 +81,7 @@ npm run check:styles -- compare /tmp/sandeul-style-baseline http://127.0.0.1:517
 
 ### 첫 화면 · 여행 지도 · 푸터
 
-- 첫 화면(`app/SkyHero.tsx`, `src/scenes/cloud-sea.ts`): 구름바다는 이미지나 영상이 아니라 셰이더로 그린다. 느린 기기에서는 구름 해상도를 자동으로 낮추고, 화면 밖에서는 멈춘다.
-- 여행 지도(`app/TravelStory.tsx`): `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선이고 항로는 대권 경로다. 친구 이름과 일정, 여행 도장은 소개용 예시다.
+- 첫 화면(`app/FlapHero.tsx`): 글자가 넘어가는 공항 안내판. 운항, 보안검색, 주차 화면을 차례로 보여준다. 내용은 `boards`의 소개용 예시다.
+- 여행 지도(`app/TravelStory.tsx`): `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선이다. 스크롤 앞 절반은 친구 비행, 뒤 절반은 여행 도장이며 모두 예시다.
 - 푸터(`app/NightSky.tsx`): `public/assets/bright-stars.json`의 실제 별 위치로 접속 시각의 서울 남쪽 하늘을 그리고, 300배 빠르게 흐른다.
-- 모션 줄이기 설정에서는 세 장면 모두 정지 화면으로 표시한다.
+- 모션 줄이기 설정에서는 안내판이 멈춘 채로 시작하고 지도와 별도 정지 화면이다.

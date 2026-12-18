@@ -10,7 +10,7 @@ import LandingRuntime from './LandingRuntime';
 export default function HomePage() {
   return (
     <>
-      <SiteHeader className="top on-sky">
+      <SiteHeader className="top on-board">
         <div className="wrap landing-grid">
           <a className="brand" href="#" aria-label="산들 홈">
             <img src={withBasePath('/brand/sandeul.svg')} alt="" width="250" height="64" />

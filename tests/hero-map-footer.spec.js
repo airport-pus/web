@@ -7,8 +7,10 @@ for (const width of [320, 390, 768, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('여행 전 산들에서 시작하세요.');
-    await expect(page.locator('section[data-ready] .view canvas')).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('공항 가기 전에 산들 먼저 봐요');
+    await page.getByRole('button', { name: '안내판 넘기기' }).click();
+    await expect(page.locator('.row.small .cell').nth(5)).toHaveAttribute('data-letter', '보', { timeout: 8000 });
+    await page.getByRole('button', { name: '안내판 멈추기' }).click();
 
     await page.locator('#travel').scrollIntoViewIfNeeded();
     await expect(page.locator('#travel .stamp[data-on]')).toHaveCount(4);

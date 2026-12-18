@@ -1,11 +1,11 @@
 import { LandingMain } from '../src/styles/landing-ending';
 import ProductStorySection from './ProductStorySection';
-import SkyHero from './SkyHero';
+import FlapHero from './FlapHero';
 
 export default function AppLanding() {
   return (
     <LandingMain>
-      <SkyHero />
+      <FlapHero />
       <ProductStorySection />
     </LandingMain>
   );

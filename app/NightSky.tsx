@@ -56,13 +56,6 @@ export default function NightSky() {
         const twinkle = reduced.matches ? 1 : 1 - .22 * (1 + Math.sin(time * (1.1 + star.phase) + star.phase * 40)) / 2;
         const radius = Math.max(.65, 2.3 - star.mag * .35);
         const haze = Math.min(1, up * 4);
-        if (star.mag < 1.6) {
-          const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 6);
-          glow.addColorStop(0, `rgba(${star.color},${.3 * twinkle * haze})`);
-          glow.addColorStop(1, `rgba(${star.color},0)`);
-          ctx.fillStyle = glow;
-          ctx.fillRect(x - radius * 6, y - radius * 6, radius * 12, radius * 12);
-        }
         ctx.fillStyle = `rgba(${star.color},${light * twinkle * haze})`;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, 2 * Math.PI);
@@ -71,37 +64,19 @@ export default function NightSky() {
       if (!reduced.matches) drawAircraft();
     }
 
-    // 34초마다 한 대가 높은 하늘을 가로지른다. 날개등은 켜져 있고 충돌방지등만 깜빡인다.
+    // 45초마다 한 대가 점 하나로 높은 하늘을 가로지르고, 충돌방지등이 깜빡인다.
     function drawAircraft() {
-      const t = (time + 5) % 34 / 26;
+      const t = (time + 4) % 45 / 36;
       if (t > 1 || !ctx) return;
-      const size = width < 600 ? .75 : 1;
-      const x = -60 + (width + 120) * t;
-      const y = height * (.34 - .2 * t) - Math.sin(t * Math.PI) * height * .03;
-      const trail = ctx.createLinearGradient(x - 190 * size, y + 12, x, y);
-      trail.addColorStop(0, 'rgba(190,214,245,0)');
-      trail.addColorStop(1, 'rgba(190,214,245,.26)');
-      ctx.strokeStyle = trail;
-      ctx.lineWidth = 1.2;
+      const beat = time % 1.2;
+      const flash = beat < .08 || (beat > .2 && beat < .28);
+      ctx.fillStyle = flash ? '#fff' : 'rgba(255,255,255,.55)';
       ctx.beginPath();
-      ctx.moveTo(x - 190 * size, y + 190 * size * .2 * height / width + 6);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-      const lamp = (dx: number, dy: number, radius: number, color: string, alpha: number) => {
-        const glow = ctx.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, radius * 5);
-        glow.addColorStop(0, `rgba(${color},${alpha})`);
-        glow.addColorStop(.2, `rgba(${color},${alpha * .55})`);
-        glow.addColorStop(1, `rgba(${color},0)`);
-        ctx.fillStyle = glow;
-        ctx.fillRect(x + dx - radius * 5, y + dy - radius * 5, radius * 10, radius * 10);
-      };
-      lamp(-3 * size, -5 * size, 1.3, '255,86,80', .95);
-      lamp(-3 * size, 5 * size, 1.3, '92,236,150', .95);
-      const beat = time % 1.3;
-      if (beat < .07 || (beat > .17 && beat < .24)) lamp(0, 0, 4.2, '255,255,255', 1);
+      ctx.arc(-20 + (width + 40) * t, height * (.36 - .22 * t), flash ? 2.4 : 1.1, 0, 2 * Math.PI);
+      ctx.fill();
     }
 
-    // 흰 본문에 덮여 있는 동안에는 그리지 않는다.
+    // 본문에 덮여 있는 동안에는 그리지 않는다.
     const uncovered = () => main.getBoundingClientRect().bottom < innerHeight && !document.hidden;
     function tick(now: number) {
       frame = 0;
