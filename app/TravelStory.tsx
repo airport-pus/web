@@ -23,21 +23,20 @@ const Story = styled.section`
     height: 780px;
     padding: 36px 24px 24px;
     border-radius: 32px;
-    background: #e3ecf7;
+    background: #e9ecf0;
   }
   h3 { padding-inline: 12px; color: #191f28; font-size: 28px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; }
   svg.map { position: absolute; z-index: -1; inset: 64px 0 auto; width: 100%; height: 440px; overflow: visible; }
 
   .route { fill: none; stroke: #3182f6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 8; }
   .end { fill: #fff; stroke: #3182f6; stroke-width: 3.5; }
-  .city { fill: #4e5968; font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .city { fill: #6b7684; font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
   .pin circle { stroke: #fff; stroke-width: 4; }
-  .pin { filter: drop-shadow(0 4px 8px rgb(25 60 110 / 22%)); }
-  .visit rect { fill: #3182f6; }
-  .visit path { fill: #3182f6; }
+  .pin { filter: drop-shadow(0 2px 6px rgb(0 0 0 / 12%)); }
+  .visit rect, .visit path { fill: #333d4b; }
   .visit text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; }
 
-  .sheet { margin: 0; padding: 8px 22px; border-radius: 24px; background: #fff; list-style: none; box-shadow: 0 8px 28px rgb(25 60 110 / 9%); }
+  .sheet { margin: 0; padding: 8px 22px; border-radius: 24px; background: #fff; list-style: none; }
   .sheet li { display: flex; align-items: center; gap: 14px; padding: 13px 0; color: #6b7684; font-size: 15px; line-height: 1.4; }
   .sheet strong { display: block; color: #191f28; font-size: 17px; font-weight: 600; }
   .sheet .left { margin-left: auto; color: #3182f6; font-weight: 600; white-space: nowrap; }
@@ -176,7 +175,7 @@ export default function TravelStory() {
                 const width = city.length * 15 + 26;
                 return (
                   <g key={city} className="visit" transform={`translate(${at[0]} ${at[1]})`} style={{ '--wait': `${index * 130}ms` } as React.CSSProperties}>
-                    <g><rect x={-width / 2} y="-45" width={width} height="35" rx="12" /><path d="M-7-12H7L0-2Z" /><text y="-22">{city}</text></g>
+                    <g><rect x={-width / 2} y="-45" width={width} height="35" rx="10" /><path d="M-7-12H7L0-2Z" /><text y="-22">{city}</text></g>
                   </g>
                 );
               })}

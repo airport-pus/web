@@ -8,9 +8,6 @@ for (const width of [320, 390, 768, 1440]) {
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('여행 전 산들에서 시작하세요.');
-    await page.getByRole('button', { name: '주차 안내' }).click();
-    await expect(page.locator('.device')).toContainText('주차요금 계산하기');
-
     for (const card of await page.locator('#travel article').all()) {
       await card.scrollIntoViewIfNeeded();
       await card.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));

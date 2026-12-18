@@ -68,15 +68,6 @@ const Canvas = styled.div`
   .bars { display: flex; align-items: flex-end; gap: .5em; height: 8.2em; margin-top: 1.1em; }
   .bars i { flex: 1; border-radius: .4em .4em 0 0; background: #d5e6fd; }
   .bars i.now { background: #3182f6; }
-  .spot { padding: 1.05em 0; }
-  .spot + .spot { border-top: 1px solid #f2f4f6; }
-  .spot strong { display: block; font-size: 1.06em; font-weight: 600; }
-  .spot b { font-size: 1.5em; font-weight: 700; letter-spacing: -.02em; }
-  .spot b small { font-size: .6em; font-weight: 500; color: #6b7684; }
-  .wideButton { margin-top: 1.1em; padding: .95em; border-radius: .95em; background: #e8f3ff; color: #1b64da; font-weight: 600; text-align: center; }
-  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; margin-top: .9em; text-align: center; font-weight: 600; color: #4e5968; }
-  .times span { padding: .8em 0; border-radius: .8em; background: #f2f4f6; }
-  .times .on { background: #3182f6; color: #fff; }
 
   .nav { display: flex; flex: none; justify-content: space-around; padding: .75em 0 1.5em; border-top: 1px solid #f2f4f6; background: #fff; color: #b0b8c1; font-weight: 600; }
   .nav span { display: grid; justify-items: center; gap: .2em; }
@@ -184,39 +175,6 @@ export function CrowdScreen() {
       <div className="card">
         <strong>시간대별 승객 수</strong>
         <div className="bars">{passengers.map(count => <i key={count} className={count === 1380 ? 'now' : undefined} style={{ height: `${count / 13.8}%` }} />)}</div>
-      </div>
-    </Shell>
-  );
-}
-
-const lots = [['P1 국내선', '여유', 342], ['P2 국제선', '보통', 128], ['P3 여객·화물', '여유', 516]] as const;
-
-export function ParkingScreen() {
-  return (
-    <Shell gray tab={2}>
-      <h3 className="title">P1 주차장에<br />자리가 넉넉해요</h3>
-      <div className="card">
-        {lots.map(([name, state, left]) => (
-          <div key={name} className="spot line">
-            <span><strong>{name}</strong><span className={`chip ${state === '보통' ? 'yellow' : 'blue'}`}>{state}</span></span>
-            <b>{left}<small>면 남음</small></b>
-          </div>
-        ))}
-        <p className="wideButton">주차요금 계산하기</p>
-      </div>
-    </Shell>
-  );
-}
-
-export function TicketScreen() {
-  return (
-    <Shell gray>
-      <h3 className="title">내 항공권</h3>
-      <Pass />
-      <div className="card">
-        <strong>출발 알림</strong>
-        <p className="sub">언제 알려드릴까요?</p>
-        <div className="times"><span>30분 전</span><span className="on">1시간 전</span><span>2시간 전</span></div>
       </div>
     </Shell>
   );

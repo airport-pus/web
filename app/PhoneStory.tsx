@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { CrowdScreen, FlightScreen, ParkingScreen, TicketScreen } from './AppScreens';
 import PhoneMockup from './PhoneMockup';
 import { landingTitle } from '../src/styles/hero';
 import { withBasePath } from '../src/site-path';
@@ -13,8 +12,6 @@ const features = [
   ['주차 안내', '빈자리와 예상 요금을 확인하세요.'],
   ['내 항공권', '원하는 시간에 출발 알림을 받으세요.'],
 ];
-
-const screens = [FlightScreen, CrowdScreen, ParkingScreen, TicketScreen];
 
 const FeatureTrack = styled.div`
   margin-block: 60px;
@@ -43,7 +40,6 @@ const Features = styled.section`
   p { margin: 0; }
   .sky { position: relative; isolation: isolate; overflow: clip; container-type: size; display: grid; place-items: center; }
   .device > div { width: min(48vw, 310px, calc((94cqh - 23px) / 2.05)); margin: auto; }
-  .screen { height: 100%; animation: reveal-feature 240ms ease-out; }
   .cloud { position: absolute; z-index: -1; width: clamp(110px, 24vw, 320px); aspect-ratio: 2; opacity: .9;
     background: radial-gradient(ellipse at 50% 49%, #f5faff 27%, transparent 28%),
       radial-gradient(ellipse at 34% 60%, #e9f3fa 26%, transparent 27%),
@@ -60,7 +56,7 @@ const Features = styled.section`
   .controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; max-width: 100%; }
   .feature-nav { display: flex; align-items: center; justify-content: center; gap: 8px; padding-block: 6px; }
   .feature-nav button, .pause { flex: none; border: 0; border-radius: 999px; font: inherit; cursor: pointer; color: var(--ink); }
-  .feature-nav button { white-space: nowrap; position: relative; isolation: isolate; overflow: hidden; background: white; padding: 10px 18px; box-shadow: 0 2px 9px #172a3f12; }
+  .feature-nav button { position: relative; isolation: isolate; overflow: hidden; background: white; padding: 10px 18px; box-shadow: 0 2px 9px #172a3f12; }
   .feature-nav button[aria-pressed=true] { font-weight: 600; }
   .pill-fill { position: absolute; inset: 0; z-index: -1; background: #e5e7e9; transform-origin: left; animation: fill-feature 6.5s linear forwards; }
   @keyframes fill-feature { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -90,7 +86,7 @@ const Features = styled.section`
 
   }
   @media (prefers-reduced-motion: reduce) {
-    .passage, .cloud, .screen { animation: none; }
+    .passage, .cloud { animation: none; }
   }
 `;
 
@@ -100,7 +96,6 @@ export default function PhoneStory() {
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const Screen = screens[selected];
   const headlines = ['내 항공편을 바로 찾아보세요', '보안검색 줄을 미리 살펴보세요', '빈자리부터 주차 요금까지', '출발 알림은 원하는 시간에'];
   const chips = ['✈️ 운항정보', '🧳 공항 혼잡도', '🅿️ 주차 안내', '🎫 내 항공권'];
 
@@ -167,7 +162,7 @@ export default function PhoneStory() {
         <div className="sky" aria-hidden="true">
           <span className="cloud far-left" /><span className="cloud near-left" />
           <span className="cloud near-right" /><span className="cloud far-right" />
-          <div className="device"><PhoneMockup><div className="screen" key={selected}><Screen /></div></PhoneMockup></div>
+          <div className="device"><PhoneMockup /></div>
         </div>
         <div className="controls">
           <div className="feature-nav" ref={nav} role="group" aria-label="기능 선택">
