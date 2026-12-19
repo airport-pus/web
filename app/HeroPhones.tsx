@@ -63,6 +63,7 @@ const Stage = styled.div`
     .phone { width: min(66cqw, 280px); }
     .phone.side { display: none; }
     .notice { top: 6px; width: 104%; margin-left: -52%; padding: 10px 12px; border-radius: 16px; font-size: 12.5px; gap: 10px; white-space: nowrap; }
+    @media (max-width: 350px) { .notice { width: 122%; margin-left: -61%; } }
     .notice img { width: 36px; height: 36px; }
     .notice strong { font-size: 14px; }
   }

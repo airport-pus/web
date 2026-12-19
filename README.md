@@ -84,5 +84,4 @@ npm run check:styles -- compare /tmp/sandeul-style-baseline http://127.0.0.1:517
 - 앱 화면(`app/AppScreens.tsx`): `airport-kr-client`의 화면과 샘플 데이터를 목업용으로 옮긴 것이다. 실제 캡처가 생기면 `PhoneMockup`의 `screenSrc`로 바꾼다.
 - 첫 화면(`app/HeroPhones.tsx`): 휴대폰 세 대와 탑승 알림 하나를 보여준다.
 - 여행 지도(`app/TravelStory.tsx`): 스크롤에 따라 캐릭터 셋이 비행한 뒤 함께 도시를 돌며 핀을 꽂는다. `public/assets/travel-map.svg`는 Natural Earth 1:50m 해안선을 48도 눕힌 것이고, `tilt()`와 같은 식을 쓴다. 각도를 바꾸면 지도도 다시 만들어야 한다. 비행시간과 도시는 예시다.
-- 푸터 글자(`app/FooterWordmark.tsx`): 푸터가 드러나면 빛이 한 번 지나가고 캐릭터가 올라온다. 마우스를 따라다니는 조명은 그대로다.
 - 푸터(`app/NightSky.tsx`): `public/assets/bright-stars.json`의 실제 별 위치로 접속 시각의 서울 남쪽 하늘을 그리고, 300배 빠르게 흐른다.

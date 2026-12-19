@@ -37,7 +37,7 @@ const Scene = styled.section`
   .eta:nth-last-child(2) { text-anchor: start; }
   .ground { fill: none; stroke: #b4bfcc; stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; }
   .flights, .eta { transition: opacity 260ms ease-out; }
-  &[data-step='1'] :is(.flights, .eta) { opacity: 0; }
+  &[data-landed] :is(.flights, .eta) { opacity: 0; }
   .trail { opacity: 0; }
   &[data-step='1'] .trail { opacity: 1; }
   .shade { fill: #1d2b41; opacity: .16; }
@@ -141,9 +141,10 @@ export default function TravelStory() {
       return index === 1 ? [x + width * size / 2 + 10, y - tall * size * .4] as const : [x, y - tall * size - 12] as const;
     }
     function draw(progress: number) {
-      const step = progress < (LAND + GATHER) / 2 ? '0' : '1';
+      const step = progress < LAND + (GATHER - LAND) * .7 ? '0' : '1';
       scene.dataset.step = step;
       const gather = smooth(clamp((progress - LAND) / (GATHER - LAND)));
+      scene.toggleAttribute('data-landed', gather > 0);
       const tour = clamp((progress - GATHER) / (END - GATHER)) * (visits.length - 1);
       const leg = Math.min(visits.length - 2, Math.floor(tour));
       const move = smooth(clamp((tour - leg - .2) / .8));
@@ -156,11 +157,11 @@ export default function TravelStory() {
         if (!gather) {
           label = place(index, mix(home, to, t), arc(t, peak), 1, (t - .5) * (index === 2 ? -14 : 14));
         } else {
-          // 나란히 서도록 핀 앞쪽에 옆으로 벌려 놓는다.
-          const beside = (spot: Point): Point => [spot[0] + (index - 1) * spread, spot[1] + 92];
+          // 핀 앞쪽에 나란히 세운다. 모일 때 엇갈리지 않게 동쪽에서 온 친구가 오른쪽에 선다. 좁은 화면에서는 왼쪽 끝에서 잘리지 않게 당긴다.
+          const beside = (spot: Point): Point => [Math.max(spot[0], compact.matches ? 750 : 0) + (1 - index) * spread, Math.min(spot[1] + 92, 572)];
           const here = mix(beside(visits[leg].at), beside(visits[leg + 1].at), move);
           const hop = Math.max(0, arc(clamp(move * 1.2 - index * .1), 46));
-          label = place(index, mix(to, here, gather), gather < 1 ? arc(gather, 90) : hop, 1 - gather * .28, 0);
+          label = place(index, mix(to, here, gather), gather < 1 ? arc(gather, index === 2 ? 90 : 12) : hop, 1 - gather * .28, 0);
         }
         etas[index].setAttribute('x', String(label[0]));
         etas[index].setAttribute('y', String(label[1]));

@@ -46,6 +46,4 @@ test('each section fits one laptop screen and the scenes follow the scroll', asy
   await expect(page.locator('#travel .eta').first()).toHaveText(/^삿포로까지 \d+분$/);
   await scrollTravel(page, .7);
   await expect(page.locator('#travel .pin[data-on]')).toHaveCount(3);
-  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  await expect(page.locator('.wordmark-stage')).toHaveAttribute('data-shown', '');
 });
