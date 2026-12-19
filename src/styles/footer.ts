@@ -8,14 +8,33 @@ export const SiteFooter = styled.footer`
   color: #a5adba;
   font-size: 13px;
   line-height: 1.8;
+  .wordmark-stage { position: relative; width: min(95%, 148svh, 1760px); margin-inline: auto; }
   .footer-wordmark {
     position: relative;
     overflow: hidden;
-    width: min(95%, 148svh, 1760px);
+    width: 100%;
     aspect-ratio: 180 / 31;
     margin-inline: auto;
     background: linear-gradient(#ffffff38, #ffffff12);
     mask: url('${withBasePath('/brand/wordmark.svg')}') center 31% / 100% auto no-repeat;
+  }
+  .sitters { position: absolute; inset: auto 0 50.5%; aspect-ratio: 180 / 16; overflow: hidden; pointer-events: none; }
+  .sitters span { position: absolute; bottom: 0; pointer-events: auto; }
+  .sitters img { display: block; width: 100%; filter: drop-shadow(0 0 1px #ffffff70); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sitters img { transform: translateY(105%); transition: transform 300ms ease-in; }
+    [data-shown] .sitters img { transform: none; transition: transform 620ms cubic-bezier(.25, 1.4, .45, 1) var(--wait); }
+    [data-shown] .sitters span:hover img { transform: translateY(16%); transition: transform 180ms ease-out; }
+    .footer-wordmark::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, #ffffff59, transparent);
+      transform: translateX(-100%);
+    }
+    [data-shown] .footer-wordmark::before { animation: wordmark-light 2.2s cubic-bezier(.45, 0, .3, 1) 200ms; }
+    @keyframes wordmark-light { to { transform: translateX(300%); } }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .footer-wordmark::after {
@@ -24,7 +43,7 @@ export const SiteFooter = styled.footer`
       inset: 0 auto auto 0;
       width: clamp(240px, 36vw, 600px);
       aspect-ratio: 1;
-      background: radial-gradient(closest-side, #fff4, #ffffff30 38%, transparent);
+      background: radial-gradient(closest-side, #ffffff80, #ffffff48 38%, transparent);
       transform: translate(var(--spot, -100%, -100%)) translate(-50%, -50%);
       pointer-events: none;
       opacity: 0;

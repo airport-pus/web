@@ -1,5 +1,4 @@
 import { LandingEnding } from '../src/styles/landing-ending';
-import { withBasePath } from '../src/site-path';
 import { storeLinks } from '../src/store-links';
 import NightSky from './NightSky';
 
@@ -21,8 +20,7 @@ export default function LandingEndingSection({ children }: React.PropsWithChildr
     <LandingEnding id="download-section">
       <NightSky />
       <section aria-labelledby="closing-title" className="closing-panel">
-        <img className="app-icon" src={withBasePath('/brand/app-icon.svg')} width="88" height="88" alt="" />
-        <h2 id="closing-title">공항 가기 전,<br />산들을 열어보세요</h2>
+        <h2 id="closing-title">공항 가기 전, <br />산들을 열어보세요</h2>
         <div className="stores">
           {stores.map(({ key, name, icon }) => {
             const href = storeLinks[key];
@@ -33,7 +31,6 @@ export default function LandingEndingSection({ children }: React.PropsWithChildr
             );
           })}
         </div>
-        {!storeLinks.ios && !storeLinks.android && <p>곧 출시해요. 조금만 기다려주세요.</p>}
       </section>
       {children}
     </LandingEnding>

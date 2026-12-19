@@ -1,5 +1,6 @@
 'use client';
 import styled from 'styled-components';
+import { landingTitle } from './hero';
 
 const revealMotion = '(min-height: 540px) and (prefers-reduced-motion: no-preference)';
 
@@ -15,15 +16,16 @@ export const LandingMain = styled.main`
     overflow: clip;
     background: #fff;
     border-radius: 0 0 clamp(28px, 5vw, 60px) clamp(28px, 5vw, 60px);
-    box-shadow: 0 14px 48px -10px rgb(29 51 81 / 16%);
+    box-shadow: 0 14px 48px -10px rgb(0 0 0 / 30%);
   }
 `;
 
 export const LandingEnding = styled.div`
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  min-height: min(88svh, 960px);
+  min-height: 100svh;
   background: #14171c;
   color: #f9fafb;
 
@@ -60,43 +62,36 @@ export const LandingEnding = styled.div`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(80px, 14svh, 150px) 20px clamp(36px, 7svh, 72px);
+    padding: 72px 20px 24px;
     text-align: center;
   }
-  .app-icon { display: block; width: 88px; height: 88px; border-radius: 22px; }
   .closing-panel h2 {
-    margin: 28px 0 32px;
-    font-size: clamp(34px, min(4.2vw, 7.5svh), 60px);
-    font-weight: 700;
-    line-height: 1.32;
-    letter-spacing: -.03em;
+    ${landingTitle}
+    margin: 0 0 28px;
     color: #fff;
   }
-  .closing-panel p { margin: 18px 0 0; color: #9ea7b3; font-size: 15px; }
-  .stores { display: flex; justify-content: center; gap: 10px; }
+  @media (min-width: 1151px) { .closing-panel h2 { font-size: 56px; } }
+  .closing-panel br { display: none; }
+  .stores { display: flex; justify-content: center; gap: 8px; }
   .stores > * {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-width: 168px;
-    min-height: 58px;
-    padding: 0 24px;
+    gap: 9px;
+    min-height: 52px;
+    padding: 0 22px;
     border: 0;
-    border-radius: 16px;
-    background: #2b303a;
-    color: #fff;
-    font: 600 17px/1 Pretendard, sans-serif;
+    border-radius: 14px;
+    background: #fff;
+    color: #191f28;
+    font: 600 16px/1 Pretendard, sans-serif;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition: background 160ms ease-out;
   }
-  .stores > *:hover { background: #3a404c; }
-  .stores svg { flex: none; width: 20px; height: 22px; }
-  @media (max-width: 540px) {
-    .stores { width: 100%; max-width: 360px; }
-    .stores > * { flex: 1; min-width: 0; min-height: 54px; padding: 0 10px; font-size: 15px; }
-    .app-icon { width: 76px; height: 76px; border-radius: 19px; }
-  }
+  .stores > *:hover { background: #dfe3e8; }
+  .stores svg { flex: none; width: 18px; height: 20px; }
+  @media (max-width: 800px) { .closing-panel br { display: inline; } }
+  @media (max-width: 540px) { .stores > * { padding: 0 clamp(12px, 4.4vw, 17px); font-size: 15px; } }
 `;

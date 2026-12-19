@@ -175,6 +175,6 @@ export const HeroFrame = styled.div`
   > .hero-intro { justify-self: stretch; }
   @media (min-width: 1401px) { > .hero-intro { width: 100%; } }
   height: calc(100svh - 60px);
-  min-height: 640px;
+  min-height: 480px;
   padding-bottom: clamp(16px, 3svh, 32px);
 `;
