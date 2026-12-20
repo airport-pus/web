@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { SiteHeader } from '../src/styles/header';
 import { Toast } from '../src/styles/toast';
 import LandingRuntime from './LandingRuntime';
@@ -5,6 +6,36 @@ import { withBasePath } from '../src/site-path';
 import { AirportScene, Mascot } from './AirportScene';
 import IntroMotion from './IntroMotion';
 import './intro.css';
+
+const homeUrl = 'https://airport-pus.github.io/web/';
+const title = '산들';
+const description = '나만의 든든한 공항 비서';
+const shareImage = {
+  url: new URL('brand/sandeul-og.png', homeUrl).href,
+  width: 1200,
+  height: 600,
+  type: 'image/png',
+  alt: '비행기 타는 날, 집에서 탑승구까지. 문구 아래에 산들 로고와 동그란 산들 캐릭터가 나란히 있어요.',
+};
+
+export const metadata: Metadata = {
+  alternates: { canonical: homeUrl },
+  openGraph: {
+    type: 'website',
+    siteName: '산들',
+    locale: 'ko_KR',
+    url: homeUrl,
+    title,
+    description,
+    images: [shareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{ url: shareImage.url, alt: shareImage.alt }],
+  },
+};
 
 const features = [
   ['flight', '운항 정보', '내 비행기, 제때 뜰까?', '편명으로 내 항공편을 찾아보세요. 출발 시각과 탑승구, 지연 여부를 한눈에 확인할 수 있어요.'],
