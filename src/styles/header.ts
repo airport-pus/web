@@ -47,7 +47,7 @@ export const SiteHeader = styled.header`
   :where(&) .brand img {
     display: block;
     width: auto;
-    height: 30px;
+    height: 32px;
     object-fit: contain;
     border-radius: 0;
   }
@@ -84,7 +84,7 @@ export const SiteHeader = styled.header`
   :where(&).top nav .app-download:hover { background: #35363a; color: #fff; }
   @media (max-width:400px) {
     :where(&).top .wrap, :where(&).top nav { gap: 8px; }
-    :where(&) .brand img { height: 24px; }
+    :where(&) .brand img { height: 29px; }
     :where(&).top nav .app-download { padding-inline: 10px; }
   }
   @media (max-width:800px) {
