@@ -1,4 +1,5 @@
 'use client';
+import { mountAirportScroll } from '../src/airport-scroll';
 import { useEffect } from 'react';
 import { mountCompanions } from '../src/companions';
 
@@ -20,11 +21,7 @@ export function mountIntro() {
   const controller = new AbortController();
   mountCompanions(root, reduced, controller.signal);
   const options = {signal: controller.signal, passive:true};
-  function update() {
-    const bounds = scene.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (innerHeight*.65 - bounds.top)/(innerHeight*.65 + bounds.height*.3)));
-    scene.style.setProperty('--scroll', reduced.matches?'0':String(progress));
-  }
+  mountAirportScroll(scene, reduced, controller.signal);
   function paginate() {
     prev.disabled = rail.scrollLeft < 2;
     next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
@@ -33,10 +30,7 @@ export function mountIntro() {
     rail.scrollTo({left:i?rail.scrollWidth:0,behavior:reduced.matches?'instant':'smooth'});
   },options));
   rail.addEventListener('scroll',paginate,options);
-  window.addEventListener('scroll',update,options);
-  window.addEventListener('resize',()=>{update(); paginate()},options);
-  reduced.addEventListener('change', update, options);
-  update();
+  window.addEventListener('resize',paginate,options);
   paginate();
   const observer = new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting) {

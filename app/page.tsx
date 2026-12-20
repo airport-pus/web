@@ -38,40 +38,14 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  ['flight', '운항 정보', '내 비행기, 제때 뜰까?', '편명으로 내 항공편을 찾아보세요. 출발 시각과 탑승구, 지연 여부를 한눈에 확인할 수 있어요.'],
-  ['security', '공항 혼잡도', '어느 줄이 더 짧을까?', '보안검색대마다 기다리는 시간이 달라요. 줄을 서기 전에 덜 붐비는 곳을 찾아보세요.'],
-  ['parking', '주차 안내', '주차할 자리 있을까?', '공항에 도착하기 전에 주차장별로 남은 자리와 예상 요금을 미리 확인해 보세요.'],
-  ['alarm', '내 항공권', '출발 알림은 언제 받을까?', '내 항공편을 등록하고 알림을 받을 시간을 정해 두세요. 출발 시간이 가까워지면 산들이 알려드려요.'],
-];
+  ['alarm', '출발 알림', '출발 1시간 전에 알려줘', '목록에서 내 항공편을 등록하고 채팅으로 알림을 부탁하세요. 출발 1시간 전에 산들이가 알려드려요.', 'nap'],
+  ['flight', '운항 정보', '출발 시각이 바뀌었나요?', '편명으로 내 항공편을 찾아 지연 여부와 탑승구를 확인하세요.', 'ticket'],
+  ['security', '보안검색', '보안검색 줄이 길까요?', '공항에 가기 전, 보안검색대가 얼마나 붐비는지 확인해 보세요.', 'music'],
+  ['parking', '주차 안내', '어디에 주차할까요?', '주차장별로 남은 자리와 예상 주차 요금을 확인하세요.', 'luggage'],
+] as const;
 
 function Brand() {
   return <img className="brand" src={withBasePath('/brand/sandeul-round.svg')} width="165" height="80" alt="산들" />;
-}
-
-function Plane() {
-  return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2 16 2-1 3 2 4-4L5 4l2-1 9 6 4-4c3-3 5 0 2 3l-4 4 5 9-2 1-8-6-4 4 1 3-1 1-3-4z" /></svg>
-}
-
-function Example({ type }: { type: string }) {
-  return <div className={'art '+type} aria-hidden="true">
-    <div className="orb" />
-    {type==='flight' && <div className="ticket paper">
-      <div className="strip"><Plane/> KE1533 <span>정상 운항</span></div>
-      <div className="route"><div>김해<b>PUS</b>14:20</div><i><Plane/></i><div>제주<b>CJU</b>15:20</div></div>
-      <div className="stub">탑승구 <b>5</b><i/></div>
-    </div>}
-    {type==='security' && <div className="paper wait">
-      <strong>국내선 보안검색</strong>
-      {['1번','2번','3번'].map((label,i)=><div key={label}>{label}<i/><b>{[12,5,18][i]}분</b></div>)}
-    </div>}
-    {type==='parking' && <div className="lot">
-      {['국내선 주차장','국제선 주차장'].map((label,i)=><div key={label} className="paper"><b>P{i+1}</b><span>{label}<strong>주차 가능</strong></span><em>{i?43:20}대</em></div>)}
-    </div>}
-    {type==='alarm' && <div className="alert">
-      <b>13:20</b><div className="paper"><img src={withBasePath('/brand/morning-180.png')} alt=""/><span><strong>제주행 비행기 출발 1시간 전</strong>KE1533 · 14:20 출발 · 5번 탑승구</span></div>
-    </div>}
-    <div className="buddy"><Mascot face={type==='alarm'?'nap':type==='security'?'music':type==='parking'?'luggage':'ticket'}/></div>
-  </div>
 }
 
 function Banners() {
@@ -123,18 +97,16 @@ export default function HomePage() {
               </a>
             </div>
             <AirportScene/>
-            <Banners/>
           </section>
-          <section className="shell block">
-            <h2 id="features">산들과 함께 공항 가는 날</h2>
-            <p>집을 나설 때부터 비행기에 오를 때까지</p>
+          <section className="shell block services">
+            <h2 id="features">산들과 함께하는 출발 준비</h2>
             <div className="stack">
-              {features.map(([id,label,title,copy])=><article key={id} id={id}>
+              {features.map(([id,label,title,copy,face])=><article key={id} id={id}>
                 <div className="copy"><span>{label}</span><h3>{title}</h3><p>{copy}</p></div>
-                <Example type={id}/>
+                <div className="buddy"><Mascot face={face}/></div>
               </article>)}
             </div>
-            <small className="sample">화면 속 운항 시각과 대기 시간, 주차 대수는 예시예요.</small>
+            <Banners/>
           </section>
           <section className="sources block"><div className="shell">
             <h2>산들의 공항 정보</h2><p>두 공항공사가 공개하는 운항 정보를 모았어요.</p>
@@ -145,7 +117,7 @@ export default function HomePage() {
           </div></section>
           <section className="shell block questions">
             <h2>자주 묻는 질문</h2>
-            <details open><summary>내 항공편은 어떻게 찾나요?</summary><p>항공권에 적힌 편명이나 출발지와 도착지로 검색하세요. 탑승 날짜를 확인하고 내 항공권에 등록하면 출발 알림도 설정할 수 있어요.</p></details>
+            <details open><summary>내 항공편은 어떻게 찾나요?</summary><p>편명이나 출발지와 도착지로 검색하세요. 목록에서 탑승 날짜와 편명을 확인한 뒤 내 항공편으로 등록하면 출발 알림을 설정할 수 있어요.</p></details>
             <details><summary>공항마다 확인할 수 있는 정보가 다른가요?</summary><p>네. 공항마다 제공하는 정보와 갱신 시점이 달라요. 탑승 전에는 공항 전광판과 항공사 안내도 함께 확인해 주세요.</p></details>
           </section>
           <section className="closing"><div className="shell"><h2>다음 여행도 산들과<br/>가볍게 출발하세요</h2><a href="#top" className="action">처음으로 돌아가기<div><Mascot face="wink"/></div></a></div></section>

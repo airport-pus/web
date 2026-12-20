@@ -40,48 +40,53 @@ export function Mascot({face}:{face:keyof typeof frames}) {
   </span>;
 }
 
-export function AirportScene(){
-  return <div className="scene" role="img" aria-label="보안검색 줄, 지금 길까요? 서로 다른 표정의 산들 넷이 한 줄로 기다리는 공항">
-    <svg viewBox="0 0 780 437" className="sky" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#bfdeff"/><stop offset=".78" stopColor="#f3fbff"/>
-        </linearGradient>
-        <linearGradient id="tile" x2="0" y2="1">
-          <stop stopColor="#e0efff"/><stop offset="1" stopColor="#f7faff"/>
-        </linearGradient>
-        <linearGradient id="cloud" x2="0" y2="1">
-          <stop stopColor="white"/><stop offset="1" stopColor="white" stopOpacity=".12"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#sky)" d="M0 0h780v437H0z"/>
-      <g fill="url(#cloud)">
-        <path d="M0 78q50-16 69 36 48-13 58 32 32-3 44 27H0z"/>
-        <path d="M780 125q-63-2-70 55-43-13-61 32h131z"/>
-        <path d="M571 73q7-15 25-14 22-29 50 1 14-1 21 13z"/>
-      </g>
-      <g fill="#b3d3f4">
-        <path d="M0 304v-75l152 38 28 39zm780-51-124 17v35h124z"/>
-        <path d="M60 257h25l-5-67H66zm-3-67h31l9-22H48zM52 165h41l-12-6H64z"/>
-        <path stroke="#b3d3f4" strokeWidth="3" d="M73 160v-29"/>
-        <g fill="#e8f6ff"><path d="M53 172h39l-4 10H57zM0 241l145 32v6L0 251zM665 277l115-15v8l-115 13z"/></g>
-      </g>
-      <path fill="url(#tile)" d="M0 297h780v140H0z"/>
-      <path d="M0 298h780" stroke="white" strokeWidth="5"/>
-      <g stroke="#fff" strokeWidth="1.5"><path d="m150 298-150 110m278-110-74 139m295-139 75 139m52-139 154 111M0 365h780"/></g>
-      <g className="plane">
-        <path d="M608 135q48 0 94-33" stroke="#fff" fill="none" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 9"/>
-        <g transform="translate(691 100) rotate(-26)">
-          <path fill="#509af8" d="m2 3-7-19h8L16-3h30L26-27h10L62-4h14q22 0 22 8t-29 7H23Z"/>
-          <path fill="#fff" d="M2 3q20-6 70-7 18-1 25 5 7 9-24 10L53 11 24 10Z"/>
-          <path fill="#3182f6" d="M36 5h24L27 29H16z"/>
-        </g>
-      </g>
-    </svg>
-    <div className="question">보안검색 <em>줄,</em><br/>지금 길까요?</div>
-    <div className="line">
-      {(['luggage','music','ticket','wink'] as const).map(face=><div key={face}><Mascot face={face}/></div>)}
+export function AirportScene() {
+  const flight = 'KE1533 · 김해 → 제주 · 15:10 출발';
+  const request = '내 비행기 출발 1시간 전에 알려줘';
+  const reply = '네, 출발 1시간 전에 알려드릴게요!';
+  return (
+    <div className="scene" role="img" aria-label={`공항 정보 예시. 보안검색 줄 길어? “${request}”라고 입력하면 산들이가 “${reply}”라고 답해요. 출발 1시간 전에 알림이 와요. ${flight}.`}>
+      <div className="scene-stage" aria-hidden="true">
+        <div className="scene-frame">
+          <div className="scan">보안검색</div>
+          <div className="queue-words">
+            <span>줄</span><span>길어?</span>
+          </div>
+          <div className="push-light"/>
+          <div className="dialogue">
+            <svg className="listen" viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round">
+              <path d="M6 35 22 38 M21 10 33 24 M50 4 49 19"/>
+            </svg>
+            <div className="composer">
+              <span className="full-message">{request}</span>
+              <svg className="add" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M12 3v18M3 12h18"/>
+              </svg>
+              <span className="typed"/>
+              <svg className="send" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="24" fill="currentColor"/>
+                <path d="M24 35V13m-10 10 10-10 10 10" stroke="white" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <span className="chat-reply">{reply}</span>
+            <div className="reminder">
+              <img src={withBasePath('/brand/morning-180.png')} width="180" height="180" alt=""/>
+              <strong>산들</strong>
+              <span className="push-time">지금</span>
+              <span className="push-body">출발까지 1시간 남았어요!</span>
+              <span className="push-flight">{flight}</span>
+            </div>
+          </div>
+          {['lead','waiting','tired','curious'].map(mood=>(
+            <div className="traveller" key={mood} data-mood={mood}>
+              <Mascot face="wink"/>
+            </div>
+          ))}
+          <svg className="scroll-cue" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+            <path opacity=".42" d="m6 7 8 8 8-8"/><path d="m6 14 8 8 8-8"/>
+          </svg>
+        </div>
+      </div>
     </div>
-    <div className="barrier">{[0,1,2,3,4].map(n=><div key={n}/>)}</div>
-  </div>
+  );
 }
