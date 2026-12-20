@@ -1,5 +1,4 @@
 :HL["/web/fonts/outfit-500.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
-:HL["https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"YIJEFmSzp5RIXwxGWDnZt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"yo2G_IKtB8-V-3B6iDY3M","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
