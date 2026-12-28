@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import PhoneMockup from './PhoneMockup';
 import { landingTitle } from '../src/styles/hero';
-import { withBasePath } from '../src/site-path';
 
 const features = [
   ['운항정보', '출발 시각과 탑승구를 확인하세요.'],
@@ -27,17 +26,9 @@ const Features = styled.section`
   height: calc(100svh - 60px);
   padding-block: clamp(8px, 2svh, 20px);
   scroll-margin-top: 0;
-  @font-face {
-    font-family: 'Sandeul Pretendard';
-    src: url('${withBasePath('/fonts/PretendardVariable.woff2')}') format('woff2');
-    font-weight: 100 900;
-    font-display: swap;
-  }
-  font-family: 'Sandeul Pretendard', Pretendard, sans-serif;
   color: var(--ink);
   .intro { display: grid; text-align: center; max-width: 38em; margin: 0 auto; }
-  h2 { ${landingTitle} font-family: inherit; margin: 0; }
-  p { margin: 0; }
+  .intro h2 { ${landingTitle} margin: 0; }
   .sky { position: relative; isolation: isolate; overflow: clip; container-type: size; display: grid; place-items: center; }
   .device > div { width: min(48vw, 310px, calc((94cqh - 23px) / 2.05)); margin: auto; }
   .cloud { position: absolute; z-index: -1; width: clamp(110px, 24vw, 320px); aspect-ratio: 2; opacity: .9;
@@ -65,14 +56,16 @@ const Features = styled.section`
   .passage { grid-area: 2 / 1; visibility: hidden; }
   .passage[aria-hidden=false] { visibility: visible; animation: reveal-feature 240ms ease-out; }
   .passage h2 { margin-bottom: 12px; }
-  .passage p { color: var(--ink2); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+  .passage p { margin: 0; color: var(--ink2); font-size: 17px; line-height: 1.7; text-wrap: pretty; }
   @keyframes reveal-feature { from { opacity: 0; } to { opacity: 1; } }
   @media (max-width: 767px) {
+    .passage h2 { font-size: min(6.7vw, 32px); }
     .passage p { font-size: 16px; }
     .feature-nav button { font-size: 14px; padding: 8px 12px; }
   }
   @media (max-width: 540px) {
     .feature-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .feature-nav button { padding-inline: min(2.5vw, 12px); white-space: nowrap; }
     .controls { gap: 12px; }
   }
   @media (max-height: 500px) and (min-aspect-ratio: 3/2) {
@@ -148,8 +141,8 @@ export default function PhoneStory() {
   }, []);
 
   return (
-    <FeatureTrack ref={track} id="phone-story">
-      <Features className="landing-grid" aria-label="산들 기능 소개">
+    <FeatureTrack ref={track} id="features">
+      <Features id="phone-story" className="landing-grid" aria-label="산들 기능 소개">
         <div className="intro" id="feature-description">
           <span className="feature-label">Features</span>
           {features.map(([title, text], index) => (

@@ -5,6 +5,7 @@ import LandingRuntime from './LandingRuntime';
 import { withBasePath } from '../src/site-path';
 import { AirportScene, Mascot } from './AirportScene';
 import IntroMotion from './IntroMotion';
+import PhoneStory from './PhoneStory';
 import './intro.css';
 
 const homeUrl = 'https://airport-pus.github.io/web/';
@@ -95,8 +96,9 @@ export default function HomePage() {
             </div>
             <AirportScene/>
           </section>
+          <PhoneStory />
           <section className="shell block services">
-            <h2 id="features">산들과 함께하는 출발 준비</h2>
+            <h2>산들과 함께하는 출발 준비</h2>
             <div className="stack">
               {features.map(([id,label,title,copy,face])=><article key={id} id={id}>
                 <div className="copy"><span>{label}</span><h3>{title}</h3><p>{copy}</p></div>

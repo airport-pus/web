@@ -325,5 +325,6 @@
   .introPage footer{padding-block:30px;gap:6px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
-  .introPage *{animation:none!important;transition:none!important}
+  /* PhoneStory starts paused and uses the progress animation for opt-in playback. */
+  .introPage *:not(.pill-fill){animation:none!important;transition:none!important}
 }

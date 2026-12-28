@@ -17,7 +17,7 @@ export function mountIntro() {
   }
   const scene = root.querySelector<HTMLElement>('.scene')!;
   const rail = root.querySelector<HTMLElement>('.rail')!;
-  const [prev,next] = Array.from(root.querySelectorAll<HTMLButtonElement>('.controls button'));
+  const [prev,next] = Array.from(root.querySelectorAll<HTMLButtonElement>('.tips .controls button'));
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const controller = new AbortController();
   mountCompanions(root, reduced, controller.signal);
