@@ -1,6 +1,7 @@
-:HL["/web/_next/static/chunks/0u0x0rbi0hasa.css","style"]
+:HL["/web/_next/static/chunks/1ub2v86xvqlz7.css","style"]
 :HL["/web/fonts/outfit-500.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
-:HL["/web/brand/sandeul-round.svg","image"]
 :HL["/web/brand/morning-180.png","image"]
+:HL["/web/brand/sandeul-en.svg","image"]
+:HL["/web/brand/sandeul-ko.svg","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"63wi8pfis14wFOOJnVzv8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uuBJA0Aw8c7C796UCEQ2q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
