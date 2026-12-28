@@ -51,6 +51,12 @@ export const SiteHeader = styled.header`
     object-fit: contain;
     border-radius: 0;
   }
+  :where(&) .brand .brand-icon {
+    border-radius: 25%;
+  }
+  :where(&) .brand .brand-wordmark {
+    height: 19px;
+  }
   :where(&).top nav {
     display: flex;
     align-items: center;
@@ -85,6 +91,7 @@ export const SiteHeader = styled.header`
   @media (max-width:400px) {
     :where(&).top .wrap, :where(&).top nav { gap: 8px; }
     :where(&) .brand img { height: 29px; }
+    :where(&) .brand .brand-wordmark { height: 17px; }
     :where(&).top nav .app-download { padding-inline: 10px; }
   }
   @media (max-width:800px) {

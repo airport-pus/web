@@ -44,9 +44,7 @@ const features = [
   ['parking', '주차 안내', '어디에 주차할까요?', '주차장별로 남은 자리와 예상 주차 요금을 확인하세요.', 'luggage'],
 ] as const;
 
-function Brand() {
-  return <img className="brand" src={withBasePath('/brand/sandeul-round.svg')} width="165" height="80" alt="산들" />;
-}
+const wordmark = withBasePath('/brand/sandeul-ko.svg');
 
 function Banners() {
   return <div className="tips" aria-label="산들 이용 팁" role="region">
@@ -64,7 +62,8 @@ export default function HomePage() {
       <SiteHeader className="top">
         <div className="wrap landing-grid">
           <a className="brand" href="#" aria-label="산들 홈">
-            <img src={withBasePath('/brand/sandeul-round.svg')} alt="" width="66" height="32" />
+            <img className="brand-icon" src={withBasePath('/brand/morning-180.png')} alt="" width="32" height="32" />
+            <img className="brand-wordmark" src={withBasePath('/brand/sandeul-en.svg')} alt="" width="88" height="19" />
           </a>
           <nav aria-label="주요 메뉴">
             <button type="button" id="mcp-button" className="mcp-connect">
@@ -80,14 +79,12 @@ export default function HomePage() {
         <IntroMotion/>
         <main>
           <section className="opening shell">
-            <h1>
-              <span>비행기 타는 날, 집에서 탑승구까지</span>
-              나만의 든든한 공항 비서
-              <span className="signature">
-                <Brand />
-                <span className="greeting" aria-hidden="true"><Mascot face="nap" /></span>
-              </span>
+            <div className="greeting" aria-hidden="true"><Mascot face="nap" /></div>
+            <h1 className="signature">
+              <span>나만의 든든한 공항 비서</span>
+              <img className="brand" src={wordmark} width="90" height="47" alt="산들" />
             </h1>
+            <p className="tagline">비행기 타는 날, 집에서 탑승구까지</p>
             <div className="actions">
               <a className="action" href="#features">
                 산들 시작하기
@@ -122,7 +119,7 @@ export default function HomePage() {
           </section>
           <section className="closing"><div className="shell"><h2>다음 여행도 산들과<br/>가볍게 출발하세요</h2><a href="#top" className="action">처음으로 돌아가기<div><Mascot face="wink"/></div></a></div></section>
         </main>
-        <footer className="shell"><a href="#top"><Brand/></a><a href="mailto:contact@sandeul.app">contact@sandeul.app</a><span>© 2026 Sandeul</span></footer>
+        <footer className="shell"><a href="#top"><img className="brand" src={wordmark} width="165" height="86" alt="산들" /></a><a href="mailto:contact@sandeul.app">contact@sandeul.app</a><span>© 2026 Sandeul</span></footer>
       </div>
       <Toast id="ai-toast" role="status" aria-live="polite" />
       <LandingRuntime />

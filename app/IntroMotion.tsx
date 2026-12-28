@@ -2,6 +2,7 @@
 import { mountAirportScroll } from '../src/airport-scroll';
 import { useEffect } from 'react';
 import { mountCompanions } from '../src/companions';
+import { withBasePath } from '../src/site-path';
 
 export function mountIntro() {
   const root = document.querySelector<HTMLElement>('.introPage')!;
@@ -9,7 +10,7 @@ export function mountIntro() {
     const signature = root.querySelector<HTMLElement>('.signature')!;
     const logo = signature.querySelector('img')!;
     signature.classList.add('english');
-    logo.src = logo.src.replace('sandeul-round.svg','sandeul.svg');
+    logo.src = withBasePath('/brand/sandeul.svg');
     logo.width = 250;
     logo.height = 64;
     logo.alt = 'Sandeul';
