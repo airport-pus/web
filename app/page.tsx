@@ -63,7 +63,7 @@ export default function HomePage() {
         <div className="wrap landing-grid">
           <a className="brand" href="#" aria-label="산들 홈">
             <img className="brand-icon" src={withBasePath('/brand/morning-180.png')} alt="" width="32" height="32" />
-            <img className="brand-wordmark" src={withBasePath('/brand/sandeul-en.svg')} alt="" width="88" height="19" />
+            <img src={withBasePath('/brand/wordmark.svg')} alt="" width="90" height="32" />
           </a>
           <nav aria-label="주요 메뉴">
             <button type="button" id="mcp-button" className="mcp-connect">
