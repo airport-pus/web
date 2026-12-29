@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="stylesheet" href="scene.css">
+<div class="scene">
+  <div class="scene-frame">
+    <div class="scan">보안검색</div>
+    <div class="queue-words">
+      <span>줄</span><span>길어?</span>
+    </div>
+    <div class="push-light"></div>
+    <div class="dialogue">
+      <svg class="listen" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <path d="M6 35 22 38 M21 10 33 24 M50 4 49 19"/>
+      </svg>
+      <div class="composer">
+        <span class="full-message">내 비행기 출발 1시간 전에 알려줘</span>
+        <svg class="add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+        <span class="typed"></span>
+        <svg class="send" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="24" fill="currentColor"/>
+          <path d="M24 35V13m-10 10 10-10 10 10" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="chat-reply">네, 출발 1시간 전에 알려드릴게요!</span>
+      <div class="reminder">
+        <img src="/brand/morning-180.png" width="180" height="180" alt=""/>
+        <strong>산들</strong>
+        <span class="push-time">지금</span>
+        <span class="push-body">출발까지 1시간 남았어요!</span>
+        <span class="push-flight">KE1533 · 김해 → 제주 · 15:10 출발</span>
+      </div>
+    </div>
+    <div class="traveller" data-mood="lead"><span class="companion"><canvas width="480" height="480"></canvas></span></div>
+    <div class="traveller" data-mood="waiting"><span class="companion"><canvas width="480" height="480"></canvas></span></div>
+    <div class="traveller" data-mood="tired"><span class="companion"><canvas width="480" height="480"></canvas></span></div>
+    <div class="traveller" data-mood="curious"><span class="companion"><canvas width="480" height="480"></canvas></span></div>
+  </div>
+</div>
+</html>

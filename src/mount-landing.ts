@@ -1,59 +1,4 @@
-import { createExperience } from './scenes/hero-scene';
-
-const SCROLL_EASING = 0.075;
-const PROGRESS_TOLERANCE = 0.0001;
-
-function mountHero() {
-  const container = document.getElementById('scene');
-  const section = document.querySelector<HTMLElement>('.flight-scroll');
-  const stage = document.querySelector<HTMLElement>('.flight-stage');
-  if (!container || !section || !stage) return;
-
-  let experience: ReturnType<typeof createExperience>;
-  try {
-    experience = createExperience(container);
-  } catch (error) {
-    console.error(error);
-    return;
-  }
-
-  const events = new AbortController();
-  const { signal } = events;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let targetProgress = 0;
-  let progress = 0;
-  let frameId = 0;
-
-  function renderFrame() {
-    frameId = 0;
-    progress = reducedMotion.matches
-      ? targetProgress
-      : progress + (targetProgress - progress) * SCROLL_EASING;
-    if (Math.abs(targetProgress - progress) < PROGRESS_TOLERANCE) progress = targetProgress;
-    experience.updateFlight(progress, window.innerWidth < 800);
-    if (progress !== targetProgress) frameId = requestAnimationFrame(renderFrame);
-  }
-
-  const measure = () => {
-    const pinTop = parseFloat(getComputedStyle(stage).top) || 0;
-    const distance = Math.max(1, section.offsetHeight - stage.offsetHeight);
-    targetProgress = Math.max(0, Math.min(1, (pinTop - section.getBoundingClientRect().top) / distance));
-    if (!frameId) frameId = requestAnimationFrame(renderFrame);
-  };
-
-  window.addEventListener('scroll', measure, { passive: true, signal });
-  window.addEventListener('resize', measure, { signal });
-  reducedMotion.addEventListener('change', measure, { signal });
-  measure();
-
-  return () => {
-    events.abort();
-    cancelAnimationFrame(frameId);
-    experience.dispose();
-  };
-}
-
-function mountNotices() {
+export function mountNotices() {
   const toast = document.getElementById('ai-toast');
   if (!toast) return;
 
@@ -83,15 +28,5 @@ function mountNotices() {
     events.abort();
     clearTimeout(timer);
     hide();
-  };
-}
-
-export function mountLanding() {
-  const disposeHero = mountHero();
-  const disposeNotices = mountNotices();
-
-  return () => {
-    disposeHero?.();
-    disposeNotices?.();
   };
 }

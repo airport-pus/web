@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { mountNotices } from '../src/mount-landing';
 
 export default function LandingRuntime() {
   useEffect(() => {
@@ -21,19 +22,6 @@ export default function LandingRuntime() {
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => { window.removeEventListener('scroll', updateHeader); delete header.dataset.hidden; delete header.dataset.scrolled; };
   }, []);
-  useEffect(() => {
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-    // 브라우저에서 하이드레이션을 마친 뒤 WebGL을 초기화한다.
-    import('../src/mount-landing')
-      .then(({ mountLanding }) => {
-        if (!cancelled) dispose = mountLanding();
-      })
-      .catch(console.error);
-    return () => {
-      cancelled = true;
-      dispose?.();
-    };
-  }, []);
+  useEffect(mountNotices, []);
   return null;
 }

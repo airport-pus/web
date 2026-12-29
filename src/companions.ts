@@ -1,6 +1,6 @@
 // The body has a fixed studio light. Project the eyes and the two trails
 // separately so that turning the head changes their spacing and depth.
-export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, signal: AbortSignal) {
+export function createCompanionRenderer(root: HTMLElement) {
   const greeting = root.querySelector<HTMLElement>('.greeting')!;
   const actors = Array.from(root.querySelectorAll<HTMLCanvasElement>('.companion canvas'))
     .map((canvas, index) => ({
@@ -43,26 +43,11 @@ export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, sign
   light.fillRect(-80,-80,160,160);
 
   // Time is measured from the first visible frame, independent of input.
-  let raf = 0, lastTime = 0;
+  let lastTime = 0;
   function glide(time:number, start:number, end:number) {
     const u = Math.max(0, Math.min(1, (time-start)/(end-start)));
     return u*u*(3-2*u);
   }
-  const intersect = new IntersectionObserver(entries=>{
-    for(const entry of entries) {
-      const actor=actors.find(a=>a.canvas===entry.target);
-      if (actor) actor.visible=entry.isIntersecting;
-    }
-    wake();
-  });
-  actors.forEach(a=>intersect.observe(a.canvas));
-  function wake() {
-    if(!raf && !signal.aborted) raf=requestAnimationFrame(render);
-  }
-  reduced.addEventListener('change',wake,{signal});
-  // Scrolling can reveal an actor without changing its intersection with the viewport.
-  window.addEventListener('scroll',wake,{passive:true,signal});
-
   // The queue faces right. The leader looks back as more travellers join.
   function travellerPose(expression: string, focus: number) {
     switch (expression) {
@@ -81,16 +66,14 @@ export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, sign
     }
   }
 
-  function render(now:number) {
-    raf=0;
+  function render(now:number, still: boolean) {
     const dt=lastTime ? Math.min(.05,(now-lastTime)/1000) : 0;
     lastTime=now;
-    const still=reduced.matches;
     let active=false;
     for(const a of actors) {
       const {ctx:c,canvas,index}=a;
       if(!c || !a.visible) continue;
-      const hero=index===0;
+      const hero=index===0 && a.resting;
       const {resting,traveller}=a;
       if (traveller?.style.opacity === '0') continue;
       const expression=traveller?.dataset.expression ?? traveller?.dataset.mood;
@@ -110,8 +93,7 @@ export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, sign
       const awake=resting ? pose(2.12,2.5,5.33,6.14) : 1;
       const glance=resting ? pose(2.75,3.12,3.5,3.95) : 0;
       const hop=resting ? pose(3.95,4.18,4.24,4.59) : 0;
-      // Only the greeting and footer wink on a timer. The scroll scene
-      // keeps the same expression if the reader pauses on a question.
+      // Travellers react to the film timeline, the greeting has its own clock.
       const face=expression ? travellerPose(expression,Number(traveller?.dataset.focus ?? 0)) : null;
       // Once the reply lands, nod on the animation clock even if scrolling stops.
       if (expression === 'confirm' && !still) a.confirmedAt ??= now;
@@ -215,8 +197,35 @@ export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, sign
       }
       if (!canvas.parentElement!.hasAttribute('data-live')) canvas.parentElement!.dataset.live='';
     }
-    if(active && !still) wake();
+    return active && !still;
   }
+  return { actors, render };
+}
+
+export function mountCompanions(root: HTMLElement, reduced: MediaQueryList, signal: AbortSignal) {
+  const renderer = createCompanionRenderer(root);
+  if (!renderer) return;
+  const { actors } = renderer;
+  const greeting = root.querySelector<HTMLElement>('.greeting')!;
+  let raf = 0;
+  function render(now: number) {
+    raf = 0;
+    if (renderer!.render(now, reduced.matches)) wake();
+  }
+  const intersect = new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      const actor=actors.find(a=>a.canvas===entry.target);
+      if (actor) actor.visible=entry.isIntersecting;
+    }
+    wake();
+  });
+  actors.forEach(a=>intersect.observe(a.canvas));
+  function wake() {
+    if(!raf && !signal.aborted) raf=requestAnimationFrame(render);
+  }
+  reduced.addEventListener('change',wake,{signal});
+  window.addEventListener('scroll',wake,{passive:true,signal});
+
   signal.addEventListener('abort',()=>{
     cancelAnimationFrame(raf);
     intersect.disconnect();

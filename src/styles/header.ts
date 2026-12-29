@@ -25,7 +25,9 @@ export const SiteHeader = styled.header`
     transform: translateY(0);
     pointer-events: auto;
   }
-  :where(&).top .wrap {
+  :where(&).top .shell {
+    width: var(--site-grid-width);
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -57,7 +59,7 @@ export const SiteHeader = styled.header`
   :where(&).top nav {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 28px;
     font-size: 15px;
     white-space: nowrap;
     min-width: 0;
@@ -85,17 +87,16 @@ export const SiteHeader = styled.header`
     line-height: 20px;
   }
   :where(&).top nav .app-download:hover { background: #35363a; color: #fff; }
-  @media (max-width:400px) {
-    :where(&).top .wrap, :where(&).top nav { gap: 8px; }
-    :where(&) .brand img { height: 29px; }
-    :where(&).top nav .app-download { padding-inline: 10px; }
-  }
   @media (max-width:800px) {
     :where(&).top nav {
+      gap: 20px;
       font-size: 14px;
     }
   }
-  @media (min-width:1281px) {
-    :where(&).top .brand { padding-left: 5px; }
+  @media (max-width:400px) {
+    :where(&).top .shell { gap: 8px; }
+    :where(&) .brand img { height: 29px; }
+    :where(&).top nav { gap: 16px; }
+    :where(&).top nav .app-download { padding-inline: 10px; }
   }
 `;

@@ -12,5 +12,5 @@ export const metadata = {
 };
 
 export default function RootLayout({children}: React.PropsWithChildren) {
- return <html lang="ko"><head><link rel="preload" href={withBasePath('/fonts/outfit-500.ttf')} as="font" type="font/ttf" crossOrigin="anonymous" /></head><body><StyledComponentsRegistry><GlobalStyles />{children}</StyledComponentsRegistry></body></html>;
+ return <html lang="ko"><body><StyledComponentsRegistry><GlobalStyles />{children}</StyledComponentsRegistry></body></html>;
 }
