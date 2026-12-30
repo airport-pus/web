@@ -13,7 +13,6 @@
 .introPage :is(button,a){-webkit-tap-highlight-color:transparent}
 .introPage .shell{width:min(780px,100%);margin:auto}
 .introPage .brand{display:block;height:auto}
-.introPage main { padding-bottom: clamp(72px, 9vw, 112px); }
 .introPage .opening {
   text-align: center;
   padding-top: 88px;
@@ -211,4 +210,40 @@
 @media (max-width: 340px) {
   .introPage .trip-intro .trip-summary { font-size: 15px; }
   .introPage .trip-intro li :is(h3,p) { margin-inline: 16px; }
+}
+
+.introPage .download-section {
+  padding: clamp(110px, 12vw, 150px) 20px;
+  text-align: center;
+}
+.introPage .download-section h2 {
+  font-size: clamp(28px, 8.2vw, 32px);
+  font-weight: 710;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.introPage .download-section p {
+  margin-top: 18px;
+  color: var(--ink2);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+.introPage .download-section .app-download {
+  margin-top: 32px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  transition: background-color .18s, scale .18s;
+}
+.download-section .app-download:hover { background: #146ae3; }
+.download-section .app-download:active { scale: .97; }
+@media (min-width: 840px) {
+  .introPage .download-section h2 { font-size: clamp(38px, 4vw, 48px); }
+  .introPage .download-section p { font-size: 19px; }
 }

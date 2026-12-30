@@ -39,7 +39,7 @@ test('six feature cards follow the original phone preview in one row', async ({ 
   await expect(start).toHaveAttribute('href', '#features');
   await expect(page.locator('main + footer')).toBeVisible();
   await expect(page.getByRole('link', { name: '처음으로 돌아가기' })).toHaveCount(0);
-  await expect(footer).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(footer).toHaveCSS('background-color', 'rgb(243, 244, 246)');
   await expect(footer).not.toContainText('운항 정보 출처');
   await expect(footer.locator('a[href*="data.go.kr"]')).toHaveCount(0);
   const footerLogo = footer.getByRole('img', { name: 'Sandeul' });

@@ -84,6 +84,11 @@ export default function HomePage() {
             <PhoneShowcase/>
           </section>
           <ServiceOverview />
+          <section id="download" className="download-section" aria-labelledby="download-title">
+            <h2 id="download-title">다음 여행은<br /> 산들과 함께 떠나요</h2>
+            <p>나만의 공항 비서, 곧 앱으로 만나요.</p>
+            <button type="button" className="app-download">산들 앱 다운로드</button>
+          </section>
           <SavedTripRoom />
         </main>
         <SiteFooter />

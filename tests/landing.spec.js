@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 for (const width of [390, 1440]) {
-  test(`the original header, notices, phone and links work at ${width}px`, async ({ page }) => {
+  test(`the header, notices, phone, download section and links work at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -10,11 +10,13 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.top')).toHaveCSS('height', '60px');
     await expect(page.getByRole('link', { name: '산들 홈' })).toBeVisible();
     const menu = page.getByRole('navigation', { name: '주요 메뉴' });
+    const toast = page.locator('#ai-toast');
+    const downloadNotice = '산들 앱은 출시 준비 중이에요.';
     await menu.getByRole('button', { name: '앱 다운로드' }).click();
-    await expect(page.locator('#ai-toast')).toHaveText('산들 앱은 출시 준비 중이에요.');
-    await expect(page.locator('#ai-toast')).toBeVisible();
+    await expect(toast).toHaveText(downloadNotice);
+    await expect(toast).toBeVisible();
     await menu.getByRole('button', { name: 'MCP' }).click();
-    await expect(page.locator('#ai-toast')).toHaveText('MCP 연결 기능을 준비하고 있어요. 공개 시 연결 방법을 안내할게요.');
+    await expect(toast).toHaveText('MCP 연결 기능을 준비하고 있어요. 공개 시 연결 방법을 안내할게요.');
 
     const hero = page.locator('.opening');
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('나만의 든든한 공항 비서');
@@ -24,6 +26,12 @@ for (const width of [390, 1440]) {
     await hero.getByRole('link', { name: '산들 시작하기' }).click();
     await expect(page).toHaveURL(/#features$/);
     await expect(hero.locator('.phone-stage#features')).toBeInViewport();
+
+    const download = page.locator('main > #overview + section#download');
+    await expect(download.getByRole('heading', { level: 2 })).toBeVisible();
+    await download.locator('button.app-download').click();
+    await expect(toast).toHaveText(downloadNotice);
+    await expect(toast).toBeVisible();
     await expect(page.getByRole('contentinfo').getByRole('link')).toHaveText(['개인정보 처리방침', '서비스 이용약관']);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
