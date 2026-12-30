@@ -8,31 +8,35 @@ test('the optional English logo loads the header wordmark', async ({ page }) => 
   await expect.poll(() => logo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('four travel images stay paired with their captions inside the landing grid', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1440, height: 844 });
+test('six feature cards follow the original phone preview in one row', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('#phone-story, .feature-nav, .journey-phone, .journey-rail')).toHaveCount(0);
-  const layout = page.locator('.opening + .travel-features');
-  const grid = layout.locator('.travel-grid');
-  const stories = grid.locator('article.travel-feature');
-  await expect(stories).toHaveCount(4);
-  expect(await stories.evaluateAll(nodes => nodes.map(node => node.dataset.feature)))
-    .toEqual(['flight', 'airport', 'plan', 'memories']);
-  await expect(layout.locator('.travel-label, .travel-subtitle')).toHaveCount(0);
-  await expect(stories.locator('h3')).toHaveText([/항공편/, /공항/, /일정/, /비행/]);
-  await expect(stories.locator('p')).toHaveText([/탑승구/, /보안검색.*주차장/, /여행방/, /영상/]);
-  for (const story of await stories.all()) {
-    const image = story.locator('.travel-visual img');
-    await image.scrollIntoViewIfNeeded();
-    await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
-  }
+  const preview = page.locator('.opening .phone-stage#features');
+  await expect(page.locator('.introPage')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(preview).toBeVisible();
+  const intro = page.locator('.opening + .trip-intro#overview');
+  await expect(intro.locator('h2')).toHaveText('출발 준비부터 여행 기록까지, 산들 하나로');
+  await expect(intro.locator('h2 .mascot.luggage .sunglasses')).toBeVisible();
+  const summary = intro.locator('h2 + .trip-summary');
+  await expect(summary).toContainText('공항 상황은 채팅으로 물어보고,');
+  const cards = intro.locator('ul').first().locator(':scope > li');
+  await expect(cards).toHaveCount(6);
+  await expect(cards.locator('.feature-preview[aria-hidden="true"]')).toHaveCount(6);
+  await expect(cards.locator('h3')).toHaveText(Array(6).fill(/\S/));
+  await expect(cards.locator('h3 + p')).toHaveText(Array(6).fill(/\S/));
+  await expect(intro.locator('a')).toHaveCount(0);
+  await expect(intro.locator('button')).toHaveCount(0);
+  await expect(page.locator('.journey')).toHaveCount(0);
+  await expect(page.locator('.flight-story, #flight-title, .route-map, .route-replay, .closing')).toHaveCount(0);
+  await expect(page.locator('.travel-grid, .travel-feature, #travel-chat, .updates')).toHaveCount(0);
+  await expect(page.getByRole('slider')).toHaveCount(0);
+  await expect(page.locator('#plan')).toBeHidden();
+  await expect(page.getByRole('button', { name: '내 여행방 열기' })).toBeHidden();
   const footer = page.getByRole('contentinfo');
-  await expect(page.locator('main > .travel-features + .updates + .closing:last-child')).toBeVisible();
-  const closing = page.locator('.closing').getByRole('link', { name: '산들 시작하기' });
-  await expect(closing).toHaveAttribute('href', '#features');
+  const start = page.getByRole('link', { name: '산들 시작하기' });
+  await expect(start).toHaveCount(1);
+  await expect(start).toHaveAttribute('href', '#features');
   await expect(page.locator('main + footer')).toBeVisible();
   await expect(page.getByRole('link', { name: '처음으로 돌아가기' })).toHaveCount(0);
   await expect(footer).toHaveCSS('background-color', 'rgb(255, 255, 255)');
@@ -53,13 +57,29 @@ test('four travel images stay paired with their captions inside the landing grid
   await expect(footer).not.toContainText(/이메일|contact@|데이터 안내|GitHub/);
   await expect(footer).toContainText('© 2026 Sandeul. All rights reserved.');
 
-  for (const width of [1920, 1440, 1280, 1024, 860, 859, 768, 761, 760, 390, 360, 320]) {
+  for (const width of [1920, 1440, 1280, 1024, 860, 859, 840, 839, 768, 761, 760, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 844 });
+    const row = await cards.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
+    expect(new Set(row.map(item => item.top)).size, `Overview rows at ${width}px`).toBe(1);
+    expect(row.every((item, i) => !i || item.left > row[i - 1].right)).toBe(true);
+    expect(row[0].width).toBeLessThanOrEqual(width);
+    const heading = await intro.locator('h2').boundingBox();
+    expect(heading.x + heading.width / 2).toBeCloseTo(width / 2, 0);
+    const phone = await preview.boundingBox();
+    expect(heading.y - phone.y - phone.height).toBeGreaterThan(74);
+    const description = await summary.boundingBox();
+    expect(description.y).toBeGreaterThan(heading.y + heading.height);
+    expect(row[0].top).toBeGreaterThan(description.y + description.height);
+    const lines = await summary.evaluate(el => Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)));
+    expect(lines, `Subtitle at ${width}px`).toBe(width <= 520 ? 2 : 1);
     expect((await footer.boundingBox()).width).toBe(width);
     expect(await footer.evaluate(el => el.scrollWidth)).toBe(width);
-    const content = await page.locator('.updates details').first().boundingBox();
+    const content = await footer.locator('.footer-inner').boundingBox();
+    expect(content.width).toBeCloseTo(width >= 860 ? 780 : Math.min(500, width) - 40, 0);
+    expect(content.x + content.width / 2).toBeCloseTo(width / 2, 0);
+    expect((await footer.boundingBox()).y).toBeGreaterThan(row[0].bottom);
     const [mark, links, info] = await footer.locator('.footer-inner > *').evaluateAll(nodes =>
-      nodes.map(node => node.getBoundingClientRect()));
+      nodes.map(node => node.getBoundingClientRect().toJSON()));
     expect(mark.right).toBeLessThan(links.left);
     expect(mark.y + mark.height / 2).toBeCloseTo(links.y + links.height / 2, 1);
     expect(links.height).toBe(44);
@@ -73,17 +93,11 @@ test('four travel images stay paired with their captions inside the landing grid
       expect(info.top).toBeGreaterThan(mark.bottom);
       expect(info.x).toBeCloseTo(mark.x, 1);
     }
-    const cta = await page.locator('.closing p').boundingBox();
-    expect(cta.x).toBeCloseTo(content.x,1);
-    const button = await closing.boundingBox();
-    if (width < 860) expect(button.x).toBeCloseTo(cta.x,1);
-    else expect(button.x + button.width).toBeCloseTo(content.x + content.width,1);
     expect(info.height).toBeLessThan(24);
     const logo = await page.getByRole('link', { name: '산들 홈' }).boundingBox();
     const menu = await page.getByRole('navigation', { name: '주요 메뉴' }).boundingBox();
     const mcp = await page.getByRole('button', { name: 'MCP', exact: true }).boundingBox();
     const download = await page.getByRole('button', { name: '앱 다운로드', exact: true }).boundingBox();
-    const bounds = await grid.boundingBox();
     const gutter = Math.max(20, width * 0.05, (width - 1120) / 2);
     expect(logo.x).toBeCloseTo(gutter, 0);
     expect(menu.x + menu.width).toBeCloseTo(width - gutter, 0);
@@ -92,78 +106,109 @@ test('four travel images stay paired with their captions inside the landing grid
     expect(download.x - mcp.x - mcp.width).toBeCloseTo(menuGap, 0);
     expect(download.x + download.width).toBeCloseTo(width - gutter, 0);
     expect(menu.x + menu.width).toBeLessThanOrEqual(width - 20);
-    expect(bounds.x).toBeCloseTo(content.x, 1);
-    expect(bounds.width).toBeCloseTo(content.width, 1);
-    const visible = stories.filter({ visible: true });
-    await expect(visible).toHaveCount(width >= 860 ? 4 : 1);
-    const pairs = await visible.evaluateAll(nodes => nodes.map(node => ({
-      rect: node.getBoundingClientRect(),
-      media: node.querySelector('.travel-visual').getBoundingClientRect(),
-      title: node.querySelector('h3').getBoundingClientRect(),
-      copy: node.querySelector('p').getBoundingClientRect(),
-      overflow: node.scrollWidth - node.clientWidth,
-    })));
-    for (const { rect, media, title, copy, overflow } of pairs) {
-      expect(overflow).toBeLessThanOrEqual(1);
-      expect(rect.left).toBeGreaterThanOrEqual(bounds.x - 1);
-      expect(rect.right).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
-      expect(media.height).toBeGreaterThan(0);
-      expect(media.bottom).toBeLessThanOrEqual(title.top);
-      expect(title.bottom).toBeLessThanOrEqual(copy.top);
-      expect(title.left).toBeCloseTo(media.left, 0);
-      expect(copy.left).toBeCloseTo(title.left, 0);
-    }
-    if (width >= 860) {
-      const [first, second, third, fourth] = pairs.map(pair => pair.rect);
-      expect(bounds.width).toBeCloseTo(780, 0);
-      expect(first.left).toBeCloseTo(bounds.x, 1);
-      expect(second.right).toBeCloseTo(bounds.x + bounds.width, 1);
-      expect(second.left - first.right).toBeCloseTo(24, 0);
-      expect(second.top).toBeCloseTo(first.top, 1);
-      expect(third.top).toBeGreaterThan(Math.max(first.bottom, second.bottom));
-      expect(fourth.top).toBeCloseTo(third.top, 1);
-      expect(third.left).toBeCloseTo(first.left, 1);
-      expect(fourth.left).toBeCloseTo(second.left, 1);
-      await expect(layout.locator('.travel-controls')).toBeHidden();
-    } else {
-      await expect(layout.locator('.travel-controls')).toBeVisible();
-    }
-    const phone = await page.locator('.phone-stage').boundingBox();
-    expect(bounds.y).toBeGreaterThan(phone.y + phone.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  await page.locator('.opening').getByRole('link', { name: '산들 시작하기' }).click();
-  await expect(page.locator('#features')).toBeInViewport();
-  await expect(stories.first()).toBeInViewport();
-  await closing.click();
-  await expect(page.locator('#features')).toBeInViewport();
 });
 
-test('mobile controls switch the image and caption together', async ({ page }) => {
+test('arrow keys move through all cards without scrolling past either end', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/#features');
-  const active = page.locator('.travel-grid .travel-feature:visible');
-  const controls = page.locator('.travel-controls');
-  const next = controls.getByRole('button', { name: '다음 기능' });
-  const previous = controls.getByRole('button', { name: '이전 기능' });
-  await expect(active).toHaveAttribute('data-feature', 'flight');
-  for (const name of ['airport', 'plan', 'memories']) {
-    await next.click();
-    await expect(active).toHaveAttribute('data-feature', name);
-    await expect(active.locator('h3')).toBeVisible();
-    const image = active.locator('.travel-visual img');
-    await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
+  await page.goto('/#overview');
+  const rail = page.locator('#feature-list');
+  await rail.focus();
+  await expect(rail).toBeFocused();
+  const startY = await page.evaluate(() => window.scrollY);
+  const cards = rail.locator(':scope > li');
+  for (const key of ['ArrowRight', 'ArrowLeft']) {
+    const indexes = key === 'ArrowRight' ? [1, 2, 3, 4, 5, 5] : [4, 3, 2, 1, 0, 0];
+    for (const i of indexes) {
+      await page.keyboard.press(key);
+      await expect(cards.nth(i)).toBeInViewport({ ratio: 0.95 });
+    }
   }
-  await previous.click();
-  await expect(active).toHaveAttribute('data-feature', 'plan');
-  const picture = await active.locator('.travel-visual').boundingBox();
-  const y = picture.y + picture.height / 2;
-  await page.mouse.move(picture.x + picture.width * .8, y);
-  await page.mouse.down();
-  await page.mouse.move(picture.x + picture.width * .2, y, { steps: 6 });
-  await page.mouse.up();
-  await expect(active).toHaveAttribute('data-feature', 'memories');
+  expect(await page.evaluate(() => window.scrollY)).toBe(startY);
+});
+
+test('desktop mouse drags snap one card in either direction', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#overview');
+  const rail = page.locator('#feature-list');
+  const { y, height } = await rail.boundingBox();
+  const startY = await page.evaluate(() => window.scrollY);
+  const step = await rail.evaluate(el => el.children[1].offsetLeft - el.children[0].offsetLeft);
+  for (const direction of [1, -1]) {
+    await page.mouse.move(720, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(720 - direction * 245, y + height / 2, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeCloseTo(direction > 0 ? step : 0, 0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(startY);
+  }
+});
+
+test.describe('mobile feature gestures', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+
+  test('horizontal swipes keep the page still and leave autoplay paused', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Native touch input uses Chromium CDP');
+    await page.clock.install();
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const rail = page.locator('#feature-list');
+    await rail.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const startY = await page.evaluate(() => window.scrollY);
+    const { y, height } = await rail.boundingBox();
+    const touch = await page.context().newCDPSession(page);
+    const send = (type, x) => touch.send('Input.dispatchTouchEvent', {
+      type, touchPoints: x == null ? [] : [{ x, y: y + height / 2 }],
+    });
+    const swipe = async (from, to) => {
+      await send('touchStart', from);
+      for (let i = 1; i <= 8; i++) {
+        await send('touchMove', from + (to - from) * i / 8);
+        await page.waitForTimeout(28); // Pace the gesture like a finger drag.
+      }
+      await send('touchEnd');
+    };
+    const cards = rail.locator(':scope > li');
+    const firstX = (await cards.first().boundingBox()).x;
+    const expectCard = async index => {
+      await expect.poll(async () => (await cards.nth(index).boundingBox()).x).toBeCloseTo(firstX, 0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(startY);
+    };
+
+    await swipe(260, 58);
+    await expectCard(1);
+    await swipe(58, 260);
+    await expectCard(0);
+    await page.clock.fastForward(10000);
+    await expectCard(0);
+  });
+});
+
+test('cards auto-advance in view and pause while hovered', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.clock.install();
+  await page.goto('/');
+  const rail = page.locator('#feature-list');
+  const cards = rail.locator(':scope > li');
+  await expect(page.locator('#overview button')).toHaveCount(0);
+  await expect(rail).not.toBeInViewport();
+  await page.clock.fastForward(5000);
+  await rail.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(cards.first()).toBeInViewport({ ratio: 0.95 });
+  const firstX = (await cards.first().boundingBox()).x;
+  const expectCard = index => expect.poll(async () => (await cards.nth(index).boundingBox()).x,
+    { timeout: 6500 }).toBeCloseTo(firstX, 0);
+
+  await page.clock.fastForward(5000);
+  await expectCard(1);
+  await rail.hover();
+  await page.clock.fastForward(10000);
+  await expectCard(1);
+  await page.mouse.move(0, 0);
+  await page.clock.fastForward(5000);
+  await expectCard(2);
 });
 
 test('footer links open both policies and privacy links back to the trip room', async ({ page }) => {
@@ -181,36 +226,6 @@ test('footer links open both policies and privacy links back to the trip room', 
   await expect(page).toHaveURL('/privacy');
   await page.getByRole('link', { name: '내 여행방 열기' }).click();
   await expect(page.locator('#plan')).toBeInViewport();
-});
-
-test('updates start with the latest entry open and expand independently', async ({ page }) => {
-  await page.goto('/#updates');
-  await page.evaluate(() => document.fonts.ready);
-  const news = page.getByRole('region', {name: '산들 업데이트 내역'});
-  await expect(news.getByRole('heading')).toHaveCSS('color', 'rgb(25, 25, 25)');
-  await expect(news.getByRole('heading')).toHaveCSS('text-align', 'center');
-  const items = news.locator('details');
-  const first = items.first();
-  const second = items.nth(1);
-  await expect(news.locator('details[open]')).toHaveCount(1);
-  await expect(first.locator('p')).toBeVisible();
-  for (const width of [1440, 1024, 768, 390, 320]) {
-    await page.setViewportSize({width, height: 844});
-    const title = await news.getByRole('heading').boundingBox();
-    const entry = await first.boundingBox();
-    expect(title.y + title.height).toBeLessThan(entry.y);
-    expect(entry.width).toBeCloseTo(title.width, 0);
-    expect(entry.x).toBeGreaterThanOrEqual(0);
-    expect(entry.x + entry.width).toBeLessThanOrEqual(width);
-    await expect(first.locator('time')).toBeVisible();
-  }
-  await second.locator('summary').click();
-  await expect(second.locator('p')).toBeVisible();
-  await expect(second.locator('time')).toBeVisible();
-  await expect(first.locator('p')).toBeVisible();
-  await first.locator('summary').press('Enter');
-  await expect(first.locator('p')).toBeHidden();
-  await expect(second.locator('p')).toBeVisible();
 });
 
 test('local chat saves destinations in order and exports the requested calendar reminder', async ({ page }) => {
@@ -238,32 +253,4 @@ test('local chat saves destinations in order and exports the requested calendar 
   expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(2);
   await room.getByRole('button',{name:'함덕해수욕장 일정 삭제'}).click();
   await expect(rows).toHaveCount(1);
-});
-
-test('direct links still open individual travel previews', async ({page})=>{
-  await page.setViewportSize({width:320,height:844});
-  await page.goto('/#parking');
-  const airport=page.locator('#parking');
-  await airport.getByRole('button',{name:'국내선은?'}).click();
-  await expect(airport).toContainText('약 5분');
-  await airport.getByRole('button',{name:'주차장은?'}).click();
-  await expect(airport).toContainText('48자리');
-  await airport.getByRole('button',{name:'보안검색은?'}).click();
-  await expect(airport).toContainText('약 5분');
-  await page.goto('/#alarm');
-  const alarm=page.locator('#alarm');
-  await expect(alarm).toContainText('14:10');
-  await alarm.getByRole('button',{name:'30분 전'}).click();
-  await expect(alarm).toContainText('14:40');
-  await page.goto('/#memories');
-  const flight=page.locator('#memories');
-  await flight.getByRole('button',{name:'비행 경로 재생'}).click();
-  await expect.poll(async()=>Number(await flight.getByRole('slider').inputValue())).toBeGreaterThan(4);
-  await flight.getByRole('button',{name:'비행 경로 일시 정지'}).click();
-  await flight.getByRole('slider').press('End');
-  await expect(flight.getByRole('button',{name:'비행 경로 다시 재생'})).toBeVisible();
-  await page.goto('/#features');
-  await expect(page.locator('.travel-grid .travel-feature:visible')).toHaveCount(1);
-  await expect(page.locator('.travel-grid .travel-feature:visible .travel-visual img')).toBeVisible();
-  await expect(page.getByRole('slider')).toHaveCount(0);
 });

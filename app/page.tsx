@@ -5,7 +5,8 @@ import LandingRuntime from './LandingRuntime';
 import { withBasePath } from '../src/site-path';
 import { Mascot } from './AirportScene';
 import PhoneShowcase from './PhoneShowcase';
-import TravelFeatures from './TravelFeatures';
+import ServiceOverview from './ServiceOverview';
+import SavedTripRoom from './TripRoom';
 import SiteFooter from './SiteFooter';
 import IntroMotion from './IntroMotion';
 import './intro.css';
@@ -42,24 +43,6 @@ export const metadata: Metadata = {
 
 const wordmark = withBasePath('/brand/wordmark.svg');
 const appIcon = withBasePath('/brand/morning-180.png');
-
-const updates = [
-  {
-    date: '2026-12-29',
-    title: '여행방에서 일정을 등록할 수 있어요',
-    body: '‘내 여행방 열기’에서 날짜와 시간, 장소를 입력하면 일정표에 시간순으로 정리돼요. 일정은 현재 브라우저에 저장되고, 알림을 설정해 캘린더로 옮길 수 있어요.',
-  },
-  {
-    date: '2026-12-28',
-    title: '홈페이지 첫 화면을 새롭게 단장했어요',
-    body: '상단에 산들 앱 아이콘과 영문 로고를 나란히 배치했어요. 첫 화면에서는 목베개를 한 산들이 반겨요.',
-  },
-  {
-    date: '2026-12-20',
-    title: '출발 알림 설정 과정을 애니메이션으로 소개해요',
-    body: '채팅으로 알림을 요청하고 출발 1시간 전에 알림을 받는 과정을 애니메이션으로 소개했어요.',
-  },
-];
 
 export default function HomePage() {
   return (
@@ -100,28 +83,8 @@ export default function HomePage() {
             </div>
             <PhoneShowcase/>
           </section>
-          <TravelFeatures/>
-          <section className="shell updates" aria-labelledby="updates">
-            <h2 id="updates">산들 업데이트 내역</h2>
-            {updates.map(({date, title, body}, index) => (
-              <details key={date} open={index === 0}>
-                <summary>
-                  <span>{title}</span>
-                </summary>
-                <p>{body}</p>
-                <time dateTime={date}>{date.replaceAll('-', '.')}</time>
-              </details>
-            ))}
-          </section>
-          <div className="closing">
-            <div className="shell">
-              <p>나만의 든든한 공항 비서, 산들<br/>공항 정보도, 여행 일정도 채팅으로</p>
-              <a className="action" href="#features">
-                산들 시작하기
-                <Mascot face="luggage" />
-              </a>
-            </div>
-          </div>
+          <ServiceOverview />
+          <SavedTripRoom />
         </main>
         <SiteFooter />
       </div>

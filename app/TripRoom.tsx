@@ -5,7 +5,25 @@ import { calendarFile, planMessage, visitTime, type Visit } from '../src/trip-pl
 
 const key = 'sandeul.trip.v1';
 
-export default function TripRoom() {
+// Keep saved trips accessible from the privacy page without adding a landing section.
+export default function SavedTripRoom() {
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setActive(window.location.hash === '#plan');
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  useEffect(() => {
+    if (active) document.getElementById('plan')?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
+
+  return active ? <div id="plan"><TripRoom /></div> : null;
+}
+
+function TripRoom() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [visits, setVisits] = useState<Visit[]>([]);
   const [draft, setDraft] = useState('');

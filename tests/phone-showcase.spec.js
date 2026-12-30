@@ -15,6 +15,8 @@ for (const width of [1440, 390]) {
     const frame = stage.locator(':scope > div');
     const screen = frame.locator(':scope > div');
     await expect(frame).toBeVisible();
+    await expect(page.locator('.phone-pager, .phone-story, .phone-pin')).toHaveCount(0);
+    await expect(page.locator('.opening button')).toHaveCount(1);
     await expect(screen).toHaveCSS('border', '8px solid rgb(21, 21, 22)');
     await expect(screen.getByRole('status')).toHaveAttribute('id', 'phone-alert');
     expect(await frame.evaluate(el=>getComputedStyle(el,'::before').width)).toBe('3px');
@@ -28,10 +30,9 @@ for (const width of [1440, 390]) {
     expect(box.y - actions.y - actions.height).toBeCloseTo(width === 1440 ? 64 : 48, 1);
     await expect(page.locator('#feedback, .feedback-banner, .feedback-dialog')).toHaveCount(0);
     await expect(page.locator('.opening').getByText(/의견 남기기/)).toHaveCount(0);
-    const features = page.locator('.opening + section #features');
-    await expect(features).toBeVisible();
+    await expect(stage).toHaveAttribute('id', 'features');
     await page.locator('.opening').getByRole('link',{name:'산들 시작하기'}).click();
-    await expect(features).toBeInViewport();
+    await expect(stage).toBeInViewport();
     expect(videoRequests).toEqual([]);
   });
 }

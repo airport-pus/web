@@ -9,7 +9,7 @@ export default function PhoneShowcase() {
   const [sent, setSent] = useState(false);
 
   return (
-    <div className="phone-stage" role="group" aria-label="출발 알림 미리 보기">
+    <div id="features" className="phone-stage" role="group" aria-label="출발 알림 미리 보기">
       <PhoneMockup>
         <span id="phone-alert" role="status" aria-atomic="true">
           {sent && (
