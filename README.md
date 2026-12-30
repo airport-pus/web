@@ -76,5 +76,5 @@ npm run check:styles -- compare /tmp/sandeul-style-baseline http://127.0.0.1:517
 - `app/page.tsx`와 `app/data/page.tsx`는 랜딩과 데이터 안내 페이지의 진입점입니다.
 - `src/mount-landing.ts`는 첫 화면의 스크롤 진행률과 다운로드·AI 안내 버튼을 관리합니다.
 - `src/scenes/`에는 Three.js 장면이 있습니다. 첫 화면의 카메라는 `hero-scene.ts`, 집과 두 여행자 모델의 배치는 `home-scene.ts`, 세 기능 카드의 애니메이션은 `feature-scenes.ts`에서 수정합니다.
-- `app/AirportVideo.tsx`는 `public/brand/airport.mp4`를 재생하고 영상이 준비되기 전에는 `public/brand/airport.png`를 표시합니다.
+- `app/PhoneShowcase.tsx`에서 한 줄 요청을 누르면 출발 알림을 미리 보고, 다시 누르면 초기화합니다. 실제 알림은 예약하지 않습니다. 앱 화면을 넣으려면 `PhoneMockup`에 `screenSrc`와 `alt`를 전달합니다.
 - 스토어 출시 후 공식 다운로드 주소는 `src/store-links.ts`에서 설정합니다.

@@ -4,8 +4,7 @@ import { Toast } from '../src/styles/toast';
 import LandingRuntime from './LandingRuntime';
 import { withBasePath } from '../src/site-path';
 import { Mascot } from './AirportScene';
-import AirportVideo from './AirportVideo';
-import FeedbackBanner from './FeedbackBanner';
+import PhoneShowcase from './PhoneShowcase';
 import TravelFeatures from './TravelFeatures';
 import SiteFooter from './SiteFooter';
 import IntroMotion from './IntroMotion';
@@ -58,7 +57,7 @@ const updates = [
   {
     date: '2026-12-20',
     title: '출발 알림 설정 과정을 애니메이션으로 소개해요',
-    body: '첫 화면에서 아래로 스크롤해 보세요. 채팅으로 알림을 요청하고 출발 1시간 전에 알림을 받는 과정이 이어져요.',
+    body: '채팅으로 알림을 요청하고 출발 1시간 전에 알림을 받는 과정을 애니메이션으로 소개했어요.',
   },
 ];
 
@@ -99,8 +98,7 @@ export default function HomePage() {
                 </svg>
               </a>
             </div>
-            <AirportVideo/>
-            <FeedbackBanner/>
+            <PhoneShowcase/>
           </section>
           <TravelFeatures/>
           <section className="shell updates" aria-labelledby="updates">
@@ -109,12 +107,21 @@ export default function HomePage() {
               <details key={date} open={index === 0}>
                 <summary>
                   <span>{title}</span>
-                  <time dateTime={date}>{date.replaceAll('-', '.')}</time>
                 </summary>
                 <p>{body}</p>
+                <time dateTime={date}>{date.replaceAll('-', '.')}</time>
               </details>
             ))}
           </section>
+          <div className="closing">
+            <div className="shell">
+              <p>나만의 든든한 공항 비서, 산들<br/>공항 정보도, 여행 일정도 채팅으로</p>
+              <a className="action" href="#features">
+                산들 시작하기
+                <Mascot face="luggage" />
+              </a>
+            </div>
+          </div>
         </main>
         <SiteFooter />
       </div>

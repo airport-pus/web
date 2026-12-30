@@ -1,28 +1,43 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { withBasePath } from '../src/site-path';
 import TripRoom from './TripRoom';
 import FlightReplay from './FlightReplay';
 import './travel-features.css';
 
-
 const stories = [
   {
-    id: 'parking', label: 'AI 공항 비서', title: '지금 공항은 어때?', Preview: Airport,
-    copy: <>보안검색 줄이 긴지, 주차할 곳은 있는지<br/>산들과 채팅으로 미리 확인해요.</>,
+    id: 'alarm',
+    image: 'flight',
+    alt: '부산 김해에서 도쿄 나리타로 가는 항공편의 출발 시각과 탑승구 예시',
+    title: '내 항공편을 한눈에',
+    copy: '내 항공편을 등록하면 탑승구와 지연 여부를 확인하고 원하는 시간에 출발 알림을 받아요.',
+    Preview: Alarm,
   },
   {
-    id: 'alarm', label: '내 항공편', title: '출발 1시간 전에 알려줘', Preview: Alarm,
-    copy: <>목록에서 내 항공편을 등록하고 알림을 켜요.<br/>지연 여부와 탑승구도 확인할 수 있어요.</>,
+    id: 'parking',
+    image: 'airport',
+    alt: '김해공항 국제선 보안검색 예상 대기 시간 예시, 약 12분',
+    title: '집에서 미리 보는 공항 상황',
+    copy: '보안검색에 걸리는 시간과 주차장별로 남은 자리를 출발 전에 확인해요.',
+    Preview: Airport,
   },
   {
-    id: 'plan', label: '여행방', title: '채팅으로 채우는 일정표', Preview: Plan,
-    copy: <>친구와 함께 갈 곳과 시간을 채팅에 남겨요.<br/>산들이 날짜별로 일정을 정리해 줘요.</>,
+    id: 'plan',
+    image: 'plan',
+    alt: '나리타공항 도착 일정이 담긴 도쿄 여행방의 날짜별 일정표',
+    title: '친구와 함께 보는 일정표',
+    copy: '여행방에 시간과 장소를 남기면 친구들과 함께 보는 일정표에 날짜별로 정리돼요.',
+    Preview: null,
   },
   {
-    id: 'memories', label: '여행 기록', title: '날아온 길을 영상으로', Preview: FlightReplay,
-    copy: <>출발부터 도착까지, 함께한 비행 경로를<br/>영상으로 저장하고 다시 볼 수 있어요.</>,
+    id: 'memories',
+    image: 'memories',
+    alt: '부산에서 도쿄까지 이어지는 비행 경로 지도',
+    title: '영상으로 남기는 비행 기록',
+    copy: '어느 도시 위를 날았는지 지도에서 다시 보고, 비행 경로를 영상으로 저장해요.',
+    Preview: FlightReplay,
   },
 ];
 
@@ -72,34 +87,90 @@ function Alarm() {
   </div>;
 }
 
-function Plan() {
-  return <div className="travel-chat">
-    <div className="travel-ask">내일 저녁 7시에 도쿄타워 갈 거야</div>
-    <Reply>
-      여행방 일정표에 추가했어요.
-      <div className="travel-entry"><span>내일</span><b>19:00</b>도쿄타워</div>
-    </Reply>
-  </div>;
-}
-
 export default function TravelFeatures() {
-  return <section className="shell services" aria-labelledby="features">
-    <h2 id="features">산들과 함께하는 여행</h2>
-    <div className="travel-stack">
-      {stories.map(({id, label, title, copy, Preview})=>(
-        <article id={id} key={id} aria-labelledby={id+'-title'}>
-          <div className="travel-intro">
-            <span>{label}</span>
-            <h3 id={id+'-title'}>{title}</h3>
-            <p>{copy}</p>
-            {id==='plan' && <TripRoom/>}
-          </div>
-          <div className="travel-visual">
-            <Preview/>
-            {(id==='parking' || id==='alarm') && <small>체험용 정보</small>}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>;
+  const [current, setCurrent] = useState(0);
+  const [preview, setPreview] = useState('');
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  // Direct links still expose the original interactive demos, including the privacy page's #plan.
+  useEffect(() => {
+    function sync() {
+      const hash = location.hash === '#security' ? 'parking' : location.hash.slice(1);
+      const index = stories.findIndex(story => story.id === hash);
+      setPreview(index < 0 ? '' : hash);
+      if (index >= 0 || hash === 'features') setCurrent(Math.max(0, index));
+    }
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  useEffect(() => {
+    if (preview) document.getElementById(preview)?.scrollIntoView({ block: 'start' });
+  }, [preview]);
+
+  function move(step: number) {
+    setCurrent(index => (index + step + stories.length) % stories.length);
+    if (preview) {
+      setPreview('');
+      history.replaceState(history.state, '', '#features');
+    }
+  }
+
+  return (
+    <section className="shell services travel-features" aria-labelledby="travel-title">
+      <h2 id="travel-title" className="travel-sr">산들로 할 수 있는 일</h2>
+      <div
+        className="travel-grid"
+        id="features"
+        onPointerDown={event => {
+          if (event.button !== 0 || !event.isPrimary || !matchMedia('(max-width: 859px)').matches) return;
+          if ((event.target as Element).closest('button, input, dialog, a')) return;
+          swipe.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerCancel={() => { swipe.current = null; }}
+        onPointerUp={event => {
+          if (!swipe.current || !event.isPrimary) return;
+          const dx = event.clientX - swipe.current.x;
+          const dy = event.clientY - swipe.current.y;
+          swipe.current = null;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+        }}
+      >
+        {stories.map(({ id, image, title, copy, alt, Preview }, index) => {
+          const Demo = preview === id ? Preview : null;
+          return (
+            <article key={id} id={id} className="travel-feature" data-feature={image}
+              data-current={index === current} aria-labelledby={id + '-title'}>
+              <div className={Demo ? 'travel-visual travel-demo' : 'travel-visual'}>
+                {Demo ? <>
+                  <Demo />
+                  {id !== 'memories' && <small>체험용 정보</small>}
+                </> : (
+                  <img src={withBasePath('/assets/features/' + image + '.png')} width="760" height="502"
+                    alt={alt} draggable={false} />
+                )}
+              </div>
+              <h3 id={id + '-title'}>{title}</h3>
+              <p>{copy}</p>
+              {id === 'plan' && preview === id && <TripRoom />}
+            </article>
+          );
+        })}
+      </div>
+      <div className="travel-controls" role="group" aria-label="기능 넘기기">
+        <button type="button" aria-label="이전 기능" aria-controls="features" onClick={() => move(-1)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6" /></svg>
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          {current + 1} / {stories.length}
+          <span className="travel-sr"> {stories[current].title}</span>
+        </span>
+        <button type="button" aria-label="다음 기능" aria-controls="features" onClick={() => move(1)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>
+        </button>
+      </div>
+    </section>
+  );
 }

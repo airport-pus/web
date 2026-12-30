@@ -60,3 +60,14 @@
   .site-footer nav { font-size: 12px; column-gap: 12px; }
   .footer-logo img { height: 22px; }
 }
+
+.introPage > .site-footer {
+  background: white;
+  color: #595959;
+  padding-block: 30px;
+}
+.introPage .footer-logo img { filter: none; opacity: 1; }
+@media (min-width: 860px) {
+  .introPage .footer-inner { grid-template-columns: auto 1fr auto; column-gap: 32px; }
+  .introPage .site-footer small { grid-column: auto; font-size: 13px; }
+}
