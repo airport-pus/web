@@ -7,6 +7,8 @@ import { createGlobalStyle } from 'styled-components';
 // 공통 기본값과 레이아웃 유틸리티의 적용 순서를 유지한다.
 export const GlobalStyles = createGlobalStyle`
   @font-face { font-family: Pretendard; src:url("${withBasePath('/fonts/PretendardVariable.woff2')}") format("woff2"); font-weight:100 900; font-display:swap; }
+  @font-face { font-family: "Source Serif 4"; src:url("${withBasePath('/fonts/source-serif-4-latin-standard-normal.woff2')}") format("woff2"); font-weight:200 900; font-display:swap; }
+  @font-face { font-family: Inter; src:url("${withBasePath('/fonts/Inter-400.woff2')}") format("woff2"); font-weight:400; font-display:swap; }
   :root {
     --site-grid-width: min(1120px, 90%, 100% - 40px);
     --ink: #191f28;

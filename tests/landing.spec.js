@@ -27,7 +27,7 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/#features$/);
     await expect(hero.locator('.phone-stage#features')).toBeInViewport();
 
-    const download = page.locator('main > #overview + section#download');
+    const download = page.locator('main > #overview + #privacy + #updates + #download');
     await expect(download.getByRole('heading', { level: 2 })).toBeVisible();
     await download.locator('button.app-download').click();
     await expect(toast).toHaveText(downloadNotice);
@@ -37,6 +37,106 @@ for (const width of [390, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('privacy and updates use the same grid as the service overview', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const privacy = page.getByRole('region', { name: 'Privacy at Sandeul' });
+  await expect(page.locator('#faq, a[href="#faq"]')).toHaveCount(0);
+  const updates = page.getByRole('region', { name: 'Sandeul updates' });
+  for (const section of [privacy, updates]) {
+    await expect(section).toHaveAttribute('lang', 'en');
+    await expect(section).not.toContainText(/[가-힣]/);
+  }
+  await expect(privacy).toContainText('saves your itinerary only in this browser');
+  await expect(privacy).toContainText('without sending your messages to a server');
+  const overview = page.locator('#overview');
+  for (const selector of ['h2', '.overview-description', 'h3', 'article p']) {
+    const source = overview.locator(selector).first();
+    const target = privacy.locator(selector === 'article p' ? '.privacy-cards p' : selector).first();
+    await expect(target).toHaveCSS('font-family', await source.evaluate(el => getComputedStyle(el).fontFamily));
+  }
+  const cards = privacy.locator('.privacy-cards a');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(0)).toHaveAttribute('href', '#plan');
+  await expect(cards.nth(1)).toHaveAttribute('href', '/privacy');
+  await expect(cards.nth(2)).toHaveAttribute('href', '/privacy#delete');
+  for (const width of [1440, 1024, 961, 960, 768, 760, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    const grid = await page.locator('#overview').boundingBox();
+    for (const section of [privacy.locator('.info-layout'), updates]) {
+      const rect = await section.boundingBox();
+      expect(rect.x).toBeCloseTo(grid.x, 0);
+      expect(rect.width).toBeCloseTo(grid.width, 0);
+      expect(await section.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    }
+    for (const selector of ['h2', '.overview-description', '.privacy-actions a:first-child']) {
+      const element = privacy.locator(selector);
+      await expect(element).toHaveCSS('text-align', 'left');
+      expect((await element.boundingBox()).x).toBeCloseTo(grid.x, 0);
+    }
+    const first = await cards.first().boundingBox();
+    const last = await cards.last().boundingBox();
+    expect(first.x).toBeCloseTo(grid.x, 0);
+    expect(last.x + last.width).toBeCloseTo(grid.x + grid.width, 0);
+    if (width > 760) {
+      const titles = await cards.locator('h3').evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().y));
+      expect(Math.max(...titles) - Math.min(...titles)).toBeLessThan(1);
+      expect((await cards.first().locator('h3').boundingBox()).x)
+        .toBeCloseTo((await overview.locator('.service-airport h3').boundingBox()).x, 0);
+    } else {
+      expect(first.width).toBeCloseTo(grid.width, 0);
+    }
+    const label = await updates.locator('summary span').first().boundingBox();
+    const toggle = await updates.locator('summary svg').first().boundingBox();
+    expect(label.x).toBeCloseTo(grid.x, 0);
+    expect(toggle.x + toggle.width).toBeCloseTo(grid.x + grid.width, 0);
+  }
+  await privacy.getByRole('link', { name: 'Updates' }).click();
+  await expect(page).toHaveURL(/#updates$/);
+  await cards.first().click();
+  await expect(page.locator('#plan .open-room')).toBeVisible();
+  await cards.last().click();
+  await expect(page.locator('#delete')).toBeInViewport();
+  await page.goBack();
+  await expect(privacy).toBeVisible();
+  await privacy.getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page).toHaveURL('/privacy');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('개인정보 처리방침');
+});
+
+test('updates show the newest entry first and support keyboard and touch layouts', async ({ page }) => {
+  await page.goto('/#updates');
+  const section = page.getByRole('region', { name: 'Sandeul updates' });
+  const summaries = section.locator('summary');
+  const bodies = section.locator('details p');
+  const dates = await summaries.locator('time').evaluateAll(nodes => nodes.map(el => el.dateTime));
+  expect(dates.length).toBeGreaterThanOrEqual(3);
+  expect(dates).toEqual([...dates].sort().reverse());
+  await expect(section.locator('details[open]')).toHaveCount(1);
+  await expect(bodies.first()).toBeVisible();
+  await expect(section.locator('h2')).toHaveCSS('font-family', /Source Serif 4/);
+  await expect(summaries.first().locator('span')).toHaveCSS('font-family', /Source Serif 4/);
+  await expect(bodies.first()).toHaveCSS('font-family', /Inter/);
+  await summaries.nth(1).press('Enter');
+  await expect(bodies.first()).toBeHidden();
+  await expect(bodies.nth(1)).toBeVisible();
+  await summaries.nth(1).press('Space');
+  await expect(section.locator('details[open]')).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 740 });
+  for (let i = 0; i < dates.length; i++) {
+    await summaries.nth(i).click();
+    await expect(bodies.nth(i)).toBeVisible();
+    await expect(section.locator('details[open]')).toHaveCount(1);
+    expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+  await section.locator('details:has(a[href="#features"]) summary').click();
+  await section.getByRole('link', { name: 'phone preview' }).click();
+  await expect(page.locator('#features')).toBeInViewport();
+  await section.locator('details:has(a[href="#plan"]) summary').click();
+  await section.getByRole('link', { name: 'web planner' }).click();
+  await expect(page.locator('#plan .open-room')).toBeVisible();
+});
 
 test.describe('before hydration', () => {
   test.use({ javaScriptEnabled: false });

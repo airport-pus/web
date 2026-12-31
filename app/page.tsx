@@ -6,6 +6,7 @@ import { withBasePath } from '../src/site-path';
 import { Mascot } from './AirportScene';
 import PhoneShowcase from './PhoneShowcase';
 import ServiceOverview from './ServiceOverview';
+import SiteInfo from './SiteInfo';
 import SavedTripRoom from './TripRoom';
 import SiteFooter from './SiteFooter';
 import IntroMotion from './IntroMotion';
@@ -84,6 +85,7 @@ export default function HomePage() {
             <PhoneShowcase/>
           </section>
           <ServiceOverview />
+          <SiteInfo />
           <section id="download" className="download-section" aria-labelledby="download-title">
             <h2 id="download-title">다음 여행은<br /> 산들과 함께 떠나요</h2>
             <p>나만의 공항 비서, 곧 앱으로 만나요.</p>
