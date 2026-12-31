@@ -37,7 +37,7 @@ export const SiteHeader = styled.header`
   :where(&) .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    min-height: 44px;
     flex-shrink: 0;
     white-space: nowrap;
     text-decoration: none;
@@ -46,15 +46,10 @@ export const SiteHeader = styled.header`
     font-size: 18px;
     line-height: 1;
   }
-  :where(&) .brand img {
+  :where(&) .brand-wordmark {
     display: block;
-    width: auto;
-    height: 32px;
-    object-fit: contain;
-    border-radius: 0;
-  }
-  :where(&) .brand .brand-icon {
-    border-radius: 25%;
+    width: clamp(108px, 49vw - 49px, 142px);
+    height: auto;
   }
   :where(&).top nav {
     display: flex;
@@ -95,7 +90,6 @@ export const SiteHeader = styled.header`
   }
   @media (max-width:400px) {
     :where(&).top .shell { gap: 8px; }
-    :where(&) .brand img { height: 29px; }
     :where(&).top nav { gap: 16px; }
     :where(&).top nav .app-download { padding-inline: 10px; }
   }

@@ -43,7 +43,6 @@ export const metadata: Metadata = {
 };
 
 const wordmark = withBasePath('/brand/wordmark.svg');
-const appIcon = withBasePath('/brand/morning-180.png');
 
 export default function HomePage() {
   return (
@@ -51,8 +50,7 @@ export default function HomePage() {
       <SiteHeader className="top">
         <div className="shell">
           <a className="brand" href="#" aria-label="산들 홈">
-            <img className="brand-icon" src={appIcon} alt="" width="32" height="32" />
-            <img src={wordmark} alt="" width="90" height="32" />
+            <img className="brand-wordmark" src={wordmark} alt="" width="142" height="21" />
           </a>
           <nav aria-label="주요 메뉴">
             <button type="button" id="mcp-button" className="mcp-connect">
@@ -71,7 +69,7 @@ export default function HomePage() {
             <div className="greeting" aria-hidden="true"><Mascot face="nap" /></div>
             <h1 className="signature">
               <span>나만의 든든한 공항 비서</span>
-              <img className="brand" src={wordmark} width="180" height="64" alt="Sandeul" />
+              <img className="brand" src={wordmark} width="180" height="27" alt="Sandeul" />
             </h1>
             <p className="tagline">공항 정보도, 여행 일정도 산들과 채팅으로</p>
             <div className="actions">
@@ -86,14 +84,21 @@ export default function HomePage() {
           </section>
           <ServiceOverview />
           <SiteInfo />
-          <section id="download" className="download-section" aria-labelledby="download-title">
-            <h2 id="download-title">다음 여행은<br /> 산들과 함께 떠나요</h2>
-            <p>나만의 공항 비서, 곧 앱으로 만나요.</p>
-            <button type="button" className="app-download">산들 앱 다운로드</button>
-          </section>
           <SavedTripRoom />
         </main>
-        <SiteFooter />
+        <div className="landing-ending">
+          <section id="download" className="download-section" lang="en" aria-labelledby="download-title">
+            <h2 id="download-title" className="section-title">Take Sandeul</h2>
+            <button type="button" className="app-download">
+              Download the app
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </section>
+          <SiteFooter landing />
+          <img className="ending-sky" src={withBasePath('/assets/closing/sky.webp')} alt="" width="2048" height="1024" />
+        </div>
       </div>
       <Toast id="ai-toast" role="status" aria-live="polite" />
       <LandingRuntime />

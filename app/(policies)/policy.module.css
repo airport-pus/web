@@ -23,7 +23,6 @@
   text-decoration: none;
 }
 .header a:hover { color: var(--ink); }
-.header img:first-child { border-radius: 25%; }
 .content {
   flex: 1;
   padding-block: 72px 104px;

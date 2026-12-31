@@ -10,8 +10,7 @@ export default function PolicyLayout({ children }: React.PropsWithChildren) {
     <div className={styles.page}>
       <header className={styles.header}>
         <Link href="/" aria-label="산들 홈">
-          <img src={withBasePath('/brand/morning-180.png')} width="30" height="30" alt="" />
-          <img src={withBasePath('/brand/wordmark.svg')} width="84" height="30" alt="Sandeul" />
+          <img src={withBasePath('/brand/wordmark.svg')} width="135" height="20" alt="Sandeul" />
         </Link>
         <Link href="/#footer">홈으로</Link>
       </header>

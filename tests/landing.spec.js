@@ -27,16 +27,71 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/#features$/);
     await expect(hero.locator('.phone-stage#features')).toBeInViewport();
 
-    const download = page.locator('main > #overview + #privacy + #updates + #download');
+    const download = page.locator('main + .landing-ending > #download');
     await expect(download.getByRole('heading', { level: 2 })).toBeVisible();
     await download.locator('button.app-download').click();
     await expect(toast).toHaveText(downloadNotice);
     await expect(toast).toBeVisible();
-    await expect(page.getByRole('contentinfo').getByRole('link')).toHaveText(['개인정보 처리방침', '서비스 이용약관']);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
   });
+
+  test(`scrolling reveals the download screen before the footer at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const button = page.locator('#download .app-download');
+    const expectUnobstructed = async () => {
+      await expect(button).toBeInViewport();
+      await expect(button).toHaveCSS('opacity', '1');
+      await expect.poll(() => button.evaluate(el => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      })).toBe(true);
+    };
+
+    const title = page.locator('#download-title');
+    const footer = page.getByRole('contentinfo');
+    await page.goto('/#download');
+    await page.evaluate(() => document.fonts.ready);
+    // The button enters view before smooth navigation reaches its target.
+    const download = page.locator('#download');
+    await expect.poll(async () => Math.abs((await download.boundingBox()).y)).toBeLessThan(1);
+    await expectUnobstructed();
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(title).toHaveCSS('opacity', '1');
+    await expect(footer.locator('.footer-inner')).not.toBeInViewport();
+    await expect(page.locator('.ending-sky')).toBeInViewport();
+
+    await page.mouse.wheel(0, 2000);
+    await expect(footer.locator('.footer-legal')).toBeInViewport({ ratio: 1 });
+    await expect(footer.locator('.ending-wordmark')).toBeInViewport({ ratio: 1 });
+    await expect(footer.locator('.footer-logo')).toBeInViewport({ ratio: 1 });
+    await expect(button).not.toBeInViewport();
+    await expect(title).not.toBeInViewport();
+    await page.mouse.wheel(0, -(await footer.boundingBox()).height);
+    await expectUnobstructed();
+  });
 }
+
+test('the footer highlight follows the pointer and fades on exit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/#footer');
+  const mark = page.locator('.ending-wordmark');
+  const highlight = () => mark.evaluate(el => {
+    const layer = getComputedStyle(el, '::after');
+    return { opacity: layer.opacity, transform: layer.transform };
+  });
+  await mark.hover({ position: { x: 60, y: 60 } });
+  await expect.poll(async () => (await highlight()).opacity).toBe('1');
+  const atLeft = (await highlight()).transform;
+  await mark.hover({ position: { x: 240, y: 60 } });
+  await expect.poll(async () => (await highlight()).transform).not.toBe(atLeft);
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await highlight()).opacity).toBe('0');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mark.hover();
+  expect(await mark.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
+});
 
 test('privacy and updates use the same grid as the service overview', async ({ page }) => {
   await page.goto('/');

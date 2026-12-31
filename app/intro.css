@@ -94,9 +94,11 @@
   width: var(--site-grid-width);
   margin-inline: auto;
 }
+.service-overview, .privacy-section, .updates, .download-section {
+  font-family: "Anthropic Sans", Inter, sans-serif;
+}
 .service-overview, .privacy-section, .updates {
   margin-top: clamp(80px, 9vw, 120px);
-  font-family: "Anthropic Sans", Inter, sans-serif;
   text-align: left;
   word-break: normal;
 }
@@ -192,7 +194,7 @@
   gap: 10px;
   margin-top: 24px;
 }
-.privacy-actions a {
+.privacy-actions a, .introPage .download-section .app-download {
   display: inline-flex;
   align-items: center;
   min-height: 46px;
@@ -202,12 +204,12 @@
   font-size: 15px;
   transition: background-color .2s;
 }
-.privacy-actions a:first-child {
+.privacy-actions a:first-child, .introPage .download-section .app-download {
   color: white;
   background: #191919;
 }
 .privacy-actions a:hover { background: #f3f4f6; }
-.privacy-actions a:first-child:hover { background: #363636; }
+.privacy-actions a:first-child:hover, .introPage .download-section .app-download:hover { background: #363636; }
 
 .privacy-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .privacy-cards a {
@@ -243,7 +245,7 @@
 @media (max-width: 760px) {
   .privacy-section { scroll-margin-top: 24px; }
   .privacy-actions { gap: 7px; margin-top: 20px; }
-  .privacy-actions a {
+  .privacy-actions a, .introPage .download-section .app-download {
     min-height: 44px;
     padding-inline: clamp(8px, 7vw - 14px, 18px);
     font-size: clamp(13px, 3.6vw, 15px);
@@ -313,38 +315,114 @@
   .privacy-actions a { padding-inline: 8px; }
 }
 
+/* The rounded edge of the page lifts away from the sky. */
+.introPage > main {
+  position: relative;
+  z-index: 1;
+  display: flow-root;
+  padding-bottom: clamp(72px, 8vw, 112px);
+  border-radius: 0 0 clamp(30px, 5vw, 64px) clamp(30px, 5vw, 64px);
+  background: white;
+}
+.landing-ending {
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(#bed6f0, #f6fbff 92%);
+}
+.ending-sky {
+  grid-area: 1 / 1 / -1 / -1;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  margin-top: -64px;
+  pointer-events: none;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  object-fit: cover;
+}
+.ending-wordmark {
+  overflow: clip;
+  position: relative;
+  width: min(100%, 100vw - 160px);
+  margin-inline: auto;
+  aspect-ratio: 14016 / 1868;
+  mask-image: var(--wide-title);
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  background: linear-gradient(110deg, #4e749b40, #6087ac50 42%, #729eca42 75%, #4e749b46);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ending-wordmark::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 44%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, #488ac867, #75a9da33 48%, transparent);
+    transform: translate(var(--light-x, 0px), var(--light-y, 0px)) translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+  }
+  .ending-wordmark[data-lit]::after {
+    opacity: 1;
+    transition: opacity .18s ease, transform .12s ease-out;
+  }
+}
+
 .introPage .download-section {
-  padding: clamp(110px, 12vw, 150px) 20px;
+  grid-area: 1 / 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
   text-align: center;
+  scroll-margin-top: -60px;
+}
+
+@keyframes download-enter {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .download-section {
+      view-timeline: --download block;
+      view-timeline-inset: 0;
+    }
+    .download-section:not(:focus-within) :is(h2, .app-download) {
+      animation: download-enter auto ease-out both;
+      animation-timeline: --download;
+      animation-range: entry 40% entry 72%;
+    }
+    .download-section:not(:focus-within) .app-download {
+      animation-range: entry 54% entry 84%;
+    }
+  }
 }
 .introPage .download-section h2 {
-  font-size: clamp(28px, 8.2vw, 32px);
-  font-weight: 710;
-  line-height: 1.3;
-  letter-spacing: -.035em;
+  font-size: min(12vw, clamp(52px, 6vw, 84px));
+  line-height: 1.08;
 }
-.introPage .download-section p {
-  margin-top: 18px;
-  color: var(--ink2);
-  font-size: 18px;
-  line-height: 1.6;
-  letter-spacing: -.02em;
+.download-section .app-download {
+  gap: 8px;
+  margin-top: clamp(20px, 3.3svh, 30px);
 }
-.introPage .download-section .app-download {
-  margin-top: 32px;
-  min-height: 56px;
-  padding: 0 28px;
-  border-radius: 16px;
-  background: var(--accent);
-  color: white;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  transition: background-color .18s, scale .18s;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .download-section .app-download svg { transition: transform .2s ease; }
+  .download-section .app-download:hover svg { transform: translateX(3px); }
 }
-.download-section .app-download:hover { background: #146ae3; }
 .download-section .app-download:active { scale: .97; }
-@media (min-width: 840px) {
-  .introPage .download-section h2 { font-size: clamp(38px, 4vw, 48px); }
-  .introPage .download-section p { font-size: 19px; }
+
+@media (max-width: 760px) {
+  .download-section .app-download { margin-top: 20px; }
 }

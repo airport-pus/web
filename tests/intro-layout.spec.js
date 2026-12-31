@@ -45,25 +45,50 @@ test('the static overview follows the original phone preview and retains the hea
   const start = page.getByRole('link', { name: '산들 시작하기' });
   await expect(start).toHaveCount(1);
   await expect(start).toHaveAttribute('href', '#features');
-  await expect(page.locator('main + footer')).toBeVisible();
+  await expect(page.locator('main + .landing-ending > footer')).toBeVisible();
   await expect(page.getByRole('link', { name: '처음으로 돌아가기' })).toHaveCount(0);
-  await expect(footer).toHaveCSS('background-color', 'rgb(243, 244, 246)');
+  const ending = page.locator('#download');
+  const downloadTitle = ending.getByRole('heading', { level: 2 });
+  await expect(ending).toHaveAttribute('lang', 'en');
+  await expect(downloadTitle).toHaveText('Take Sandeul');
+  await expect(downloadTitle).toHaveCSS('font-family', await title.evaluate(el => getComputedStyle(el).fontFamily));
+  const downloadButton = ending.getByRole('button', { name: 'Download the app' });
+  await expect(downloadButton.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  const closingMark = page.getByRole('img', { name: 'I know your ETA', exact: true });
+  await expect(closingMark).toHaveCSS('mask-image', /i-know-your-eta\.svg/);
+  const privacyButton = page.locator('.privacy-actions a').first();
+  await expect(downloadButton).toHaveCSS('font-family', await privacyButton.evaluate(el => getComputedStyle(el).fontFamily));
+  await expect(downloadTitle).toHaveCSS('text-align', 'center');
+  await expect(ending.locator('button.app-download')).toHaveCount(1);
+  await expect(ending.locator('a, img')).toHaveCount(0);
   await expect(footer).not.toContainText('운항 정보 출처');
   await expect(footer.locator('a[href*="data.go.kr"]')).toHaveCount(0);
+  const logoGroup = footer.locator('.footer-logo');
+  await expect(logoGroup.locator('img')).toHaveCount(1);
+  const headerWordmark = page.locator('header.top .brand-wordmark');
   const footerLogo = footer.getByRole('img', { name: 'Sandeul' });
   await expect(footerLogo).toHaveAttribute('src', /\/brand\/wordmark\.svg$/);
-  await expect(footerLogo).toHaveCSS('filter', 'none');
+  await expect(headerWordmark).toHaveAttribute('src', await footerLogo.getAttribute('src'));
   await expect(footerLogo).toHaveCSS('opacity', '1');
-  const icon = footer.locator('.brand-icon');
-  await expect(icon).toHaveAttribute('src', /\/brand\/morning-180\.png$/);
-  await expect(icon).toHaveCSS('filter', 'none');
-  await expect(page.locator('header.top .brand-icon')).toHaveCSS('filter', 'none');
+  await expect(footer.locator('.brand-icon')).toHaveCount(0);
+  await expect.poll(() => footerLogo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('header.top .brand img')).toHaveCount(1);
+  await expect(headerWordmark).toHaveCSS('filter', 'none');
+  const contact = footer.locator('address');
   const policies = footer.getByRole('navigation', { name: '약관 및 정책' });
-  await expect(policies.getByRole('link')).toHaveText(['개인정보 처리방침', '서비스 이용약관']);
-  await expect(policies.locator('strong')).toHaveText('개인정보 처리방침');
-  await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(footer).not.toContainText(/이메일|contact@|데이터 안내|GitHub/);
-  await expect(footer).toContainText('© 2026 Sandeul. All rights reserved.');
+  await expect(footer.getByRole('link', { name: /서비스 소개|업데이트 내역/ })).toHaveCount(0);
+  await expect(contact.getByText('Contact', { exact: true })).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'contact@sandeul.app' })).toHaveAttribute('href', 'mailto:contact@sandeul.app');
+  for (const [name, href] of [['개인정보 처리방침', /\/privacy\/?$/], ['서비스 이용약관', /\/terms\/?$/]]) {
+    const link = policies.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', href);
+    await expect(link).toHaveCSS('font-weight', '400');
+    await expect(link.locator('strong')).toHaveCount(0);
+  }
+  await expect(footer.locator('.footer-inner a')).toHaveCount(1);
+  await expect(footer).not.toContainText(/데이터 안내|GitHub/);
+  const copyright = footer.locator('small');
+  await expect(copyright).toHaveText('© 2027 Sandeul. All rights reserved.');
 
   for (const width of [1920, 1440, 1280, 1024, 860, 859, 840, 839, 768, 761, 760, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 844 });
@@ -80,30 +105,51 @@ test('the static overview follows the original phone preview and retains the hea
     expect(await title.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))).toBeCloseTo(1, 1);
     expect((await footer.boundingBox()).width).toBe(width);
     expect(await footer.evaluate(el => el.scrollWidth)).toBe(width);
-    const content = await footer.locator('.footer-inner').boundingBox();
-    expect(content.width).toBeCloseTo(width >= 860 ? 780 : Math.min(500, width) - 40, 0);
-    expect(content.x + content.width / 2).toBeCloseTo(width / 2, 0);
-    expect((await footer.boundingBox()).y).toBeGreaterThan(grid.y + grid.height);
-    const [mark, links, info] = await footer.locator('.footer-inner > *').evaluateAll(nodes =>
-      nodes.map(node => node.getBoundingClientRect().toJSON()));
-    expect(mark.right).toBeLessThan(links.left);
-    expect(mark.y + mark.height / 2).toBeCloseTo(links.y + links.height / 2, 1);
-    expect(links.height).toBe(44);
-    expect((await icon.boundingBox()).x).toBeCloseTo(content.x, 1);
-    if (width >= 860) {
-      expect(links.right).toBeLessThan(info.left);
-      expect(info.right).toBeCloseTo(content.x + content.width, 1);
-      expect(info.y + info.height / 2).toBeCloseTo(mark.y + mark.height / 2, 1);
-    } else {
-      expect(links.right).toBeCloseTo(content.x + content.width, 1);
-      expect(info.top).toBeGreaterThan(mark.bottom);
-      expect(info.x).toBeCloseTo(mark.x, 1);
+    const inset = width >= 1024 ? Math.max(56, Math.min(72, width * .1 - 72))
+      : Math.max(20, Math.min(32, width * .042));
+    const stacked = width <= 844;
+    const mark = await footerLogo.boundingBox();
+    const headerMark = await headerWordmark.boundingBox();
+    expect(mark.width).toBe(stacked ? 163 : 198);
+    expect(headerMark.width).toBeGreaterThanOrEqual(108);
+    for (const box of [mark, headerMark]) {
+      expect(box.width / box.height).toBeCloseTo(891 / 132, 1);
     }
-    expect(info.height).toBeLessThan(24);
+    const address = await contact.boundingBox();
+    const info = await copyright.boundingBox();
+    const legal = await policies.boundingBox();
+    const wordmark = await closingMark.boundingBox();
+    expect(mark.x).toBeCloseTo(inset, 0);
+    expect(info.x).toBeCloseTo(mark.x, 0);
+    expect(wordmark.x + wordmark.width / 2).toBeCloseTo(width / 2, 0);
+    expect(wordmark.y).toBeGreaterThan(address.y + address.height);
+    expect(info.y).toBeGreaterThan(wordmark.y + wordmark.height);
+    if (stacked) {
+      expect(address.x).toBeCloseTo(mark.x, 0);
+      expect(address.y).toBeGreaterThan(mark.y + mark.height);
+      expect(legal.y).toBeGreaterThan(info.y + info.height);
+      expect(legal.x).toBeCloseTo(inset, 0);
+      expect(wordmark.width / wordmark.height).toBeCloseTo(2.72, 1);
+      await expect(closingMark).toHaveCSS('mask-image', /i-know-your-eta-stacked\.svg/);
+    } else {
+      const label = await contact.getByText('Contact', { exact: true }).boundingBox();
+      const letteringTop = mark.y + mark.height * (16 / 132);
+      expect(Math.abs(letteringTop - (label.y + 5))).toBeLessThan(1);
+      expect(address.x + address.width).toBeCloseTo(width - inset, 0);
+      expect(legal.x + legal.width).toBeCloseTo(width - inset, 0);
+      expect(legal.y + legal.height / 2).toBeCloseTo(info.y + info.height / 2, 0);
+      expect(wordmark.width).toBeCloseTo(width - 160, 0);
+      expect(wordmark.width / wordmark.height).toBeCloseTo(7.50, 1);
+    }
+    expect((await ending.boundingBox()).width).toBeCloseTo(width, 0);
+    const downloadSize = await downloadTitle.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    expect(downloadSize).toBeGreaterThan(await title.evaluate(el => parseFloat(getComputedStyle(el).fontSize)));
+    expect(await downloadTitle.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))).toBeCloseTo(1, 1);
+    expect((await downloadButton.boundingBox()).height).toBe((await privacyButton.boundingBox()).height);
     const logo = await page.getByRole('link', { name: '산들 홈' }).boundingBox();
     const menu = await page.getByRole('navigation', { name: '주요 메뉴' }).boundingBox();
     const mcp = await page.getByRole('button', { name: 'MCP', exact: true }).boundingBox();
-    const download = await page.getByRole('button', { name: '앱 다운로드', exact: true }).boundingBox();
+    const download = await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('button', { name: '앱 다운로드', exact: true }).boundingBox();
     const gutter = Math.max(20, width * 0.05, (width - 1120) / 2);
     expect(logo.x).toBeCloseTo(gutter, 0);
     expect(menu.x + menu.width).toBeCloseTo(width - gutter, 0);
