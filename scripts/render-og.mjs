@@ -2,10 +2,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import { skyGrain } from './sky-textures.mjs';
 
 const asset = (path, type) =>
   `data:${type};base64,${readFileSync(new URL('../' + path, import.meta.url)).toString('base64')}`;
 
+const grain = await skyGrain();
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
@@ -35,7 +37,7 @@ try {
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: url("${asset('app/sky-grain.webp', 'image/webp')}");
+        background: url("data:image/webp;base64,${grain.toString('base64')}");
         opacity: .2;
       }
       .mascot {

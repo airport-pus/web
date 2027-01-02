@@ -1,4 +1,28 @@
+import { createHash } from 'node:crypto';
 import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
+
+test('the rendered sky and globe use the original dither and grain pixels', async ({ page }) => {
+  await page.goto('/');
+  // Compare decoded pixels so encoder metadata can vary across platforms.
+  const layers = [
+    ['.download-section', null, 'backgroundImage', 'c3b3e251df391113e8ed742b629272b7228335452c748f309a223f36fe509a37'],
+    ['.landing-ending', '::before', 'backgroundImage', '4df719c1aae17dbbb329b3caa56975108a3245a3b1242cd0941a51593a941fa5'],
+    ['.site-footer', '::before', 'maskImage', '97f9096edfec99e63602b095745b4e909e776a19ee4f1b0a67142407efd3c940'],
+  ];
+  for (const [selector, pseudo, property, expected] of layers) {
+    const style = await page.locator(selector).evaluate(
+      (element, [pseudo, property]) => getComputedStyle(element, pseudo)[property],
+      [pseudo, property],
+    );
+    const url = style.match(/url\("([^"]+)"\)/)?.[1];
+    expect(url, selector).toBeTruthy();
+    const response = await page.request.get(url);
+    expect(response.ok(), url).toBeTruthy();
+    const pixels = await sharp(await response.body()).ensureAlpha().raw().toBuffer();
+    expect(createHash('sha256').update(pixels).digest('hex'), selector).toBe(expected);
+  }
+});
 
 test('the optional English logo loads the header wordmark', async ({ page }) => {
   await page.goto('/?logo=en');

@@ -110,7 +110,8 @@
   translate: 0 round(34%, 1px);
   mask:
     linear-gradient(#000 36%, #0006 66%, transparent 98%) intersect,
-    url('./sky-dither-mobile.webp') left bottom / var(--dither-width) var(--dither-height) repeat-x,
+    url('../.generated/sky/sky-dither-mobile.webp') left bottom / var(--dither-width) var(--dither-height)
+      repeat-x,
     linear-gradient(#000 0 0) left top / 100% calc(100% - var(--dither-height) + 1px) no-repeat;
 }
 @media (max-width: 640px) {

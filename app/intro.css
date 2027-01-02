@@ -650,7 +650,7 @@
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: url('./sky-grain.webp') repeat;
+  background: url('../.generated/sky/sky-grain.webp') repeat;
   mask-image: linear-gradient(#000c 35%, #0008);
 }
 .ending-wordmark {
@@ -698,7 +698,8 @@
   image-rendering: pixelated;
   /* Keep the pixels crisp while easing their blue into the sky. */
   background-image:
-    url('./sky-dither.webp'), linear-gradient(#4e90db 14%, #69a6e5cc 33%, #7db9ed7a 50%, transparent 81%);
+    url('../.generated/sky/sky-dither.webp'),
+    linear-gradient(#4e90db 14%, #69a6e5cc 33%, #7db9ed7a 50%, transparent 81%);
   background-position: center top;
   background-repeat: repeat-x;
   background-size: 2048px clamp(48px, 60svh - 128px, 320px);

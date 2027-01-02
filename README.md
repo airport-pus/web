@@ -47,6 +47,7 @@ Next.js App Router와 TypeScript로 만들었어요. 페이지 구성은 서버 
 | 기능 소개와 업데이트 | [ServiceOverview.tsx](app/ServiceOverview.tsx) · [SiteInfo.tsx](app/SiteInfo.tsx) |
 | 스크롤 애니메이션 | [IntroMotion.tsx](app/IntroMotion.tsx) · [scroll-reveals.ts](src/scroll-reveals.ts) · [intro.css](app/intro.css) |
 | 푸터 | [SiteFooter.tsx](app/SiteFooter.tsx) · [site-footer.css](app/site-footer.css) |
+| 하늘 디더링과 질감, 지구본 하단 마스크 | [sky-textures.mjs](scripts/sky-textures.mjs) |
 | 링크 공유 미리 보기 | [site-metadata.ts](src/site-metadata.ts) · [render-og.mjs](scripts/render-og.mjs) |
 
 </details>
@@ -62,6 +63,8 @@ npm run check
 `npm run check`는 코드 형식과 타입을 검사한 뒤 사이트를 빌드해요. 이어서 Playwright가 `127.0.0.1:5175`에서 모바일과 데스크톱 화면을 확인해요.
 
 로고나 캐릭터를 바꿨다면 `node scripts/render-og.mjs`로 [공유 이미지](public/brand/sandeul-og.png)를 다시 만들 수 있어요.
+
+하늘 디더링과 배경 질감, 지구본 하단의 점무늬는 개발 서버를 시작하거나 사이트를 빌드할 때 코드로 생성해요. 생성된 `.generated/sky/` 파일은 Git에서 제외해요. 패턴을 수정했다면 개발 서버를 다시 시작해 주세요.
 
 </details>
 

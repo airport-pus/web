@@ -1,3 +1,5 @@
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants.js';
+
 const pages = process.env.GITHUB_PAGES === 'true';
 const basePath = pages ? '/web' : '';
 
@@ -16,4 +18,10 @@ const nextConfig = {
   turbopack: { root: import.meta.dirname },
 };
 
-export default nextConfig;
+export default async function configure(phase) {
+  if (phase === PHASE_DEVELOPMENT_SERVER || phase === PHASE_PRODUCTION_BUILD) {
+    const { generateSkyTextures } = await import('./scripts/sky-textures.mjs');
+    await generateSkyTextures();
+  }
+  return nextConfig;
+}
