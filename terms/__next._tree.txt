@@ -1,7 +1,9 @@
+:HL["/web/_next/static/chunks/18m9uwnj847k9.css","style"]
 :HL["/web/_next/static/chunks/23gqkd47y1avb.css","style"]
 :HL["/web/_next/static/chunks/1b232wcm1dn9-.css","style"]
+:HL["/web/_next/static/media/PretendardVariable.p.0ztvx5mb7lxp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/web/brand/wordmark.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"terms","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(policies)","h":96,"c":"$Q2"}]]
-0:{"b":"Yeh0aJLI45OPHcM_R-faC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JiJ-UzyKo73u8bEscRsxJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
