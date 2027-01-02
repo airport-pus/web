@@ -29,10 +29,17 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  text-decoration: none;
 }
 
-.site-footer nav a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer a {
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.site-footer a:is(:hover, :focus-visible) {
+  color: color-mix(in srgb, var(--blue) 80%, black);
+}
+
 .site-footer small {
   grid-column: 1 / -1;
   font-size: 12px;
@@ -61,11 +68,37 @@
   color: #1a2636;
   background: transparent;
   display: grid;
-  grid-area: 2 / 1;
   grid-template-rows: auto minmax(56px, 1fr) auto;
   /* Give the download button room to scroll fully past the top, even on tall screens. */
-  min-height: clamp(50lvh + 142px, 86svh, 592px);
-  padding: 8px var(--footer-inset) 0;
+  min-height: clamp(100lvh - 50svh + var(--invite-offset) + 90px, 86svh, 592px);
+  /* The footer grows with the invitation offset. Allow the contact row to move down too. */
+  padding: calc(32px + 2 * var(--closing-shift)) var(--footer-inset) 0;
+}
+/* Earth projection from Natural Earth coastlines and NASA Blue Marble land and clouds
+   (Reto Stöckli and Robert Simmon). The sky transition tile dissolves it into the wordmark. */
+.landing-ending .site-footer::before {
+  --dither-width: 768px;
+  --dither-height: min(100%, 216px);
+  content: "";
+  grid-area: 2 / 1;
+  align-self: end;
+  z-index: -2;
+  margin-inline: calc(-1 * var(--footer-inset));
+  pointer-events: none;
+  height: min(100%, clamp(17.5vw, 160px, 32vw));
+  background: url('./dither-globe.webp') center top / 100% 100% no-repeat;
+  /* Let the lower third fade behind the lettering without moving its hit area. */
+  translate: 0 round(34%, 1px);
+  mask: linear-gradient(#000 36%, #0006 66%, transparent 98%) intersect,
+    url('./sky-dither-mobile.webp') left bottom / var(--dither-width) var(--dither-height) repeat-x,
+    linear-gradient(#000 0 0) left top / 100% calc(100% - var(--dither-height) + 1px) no-repeat;
+}
+@media (max-width: 640px) {
+  .landing-ending .site-footer::before {
+    --dither-width: 384px;
+    --dither-height: min(100%, 108px);
+    background-image: url('./dither-globe-mobile.webp');
+  }
 }
 .landing-ending .site-footer .footer-inner {
   width: 100%;
@@ -85,14 +118,10 @@
   line-height: 20px;
 }
 .footer-contact span { font-weight: 600; }
+.footer-contact a + span { margin-top: 12px; }
 .footer-contact a {
   padding-block: 8px;
   color: #364454;
-  text-decoration: none;
-}
-.footer-contact a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .landing-ending .footer-signature {
   grid-row: 3;
@@ -125,7 +154,7 @@
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 640px) {
   .landing-ending .site-footer {
     --footer-inset: clamp(20px, 4.2vw, 32px);
-    min-height: clamp(50lvh + 112px, 82svh, 677px);
+    min-height: clamp(100lvh - 50svh + var(--invite-offset) + 76px, 82svh, 677px);
   }
   .landing-ending .site-footer .footer-inner {
     grid-template-columns: 1fr;
@@ -133,11 +162,7 @@
   }
   .landing-ending .footer-logo img { width: 163px; margin-top: 0; }
   .landing-ending .footer-signature { padding-bottom: 20px; }
-  .landing-ending .ending-wordmark {
-    width: min(100%, 62svh, 600px);
-    aspect-ratio: 10028 / 3690;
-    mask-image: var(--stacked-title);
-  }
+  .landing-ending .ending-wordmark { width: 100%; }
   .footer-legal {
     flex-direction: column;
     align-items: flex-start;

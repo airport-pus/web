@@ -16,31 +16,28 @@ test('the static overview follows the original phone preview and retains the hea
   await expect(page.locator('.introPage')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(preview).toBeVisible();
   const intro = page.locator('.opening + section#overview');
-  const title = intro.getByRole('heading', { level: 2, name: 'Travel with Sandeul' });
+  const title = intro.getByRole('heading', { level: 2, name: '산들과 함께하는 여행' });
   await expect(title).toBeVisible();
   await expect(title).toHaveCSS('text-align', 'left');
   const description = intro.locator('h2 + p');
-  await expect(description).toHaveText('Check security wait times, set flight reminders and share your plans.');
+  await expect(description).toHaveText('공항 상황을 미리 확인하고, 친구와 여행 일정을 나눠 보세요.');
   await expect(description).toHaveCSS('text-align', 'left');
   const cards = intro.locator('.service-grid');
   const panels = cards.locator(':scope > article');
   await expect(panels).toHaveCount(3);
-  await expect(intro).toHaveAttribute('lang', 'en');
-  await expect(panels.locator('h3')).toHaveText(['Sandeul AI', 'Airport info', 'Your trips']);
-  await expect(panels.locator('h3').first()).toHaveCSS('font-family', /Source Serif 4/);
-  await expect(panels.locator('p').first()).toHaveCSS('font-family', /Inter/);
-  for (const font of ['"Source Serif 4"', 'Inter']) {
-    const loaded = await page.evaluate(async family => (await document.fonts.load(`400 24px ${family}`)).length, font);
-    expect(loaded).toBeGreaterThan(0);
-  }
+  await expect(intro).toHaveAttribute('lang', 'ko');
+  await expect(panels.locator('h3')).toHaveText(['나만의 공항 비서', '공항 정보', '나의 여행']);
+  await expect(panels.locator('h3').first()).toHaveCSS('font-family', /Pretendard/);
+  await expect(panels.locator('p').first()).toHaveCSS('font-family', /Pretendard/);
+  const loaded = await page.evaluate(async () => (await document.fonts.load('600 24px Pretendard', '산들')).length);
+  expect(loaded).toBeGreaterThan(0);
   await expect(panels.locator('h3 + p')).toHaveText([/\S/, /\S/, /\S/]);
   await expect(intro.locator('a, button, img, svg, #feature-list')).toHaveCount(0);
   await expect(page.locator('.journey')).toHaveCount(0);
   await expect(page.locator('.flight-story, #flight-title, .route-map, .route-replay, .closing')).toHaveCount(0);
   await expect(page.locator('.travel-grid, .travel-feature, #travel-chat')).toHaveCount(0);
   await expect(page.getByRole('slider')).toHaveCount(0);
-  await expect(page.locator('#plan')).toBeHidden();
-  await expect(page.getByRole('button', { name: '내 여행방 열기' })).toBeHidden();
+  await expect(page.locator('#plan, .open-room, .planner, a[href$="#plan"]')).toHaveCount(0);
   const footer = page.getByRole('contentinfo');
   const start = page.getByRole('link', { name: '산들 시작하기' });
   await expect(start).toHaveCount(1);
@@ -49,16 +46,17 @@ test('the static overview follows the original phone preview and retains the hea
   await expect(page.getByRole('link', { name: '처음으로 돌아가기' })).toHaveCount(0);
   const ending = page.locator('#download');
   const downloadTitle = ending.getByRole('heading', { level: 2 });
-  await expect(ending).toHaveAttribute('lang', 'en');
-  await expect(downloadTitle).toHaveText('Take Sandeul');
-  await expect(downloadTitle).toHaveCSS('font-family', await title.evaluate(el => getComputedStyle(el).fontFamily));
-  const downloadButton = ending.getByRole('button', { name: 'Download the app' });
+  await expect(ending).toHaveAttribute('lang', 'ko');
+  await expect(downloadTitle).toHaveText('다음 여행은 산들로 시작하세요.');
+  await expect(downloadTitle).toHaveCSS('font-family', /Pretendard/);
+  const downloadButton = ending.getByRole('button', { name: '앱 다운로드' });
   await expect(downloadButton.locator('svg')).toHaveAttribute('aria-hidden', 'true');
-  const closingMark = page.getByRole('img', { name: 'I know your ETA', exact: true });
+  const closingMark = page.getByRole('img', { name: 'I Know Your ETA', exact: true });
   await expect(closingMark).toHaveCSS('mask-image', /i-know-your-eta\.svg/);
-  const privacyButton = page.locator('.privacy-actions a').first();
-  await expect(downloadButton).toHaveCSS('font-family', await privacyButton.evaluate(el => getComputedStyle(el).fontFamily));
+  await expect(downloadButton.locator('svg path')).toHaveAttribute('d', await start.locator('svg path').getAttribute('d'));
+  await expect(downloadButton).toHaveCSS('font-family', /Pretendard/);
   await expect(downloadTitle).toHaveCSS('text-align', 'center');
+  await expect(downloadTitle).toHaveCSS('font-weight', '600');
   await expect(ending.locator('button.app-download')).toHaveCount(1);
   await expect(ending.locator('a, img')).toHaveCount(0);
   await expect(footer).not.toContainText('운항 정보 출처');
@@ -78,15 +76,20 @@ test('the static overview follows the original phone preview and retains the hea
   const policies = footer.getByRole('navigation', { name: '약관 및 정책' });
   await expect(footer.getByRole('link', { name: /서비스 소개|업데이트 내역/ })).toHaveCount(0);
   await expect(contact.getByText('Contact', { exact: true })).toBeVisible();
-  await expect(contact.getByRole('link', { name: 'contact@sandeul.app' })).toHaveAttribute('href', 'mailto:contact@sandeul.app');
+  const emailLink = contact.getByRole('link', { name: 'contact@sandeul.app' });
+  await expect(emailLink).toHaveAttribute('href', 'mailto:contact@sandeul.app');
+  await expect(contact.getByText('GitHub', { exact: true })).toBeVisible();
+  const organization = contact.getByRole('link', { name: 'Sandeul Team', exact: true });
+  await expect(organization).toHaveAttribute('href', 'https://github.com/Sandeul-Team');
+  await expect(organization).toHaveAttribute('target', '_blank');
   for (const [name, href] of [['개인정보 처리방침', /\/privacy\/?$/], ['서비스 이용약관', /\/terms\/?$/]]) {
     const link = policies.getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', href);
     await expect(link).toHaveCSS('font-weight', '400');
     await expect(link.locator('strong')).toHaveCount(0);
   }
-  await expect(footer.locator('.footer-inner a')).toHaveCount(1);
-  await expect(footer).not.toContainText(/데이터 안내|GitHub/);
+  await expect(footer.locator('.footer-inner a')).toHaveCount(2);
+  await expect(footer).not.toContainText('데이터 안내');
   const copyright = footer.locator('small');
   await expect(copyright).toHaveText('© 2027 Sandeul. All rights reserved.');
 
@@ -116,6 +119,10 @@ test('the static overview follows the original phone preview and retains the hea
       expect(box.width / box.height).toBeCloseTo(891 / 132, 1);
     }
     const address = await contact.boundingBox();
+    const email = await emailLink.boundingBox();
+    const github = await organization.boundingBox();
+    expect(github.x).toBeCloseTo(email.x, 0);
+    expect(github.y).toBeGreaterThan(email.y + email.height);
     const info = await copyright.boundingBox();
     const legal = await policies.boundingBox();
     const wordmark = await closingMark.boundingBox();
@@ -123,14 +130,15 @@ test('the static overview follows the original phone preview and retains the hea
     expect(info.x).toBeCloseTo(mark.x, 0);
     expect(wordmark.x + wordmark.width / 2).toBeCloseTo(width / 2, 0);
     expect(wordmark.y).toBeGreaterThan(address.y + address.height);
+    expect(wordmark.width / wordmark.height).toBeCloseTo(9.60, 1);
+    await expect(closingMark).toHaveCSS('mask-image', /i-know-your-eta\.svg/);
     expect(info.y).toBeGreaterThan(wordmark.y + wordmark.height);
     if (stacked) {
       expect(address.x).toBeCloseTo(mark.x, 0);
       expect(address.y).toBeGreaterThan(mark.y + mark.height);
       expect(legal.y).toBeGreaterThan(info.y + info.height);
       expect(legal.x).toBeCloseTo(inset, 0);
-      expect(wordmark.width / wordmark.height).toBeCloseTo(2.72, 1);
-      await expect(closingMark).toHaveCSS('mask-image', /i-know-your-eta-stacked\.svg/);
+      expect(wordmark.width).toBeCloseTo(width - 2 * inset, 0);
     } else {
       const label = await contact.getByText('Contact', { exact: true }).boundingBox();
       const letteringTop = mark.y + mark.height * (16 / 132);
@@ -139,13 +147,19 @@ test('the static overview follows the original phone preview and retains the hea
       expect(legal.x + legal.width).toBeCloseTo(width - inset, 0);
       expect(legal.y + legal.height / 2).toBeCloseTo(info.y + info.height / 2, 0);
       expect(wordmark.width).toBeCloseTo(width - 160, 0);
-      expect(wordmark.width / wordmark.height).toBeCloseTo(7.50, 1);
     }
     expect((await ending.boundingBox()).width).toBeCloseTo(width, 0);
     const downloadSize = await downloadTitle.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-    expect(downloadSize).toBeGreaterThan(await title.evaluate(el => parseFloat(getComputedStyle(el).fontSize)));
+    expect(downloadSize).toBeLessThanOrEqual(width <= 760 ? 28 : 56);
+    const styles = await page.locator('.introPage h2').evaluateAll(headings =>
+      headings.map(el => [parseFloat(getComputedStyle(el).fontSize), getComputedStyle(el).fontWeight]));
+    expect(styles).toEqual(Array(4).fill([downloadSize, '600']));
+    expect((await downloadTitle.boundingBox()).width).toBeLessThanOrEqual(width - 32);
     expect(await downloadTitle.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))).toBeCloseTo(1, 1);
-    expect((await downloadButton.boundingBox()).height).toBe((await privacyButton.boundingBox()).height);
+    const startBox = await start.boundingBox();
+    const downloadBox = await downloadButton.boundingBox();
+    expect(downloadBox.height).toBe(startBox.height);
+    expect(downloadBox.width).toBeCloseTo(startBox.width, 0);
     const logo = await page.getByRole('link', { name: '산들 홈' }).boundingBox();
     const menu = await page.getByRole('navigation', { name: '주요 메뉴' }).boundingBox();
     const mcp = await page.getByRole('button', { name: 'MCP', exact: true }).boundingBox();
@@ -212,46 +226,41 @@ test('the assistant spans both rows on desktop and both columns on phones', asyn
   }
 });
 
-test('footer links open both policies and privacy links back to the trip room', async ({ page }) => {
+test('footer links open both policies without linking to the retired planner', async ({ page }) => {
   await page.goto('/#footer');
   const footer = page.getByRole('contentinfo');
-  for (const [name, path] of [['개인정보 처리방침', '/privacy'], ['서비스 이용약관', '/terms']]) {
-    await footer.getByRole('link', { name }).click();
+  for (const [heading, path] of [
+    ['개인정보 처리방침', '/privacy'],
+    ['서비스 이용약관', '/terms'],
+  ]) {
+    const link = footer.getByRole('link', { name: heading, exact: true });
+    const initialColor = await link.evaluate(el => getComputedStyle(el).color);
+    await link.hover();
+    await expect(link).not.toHaveCSS('color', initialColor);
+    await expect(link).toHaveCSS('text-decoration-line', 'none');
+    await link.click();
     await expect(page).toHaveURL(path);
-    await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
   }
   await page.setViewportSize({ width: 360, height: 800 });
   await footer.getByRole('link', { name: '개인정보 처리방침' }).click();
   await expect(page).toHaveURL('/privacy');
-  await page.getByRole('link', { name: '내 여행방 열기' }).click();
-  await expect(page.locator('#plan')).toBeInViewport();
+  await expect(page.locator('a[href$="#plan"]')).toHaveCount(0);
+  await expect(page.locator('#delete + p')).toContainText('사이트 데이터');
 });
 
-test('local chat saves destinations in order and exports the requested calendar reminder', async ({ page }) => {
-  await page.goto('/#plan');
-  const open = page.getByRole('button', { name:'내 여행방 열기' });
-  await open.click();
-  const room = page.getByRole('dialog');
-  const send = async text => {
-    await room.getByRole('textbox').fill(text);
-    await room.getByRole('button', {name:'보내기'}).click();
-  };
-  await send('@규민 2035년 6월 15일 아침 8시엔 성산일출봉!');
-  await send('2035년 6월 14일 오후 2시에 함덕해수욕장 가자');
-  await send('함덕 가기 10분 전에 알려줘');
-  await expect(room.getByRole('status')).toContainText('13:50');
-  await expect(room).toContainText('@규민');
+test('the old planner URL leaves stored trips alone and shows no travel room', async ({ page }) => {
+  const trips = JSON.stringify([{ place: 'Tokyo', at: 2000000000000 }]);
+  await page.goto('/');
+  await page.evaluate(value => localStorage.setItem('sandeul.trip.v1', value), trips);
+  await page.evaluate(() => { location.hash = 'plan'; });
   await page.reload();
-  await open.click();
-  const rows = room.getByRole('listitem');
-  await expect(rows).toHaveCount(2);
-  await expect(rows.first()).toContainText('14:00함덕해수욕장10분 전 알림');
-  await expect(rows.last()).toContainText('08:00성산일출봉');
-  const file = decodeURIComponent(await room.getByRole('link').getAttribute('href'));
-  expect(file).toContain('TRIGGER:-PT10M');
-  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(2);
-  await room.getByRole('button',{name:'함덕해수욕장 일정 삭제'}).click();
-  await expect(rows).toHaveCount(1);
+  const header = page.getByRole('navigation', { name: '주요 메뉴' });
+  await header.getByRole('button', { name: '앱 다운로드' }).click();
+  await expect(page.locator('#ai-toast')).toBeVisible();
+  await expect(page.locator('#plan, .open-room, .planner, a[href$="#plan"]')).toHaveCount(0);
+  await expect(page.getByText('내 여행방 열기', { exact: false })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('sandeul.trip.v1'))).toBe(trips);
 });

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104">
+  <title>Sandeul</title>
+  <style>@media (prefers-color-scheme: dark) { path { fill: white; } }</style>
+  <path d="M41 0H59V26L77 8L91 22L73 40H99V59H73L91 77L77 91L59 73V99H41V73L23 91L9 77L27 59H1V40H27L9 22L23 8L41 26Z" transform="rotate(8 50 50)"/>
+</svg>
