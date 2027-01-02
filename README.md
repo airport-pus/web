@@ -37,14 +37,15 @@ npm run dev
 <details>
 <summary><strong>페이지 구성과 주요 파일</strong></summary>
 
-Next.js App Router와 TypeScript로 만들고, styled-components와 CSS로 화면을 구성했어요.
+Next.js App Router와 TypeScript로 만들었어요. 페이지 구성은 서버 컴포넌트에서, 버튼과 애니메이션은 클라이언트 컴포넌트에서 관리해요.
 
 | 작업 | 파일 |
 | --- | --- |
 | 첫 화면과 섹션 순서 | [page.tsx](app/page.tsx) |
+| 헤더와 준비 중 안내 | [SiteHeader.tsx](app/SiteHeader.tsx) · [Notices.tsx](app/Notices.tsx) |
 | 휴대폰과 출발 알림 | [PhoneShowcase.tsx](app/PhoneShowcase.tsx) |
 | 기능 소개와 업데이트 | [ServiceOverview.tsx](app/ServiceOverview.tsx) · [SiteInfo.tsx](app/SiteInfo.tsx) |
-| 스크롤 애니메이션 | [IntroMotion.tsx](app/IntroMotion.tsx) · [intro.css](app/intro.css) |
+| 스크롤 애니메이션 | [IntroMotion.tsx](app/IntroMotion.tsx) · [scroll-reveals.ts](src/scroll-reveals.ts) · [intro.css](app/intro.css) |
 | 푸터 | [SiteFooter.tsx](app/SiteFooter.tsx) · [site-footer.css](app/site-footer.css) |
 | 링크 공유 미리 보기 | [site-metadata.ts](src/site-metadata.ts) · [render-og.mjs](scripts/render-og.mjs) |
 
@@ -55,12 +56,10 @@ Next.js App Router와 TypeScript로 만들고, styled-components와 CSS로 화�
 
 ```sh
 npx playwright install chromium
-npm run typecheck
-npm run build
-npm test
+npm run check
 ```
 
-Playwright가 `127.0.0.1:5175`에서 빌드한 사이트를 열고 모바일과 데스크톱 화면을 검사해요.
+`npm run check`는 코드 형식과 타입을 검사한 뒤 사이트를 빌드해요. 이어서 Playwright가 `127.0.0.1:5175`에서 모바일과 데스크톱 화면을 확인해요.
 
 로고나 캐릭터를 바꿨다면 `node scripts/render-og.mjs`로 [공유 이미지](public/brand/sandeul-og.png)를 다시 만들 수 있어요.
 

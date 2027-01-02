@@ -10,7 +10,9 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse closest-side at center,
-    rgb(140 200 248 / 38%), rgb(192 222 248 / 22%) 49%, transparent
+    rgb(140 200 248 / 38%),
+    rgb(192 222 248 / 22%) 49%,
+    transparent
   );
 }
 .phone-stage > div {
@@ -32,19 +34,21 @@
   border: 1px solid #e8eaee;
   border-radius: 999px;
   background: white;
-  box-shadow: 0 6px 10px #13294c08, 0 17px 46px -6px #17356126;
+  box-shadow:
+    0 6px 10px #13294c08,
+    0 17px 46px -6px #17356126;
   white-space: nowrap;
   font-size: 24px;
   font-weight: 525;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
 }
-.phone-request[aria-expanded="false"] span::after {
+.phone-request[aria-expanded='false'] span::after {
   content: '';
   display: inline-block;
   height: 1.24em;
   width: 2px;
-  margin-left: .16em;
-  vertical-align: -.2em;
+  margin-left: 0.16em;
+  vertical-align: -0.2em;
   background: var(--accent);
 }
 .phone-request svg {
@@ -55,8 +59,13 @@
   background: var(--accent);
   color: white;
 }
-.phone-request[aria-expanded="true"] span { font-size: .92em; }
-.phone-request[aria-expanded="true"] svg { color: var(--accent); background: #e7f1ff; }
+.phone-request[aria-expanded='true'] span {
+  font-size: 0.92em;
+}
+.phone-request[aria-expanded='true'] svg {
+  color: var(--accent);
+  background: #e7f1ff;
+}
 
 #phone-alert {
   position: relative;
@@ -88,39 +97,60 @@
   background: linear-gradient(120deg, #ffffffb8, #ffffff66 52%, #ffffff92);
   -webkit-backdrop-filter: blur(2.2cqw) saturate(145%);
   backdrop-filter: blur(2.2cqw) saturate(145%);
-  box-shadow: inset 0 1px 1px white, inset 0 0 1px 1px #ffffffb8,
-    inset 0 0 2cqw #fff6, 0 .2cqw .7cqw #34486e12, 0 1.5cqw 4cqw #223f7b21;
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 0 1px 1px #ffffffb8,
+    inset 0 0 2cqw #fff6,
+    0 0.2cqw 0.7cqw #34486e12,
+    0 1.5cqw 4cqw #223f7b21;
   text-align: left;
   color: #121620;
   font-size: 5.35cqw;
   line-height: 1.28;
   font-weight: 460;
-  letter-spacing: -.022em;
+  letter-spacing: -0.022em;
 }
 .phone-stage .phone-notification img {
   width: 14cqw;
   height: 14cqw;
   border-radius: 26%;
-  box-shadow: 0 .2cqw .6cqw #304d712b;
+  box-shadow: 0 0.2cqw 0.6cqw #304d712b;
 }
-.phone-notification > span { flex: 1; }
+.phone-notification > span {
+  flex: 1;
+}
 .phone-notification-title {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: .08em;
+  margin-bottom: 0.08em;
 }
-.phone-notification-title small { font-size: .8em; color: #323b4dc9; }
+.phone-notification-title small {
+  font-size: 0.8em;
+  color: #323b4dc9;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .phone-notification { animation: phone-arrival .55s cubic-bezier(.2,.82,.32,1); }
-  #phone-alert:not(:empty)::before { animation: phone-reflection .45s ease-out; }
+  .phone-notification {
+    animation: phone-arrival 0.55s cubic-bezier(0.2, 0.82, 0.32, 1);
+  }
+  #phone-alert:not(:empty)::before {
+    animation: phone-reflection 0.45s ease-out;
+  }
 }
 @keyframes phone-arrival {
-  from { opacity: 0; transform: translateY(-145%) scale(.94); }
-  72% { opacity: 1; transform: translateY(3%); }
+  from {
+    opacity: 0;
+    transform: translateY(-145%) scale(0.94);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(3%);
+  }
 }
 @keyframes phone-reflection {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 859px) {
@@ -129,15 +159,23 @@
     width: min(90%, 428px);
   }
   /* Scale the original frame, including its fixed-width bezel and buttons. */
-  .phone-stage > div { zoom: .5; width: calc(100px + min(50vw, 240px)); }
+  .phone-stage > div {
+    zoom: 0.5;
+    width: calc(100px + min(50vw, 240px));
+  }
   .phone-stage .phone-request {
     left: 60%;
     font-size: clamp(13px, 3.8vw, 17px);
-    gap: .95em;
-    padding: .53em .53em .53em 1.1em;
-    box-shadow: 0 2px 4px #13294c08, 0 6px 16px -2px #17356126;
+    gap: 0.95em;
+    padding: 0.53em 0.53em 0.53em 1.1em;
+    box-shadow:
+      0 2px 4px #13294c08,
+      0 6px 16px -2px #17356126;
   }
-  .phone-request svg { width: 2.37em; padding: .53em; }
+  .phone-request svg {
+    width: 2.37em;
+    padding: 0.53em;
+  }
   .phone-notification {
     font-size: 6.6cqw;
     gap: 2.5cqw;

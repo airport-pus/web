@@ -1,0 +1,95 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: transparent;
+  transition: transform 280ms cubic-bezier(0.22, 0.7, 0.3, 1);
+}
+.top[data-scrolled='true'] {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.top[data-hidden='true'] {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.top:focus-within {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.top .shell {
+  width: var(--site-grid-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 60px;
+}
+.top .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+.top .brand-wordmark {
+  display: block;
+  width: clamp(108px, 49vw - 49px, 142px);
+  height: auto;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.top nav button {
+  text-decoration: none;
+  font: inherit;
+  color: var(--ink2);
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.top nav button:hover {
+  color: var(--ink);
+}
+.top nav .app-download {
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: #202124;
+  color: #fff;
+  font-weight: 500;
+  line-height: 20px;
+}
+.top nav .app-download:hover {
+  background: #35363a;
+  color: #fff;
+}
+@media (max-width: 800px) {
+  .top nav {
+    gap: 20px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .top .shell {
+    gap: 8px;
+  }
+  .top nav {
+    gap: 16px;
+  }
+  .top nav .app-download {
+    padding-inline: 10px;
+  }
+}

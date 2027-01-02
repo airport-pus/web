@@ -1,7 +1,9 @@
 export default function ServiceOverview() {
   return (
     <section id="overview" className="service-overview" lang="ko" aria-labelledby="overview-title">
-      <h2 id="overview-title" className="section-title">산들과 함께하는 여행</h2>
+      <h2 id="overview-title" className="section-title">
+        산들과 함께하는 여행
+      </h2>
       <p className="overview-description">공항 상황을 미리 확인하고, 친구와 여행 일정을 나눠 보세요.</p>
       <div className="service-grid">
         <article className="service-assistant">

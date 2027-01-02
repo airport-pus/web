@@ -21,10 +21,17 @@
       }
     ],
     "allowJs": false,
-    "incremental": true
+    "incremental": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true
   },
   "include": [
     "next-env.d.ts",
+    "app/**/*.ts",
     "app/**/*.tsx",
     "src/**/*.ts",
     ".next/types/**/*.ts",

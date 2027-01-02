@@ -1,19 +1,19 @@
 // Run from the project root with Node, Playwright Chromium and FFmpeg installed.
 import { chromium } from 'playwright';
 import ts from 'typescript';
-import { readFile, writeFile, rename } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 
 const fps = 60;
 const duration = 15;
-const destination = 'public/brand/airport';
+const destination = 'dist/airport';
 const assets = {
   '/': 'scripts/airport-film/scene.html',
   '/scene.css': 'scripts/airport-film/scene.css',
   '/faces.js': 'src/companions.ts',
   '/motion.js': 'scripts/airport-film/motion.ts',
-  '/fonts/PretendardVariable.woff2': 'public/fonts/PretendardVariable.woff2',
+  '/fonts/PretendardVariable.woff2': 'app/fonts/PretendardVariable.woff2',
   '/brand/morning-180.png': 'public/brand/morning-180.png',
 };
 
@@ -71,7 +71,8 @@ try {
     window.wrap = mix => {cover.style.opacity = String(mix);};
     return cover.decode();
   }, first.toString('base64'));
-  const file = 'scripts/airport-film/airport.mp4';
+  await mkdir('dist', { recursive: true });
+  const file = 'dist/airport.tmp.mp4';
   ffmpeg=spawn('ffmpeg', ['-y','-loglevel','error','-f','image2pipe','-framerate',String(fps),
     '-vcodec','png','-i','pipe:0','-an','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264',

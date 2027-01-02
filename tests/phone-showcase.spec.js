@@ -98,3 +98,17 @@ test('the phone stays centered and both preview states fit the viewport', async 
     await expect(notification).toBeHidden();
   }
 });
+
+test('the mascot switches between the animation and its still on motion preference changes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const mascot = page.locator('.greeting .companion');
+  await expect(mascot.locator('canvas')).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(mascot.locator('canvas')).toBeHidden();
+  await expect(mascot.locator('.mascot')).toBeVisible();
+  await expect(page.locator('.greeting')).toHaveCSS('translate', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(mascot.locator('canvas')).toBeVisible();
+  await expect(mascot.locator('.mascot')).toBeHidden();
+});

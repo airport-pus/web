@@ -271,7 +271,8 @@ test.describe('before hydration', () => {
     await expect(page.locator('.top')).toHaveCSS('height', '60px');
     await expect(page.locator('.opening .phone-stage#features')).toBeVisible();
     await expect(page.locator('.flight-story, .route-map, .closing')).toHaveCount(0);
-    expect(await page.locator('style[data-styled]').count()).toBeGreaterThan(0);
+    await expect(page.locator('.signature')).toHaveCSS('font-family', /Pretendard/);
+    await expect(page.locator('#features > div > div')).toHaveCSS('border', '8px solid rgb(21, 21, 22)');
   });
 
   test('the overview follows the phone on a tall mobile screen', async ({ page }) => {
@@ -526,3 +527,18 @@ for (const width of [390, 1440]) {
     await expect(words.last()).toHaveCSS('opacity', '1');
   });
 }
+
+test('the latest launch notice replaces the previous message and restarts its timer', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  const notice = page.locator('#ai-toast');
+  await page.locator('#mcp-button').click();
+  await expect(notice).toContainText('MCP 연결');
+  await page.clock.fastForward(1500);
+  await page.locator('header .app-download').click();
+  await page.clock.fastForward(1000);
+  await expect(notice).toBeVisible();
+  await expect(notice).toHaveText('산들 앱은 출시 준비 중이에요.');
+  await page.clock.fastForward(1300);
+  await expect(notice).toBeHidden();
+});

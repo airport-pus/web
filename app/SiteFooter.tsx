@@ -6,8 +6,12 @@ export default function SiteFooter({ landing = false }: { landing?: boolean }) {
   const copyright = <small>© 2027 Sandeul. All rights reserved.</small>;
   const policies = (
     <nav lang="ko" aria-label="약관 및 정책">
-      <Link href="/privacy" hrefLang="ko">개인정보 처리방침</Link>
-      <Link href="/terms" hrefLang="ko">서비스 이용약관</Link>
+      <Link href="/privacy" hrefLang="ko">
+        개인정보 처리방침
+      </Link>
+      <Link href="/terms" hrefLang="ko">
+        서비스 이용약관
+      </Link>
     </nav>
   );
   return (
@@ -21,7 +25,9 @@ export default function SiteFooter({ landing = false }: { landing?: boolean }) {
             <span>Contact</span>
             <a href="mailto:contact@sandeul.app">contact@sandeul.app</a>
             <span>GitHub</span>
-            <a href="https://github.com/Sandeul-Team" target="_blank" rel="noopener noreferrer">Sandeul Team</a>
+            <a href="https://github.com/Sandeul-Team" target="_blank" rel="noopener noreferrer">
+              Sandeul Team
+            </a>
           </address>
         ) : (
           <>

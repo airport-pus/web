@@ -16,7 +16,7 @@ try {
       @font-face {
         font-family: Pretendard;
         font-weight: 100 900;
-        src: url("${asset('public/fonts/PretendardVariable.woff2', 'font/woff2')}");
+        src: url("${asset('app/fonts/PretendardVariable.woff2', 'font/woff2')}");
       }
       body {
         margin: 0;
